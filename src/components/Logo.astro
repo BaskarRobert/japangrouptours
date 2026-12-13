@@ -1,0 +1,16 @@
+---
+const { light = false } = Astro.props;
+---
+<a href="/" class="logo" aria-label="Japangrouptours.in home">
+  <svg width="52" height="30" viewBox="0 0 52 30" aria-hidden="true">
+    <circle cx="33" cy="9" r="8" fill="#E62E2D" />
+    <path d="M1 29 L18 9 Q21 6 24 9 L44 29 Z" fill={light ? '#FFFFFF' : '#1550E6'} />
+    <path d="M18 9 Q21 6 24 9 L28 14 L25 13 L22 16 L20 13 L17 15 L14 14 Z" fill={light ? '#1550E6' : '#FFFFFF'} />
+    <path d="M30 29 L40 18 L51 29 Z" fill={light ? '#C9D7FF' : '#0B2C8F'} />
+  </svg>
+  <span style={light ? 'color:#fff' : ''}>Japangrouptours.in</span>
+</a>
+
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: #0E1630; font: 700 19px/1 'Poppins', sans-serif; letter-spacing: -0.01em; }
+</style>

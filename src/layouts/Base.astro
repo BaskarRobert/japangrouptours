@@ -1,0 +1,52 @@
+---
+const {
+  title = 'Japan Group Tours for Indian Travellers | Japangrouptours.in',
+  description = 'Shared day tours in Tokyo, Mt Fuji, Kyoto, Osaka and Nara for Indian travellers. Prices in rupees, veg and Jain meals, and booking on WhatsApp.',
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --blue: #1550E6;
+    --blue-dark: #0F3FC0;
+    --navy: #0A1E5E;
+    --red: #E62E2D;
+    --green: #1E9E3E;
+    --green-dark: #17822F;
+    --ink: #0E1630;
+    --muted: #556079;
+    --line: #E3E8F2;
+    --soft: #EEF4FF;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: Inter, system-ui, sans-serif; color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: Poppins, Inter, sans-serif; margin: 0; letter-spacing: -0.02em; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
