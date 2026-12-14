@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://japangrouptours.in/sitemap-index.xml

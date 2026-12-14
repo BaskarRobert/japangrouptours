@@ -1,0 +1,70 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import TourRow from '../../components/TourRow.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { TOURS, INCLUDED, NOT_INCLUDED, EMAIL, img, waLink, WA_ICON } from '../../data/site.js';
+export function getStaticPaths() {
+  return TOURS.map((t) => ({ params: { slug: t.slug }, props: { t } }));
+}
+const { t } = Astro.props;
+const others = TOURS.filter((x) => x.slug !== t.slug);
+const wa = `Hi, I want to book the ${t.name} (₹${t.price} per person). Please share available dates.`;
+const jsonld = { '@context': 'https://schema.org', '@type': 'TouristTrip', name: t.name, description: t.summary, image: img(t.photo, 1200), touristType: 'Indian travellers', itinerary: { '@type': 'ItemList', itemListElement: t.highlights.map((h, i) => ({ '@type': 'ListItem', position: i + 1, name: h })) }, offers: { '@type': 'Offer', price: t.price.replace(/,/g, ''), priceCurrency: 'INR', availability: 'https://schema.org/InStock', url: new URL(`/tours/${t.slug}/`, Astro.site).href } };
+---
+<Base title={`${t.name} for Indian Travellers, ₹${t.price} | Japangrouptours.in`} description={`${t.summary.split('.')[0]}. Shared day tour, about ${t.hours} hours, ₹${t.price} per person. Book on WhatsApp.`} image={img(t.photo, 1200)} jsonld={jsonld} waText={wa}>
+  <main>
+    <PageHead crumbs={[['Tours', '/tours/'], [t.city, `/destinations/${t.citySlug}/`]]} title={t.name}>
+      <ul class="facts">
+        <li>Full day, about {t.hours} hours</li>
+        <li>Starts {t.start}</li>
+        <li>Shared small group</li>
+        <li><span class="star">★</span> {t.rating} ({t.reviews} reviews)</li>
+      </ul>
+      <div class="banner"><img src={img(t.photo, 1400)} alt={t.name} width="1160" height="420" fetchpriority="high" /></div>
+    </PageHead>
+
+    <div class="container detail page-end">
+      <article>
+        <h2>About this tour</h2>
+        <p>{t.summary}</p>
+
+        <h2>Highlights</h2>
+        <ul class="ticks">{t.highlights.map((h) => <li>{h}</li>)}</ul>
+
+        <h2>Itinerary</h2>
+        <ol class="timeline">{t.itinerary.map(([time, what]) => <li><b>{time}</b><span>{what}</span></li>)}</ol>
+
+        <h2>What's included</h2>
+        <div class="two">
+          <div><h3>Included</h3><ul class="ticks">{INCLUDED.map((x) => <li>{x}</li>)}</ul></div>
+          <div><h3>Not included</h3><ul class="ticks no">{NOT_INCLUDED.map((x) => <li>{x}</li>)}</ul></div>
+        </div>
+
+        <h2>Meeting point</h2>
+        <p>{t.meeting}. Please reach 15 minutes before {t.start}.</p>
+
+        <p class="note">Times are a guide and can change with traffic, weather and seasons. We confirm the exact plan, meeting point and inclusions on WhatsApp before you pay.</p>
+      </article>
+
+      <aside class="book-card" aria-label="Book this tour">
+        <div class="from">Price from</div>
+        <div class="amount">₹{t.price}</div>
+        <div class="pp">per person, shared tour</div>
+        <a class="wa-btn" href={waLink(wa)} target="_blank" rel="noopener"><span class="ico" set:html={WA_ICON} />Enquire on WhatsApp</a>
+        <a class="alt" href={`mailto:${EMAIL}?subject=${encodeURIComponent(t.name + ' enquiry')}`}>or email {EMAIL}</a>
+        <ul>
+          <li>No online payment needed to enquire</li>
+          <li>Veg and Jain meal suggestions</li>
+          <li>Help in Hindi and Tamil</li>
+        </ul>
+      </aside>
+    </div>
+
+    <section class="container page-end" style="padding-top:0">
+      <h2 class="section-title">More day tours</h2>
+      <ul class="tour-list">{others.map((o) => <TourRow tour={o} />)}</ul>
+      <CtaBand />
+    </section>
+  </main>
+</Base>

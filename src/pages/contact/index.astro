@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { EMAIL, WHATSAPP_NUMBER, waLink, WA_ICON } from '../../data/site.js';
+const phone = '+' + WHATSAPP_NUMBER;
+---
+<Base title="Contact Us | Japan Group Tours for Indian Travellers" description="Contact Japan Group Tours on WhatsApp or email to book shared day tours in Japan.">
+  <main>
+    <PageHead crumbs={[]} title="Contact us" lead="The fastest way to reach us is WhatsApp. Tell us your travel dates, group size and the tours you like." />
+    <section class="container page-end">
+      <div class="contact-grid">
+        <div class="contact-card">
+          <span class="icon" style="color:var(--green);background:#E3F5E8" set:html={WA_ICON} />
+          <h2>WhatsApp</h2>
+          <p>Chat with us for availability, prices and bookings.</p>
+          <a class="wa-btn" href={waLink('Hi, I want to book Japan day tours. My dates are: ')} target="_blank" rel="noopener"><span class="ico" set:html={WA_ICON} />Chat on WhatsApp</a>
+        </div>
+        <div class="contact-card">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg></span>
+          <h2>Email</h2>
+          <p>For group bookings, visa letters or longer questions.</p>
+          <a class="link" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+        </div>
+        <div class="contact-card">
+          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg></span>
+          <h2>Reply times</h2>
+          <p>We usually reply within a few hours, every day of the week, in English, Hindi or Tamil.</p>
+          <a class="link" href={waLink('Hi!')} target="_blank" rel="noopener">{phone}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>

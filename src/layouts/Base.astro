@@ -1,9 +1,20 @@
 ---
+import '../styles/site.css';
+import Logo from '../components/Logo.astro';
+import { waLink, WA_ICON, TOURS, CITIES, GUIDES } from '../data/site.js';
 const {
   title = 'Japan Group Tours for Indian Travellers | Japangrouptours.in',
   description = 'Shared day tours in Tokyo, Mt Fuji, Kyoto, Osaka and Nara for Indian travellers. Prices in rupees, veg and Jain meals, and booking on WhatsApp.',
+  image = '/logo/logo-full.png',
+  jsonld = null,
+  waText = 'Hi, I want to know about your Japan day tours.',
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image, Astro.site);
+const path = Astro.url.pathname;
+const year = new Date().getFullYear();
+const nav = [['Tours', '/tours/'], ['Destinations', '/destinations/'], ['Travel guide', '/guides/'], ['About', '/about/'], ['Contact', '/contact/']];
+const org = { '@context': 'https://schema.org', '@type': 'TravelAgency', name: 'Japan Group Tours', url: 'https://japangrouptours.in/', logo: 'https://japangrouptours.in/logo/emblem-512.png', areaServed: 'IN', description: 'Shared day tours in Japan for Indian travellers.' };
 ---
 <!doctype html>
 <html lang="en-IN">
@@ -17,6 +28,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:site_name" content="Japan Group Tours" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0A1E5E" />
+    <script type="application/ld+json" set:html={JSON.stringify(org)} />
+    {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="icon" href="/favicon-64.png" sizes="64x64" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -26,7 +43,44 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
   </head>
   <body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-row">
+      <Logo />
+      <nav class="nav" aria-label="Main">
+        {nav.map(([label, href]) => <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>)}
+      </nav>
+      <a class="wa-outline" href={waLink(waText)} target="_blank" rel="noopener">
+        <span class="ico" set:html={WA_ICON} />WhatsApp
+      </a>
+    </div>
+  </header>
     <slot />
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <Logo light />
+      </div>
+      <div class="footer-cols">
+        <div><h4>Tours</h4><a href="/tours/">All tours</a>{TOURS.map((t) => <a href={`/tours/${t.slug}/`}>{t.name}</a>)}</div>
+        <div><h4>Destinations</h4>{CITIES.map((c) => <a href={`/destinations/${c.slug}/`}>{c.name}</a>)}</div>
+        <div><h4>Travel guide</h4><a href="/guides/">All guides</a>{GUIDES.map((g) => <a href={`/guides/${g.slug}/`}>{g.title}</a>)}</div>
+        <div><h4>Company</h4><a href="/about/">About us</a><a href="/contact/">Contact</a><a href="/#reviews">Traveller stories</a></div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <div class="socials">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" /></svg></a>
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8zM10 15V9l5.2 3z" /></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-1.6 19.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 12 2z" /></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3 9h3v12H3zM9 9h2.9v1.7c.4-.8 1.4-1.9 3.4-1.9 3.2 0 3.7 2.1 3.7 4.8V21h-3v-6.6c0-1.6 0-3.6-2.2-3.6s-2.5 1.7-2.5 3.5V21H9z" /></svg></a>
+      </div>
+      <p>© {year} Japangrouptours.in. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <a class="wa-float" href={waLink(waText)} target="_blank" rel="noopener" aria-label="Chat on WhatsApp" set:html={WA_ICON} />
   </body>
 </html>
 
@@ -49,6 +103,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   h1, h2, h3 { font-family: Poppins, Inter, sans-serif; margin: 0; letter-spacing: -0.02em; }
   img { display: block; max-width: 100%; }
   a { color: inherit; }
-  .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+  .container { max-width: 1160px; margin-left: auto; margin-right: auto; padding-left: 24px; padding-right: 24px; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 </style>

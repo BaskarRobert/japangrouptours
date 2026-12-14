@@ -1,0 +1,25 @@
+---
+import { img, waLink, WA_ICON } from '../data/site.js';
+const { tour: t } = Astro.props;
+const url = `/tours/${t.slug}/`;
+---
+<li class="tour" data-city={t.city}>
+  <a href={url} class="tour-thumb"><img src={img(t.photo, 480)} alt={t.name} width="240" height="105" loading="lazy" /></a>
+  <div class="tour-info">
+    <h3><a href={url}>{t.name}</a></h3>
+    <p class="meta">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+      Full day (≈ {t.hours} hours)
+      <span class="sep">|</span>
+      <span class="rating"><span class="star">★</span> {t.rating} ({t.reviews} reviews)</span>
+    </p>
+  </div>
+  <div class="price">
+    <strong>₹{t.price}</strong>
+    <span>per person</span>
+  </div>
+  <a class="wa-btn" href={waLink(`Hi, I want to book the ${t.name} (₹${t.price} per person). Please share available dates.`)} target="_blank" rel="noopener">
+    <span class="ico" set:html={WA_ICON} />
+    <span>Enquire on<br />WhatsApp</span>
+  </a>
+</li>

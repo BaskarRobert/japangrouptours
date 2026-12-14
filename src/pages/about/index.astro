@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import CtaBand from '../../components/CtaBand.astro';
+---
+<Base title="About Us | Japan Group Tours for Indian Travellers" description="Japan Group Tours helps Indian travellers book shared day tours in Japan, with help in Hindi and Tamil, veg food tips and booking on WhatsApp.">
+  <main>
+    <PageHead crumbs={[]} title="About Japan Group Tours" lead="We help Indian travellers book the best shared day tours in Japan, simply and in your own language." />
+    <section class="container detail page-end" style="padding-top:36px">
+      <article class="prose">
+        <h2>What we do</h2>
+        <p>Japan Group Tours is a booking service for Indian travellers. We find good shared day tours in Tokyo, Mt Fuji, Kyoto, Osaka and Nara, explain them clearly, and book your seats for you. The tours are run by local tour operators in Japan.</p>
+        <h2>Why travellers book with us</h2>
+        <ul>
+          <li><strong>Prices in rupees</strong>, so you know the cost before you go.</li>
+          <li><strong>Booking on WhatsApp</strong>, with quick replies and no complicated forms.</li>
+          <li><strong>Help in Hindi and Tamil</strong> before and during your trip.</li>
+          <li><strong>Veg and Jain food tips</strong> for every tour.</li>
+          <li><strong>Visa help</strong>: tour confirmations you can add to your travel plan.</li>
+        </ul>
+        <h2>How booking works</h2>
+        <ol>
+          <li>Choose a tour and send us a message on WhatsApp with your dates and group size.</li>
+          <li>We check availability and send you the details and final price.</li>
+          <li>You confirm, and we send your booking confirmation and meeting point.</li>
+        </ol>
+      </article>
+    </section>
+    <section class="container page-end" style="padding-top:0"><CtaBand /></section>
+  </main>
+</Base>

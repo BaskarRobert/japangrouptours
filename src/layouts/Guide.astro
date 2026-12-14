@@ -1,0 +1,26 @@
+---
+import Base from './Base.astro';
+import PageHead from '../components/PageHead.astro';
+import GuideCard from '../components/GuideCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { GUIDES, img } from '../data/site.js';
+const { frontmatter } = Astro.props;
+const g = GUIDES.find((x) => x.slug === frontmatter.slug);
+const related = GUIDES.filter((x) => x.slug !== g.slug).slice(0, 3);
+const jsonld = { '@context': 'https://schema.org', '@type': 'Article', headline: frontmatter.title, description: g.desc, image: img(g.photo, 1200), dateModified: frontmatter.updated, author: { '@type': 'Organization', name: 'Japan Group Tours' }, publisher: { '@type': 'Organization', name: 'Japan Group Tours' } };
+---
+<Base title={`${frontmatter.title} | Japangrouptours.in`} description={g.desc} image={img(g.photo, 1200)} jsonld={jsonld}>
+  <main>
+    <PageHead crumbs={[['Travel guide', '/guides/']]} title={frontmatter.title} lead={g.desc}>
+      <div class="banner"><img src={img(g.photo, 1400)} alt="" width="1160" height="420" fetchpriority="high" /></div>
+    </PageHead>
+    <article class="container" style="padding-top:24px">
+      <div class="prose"><slot /></div>
+    </article>
+    <section class="container section page-end">
+      <h2 class="section-title">More guides</h2>
+      <div class="guides" style="padding-bottom:0">{related.map((r) => <GuideCard guide={r} />)}</div>
+      <CtaBand />
+    </section>
+  </main>
+</Base>

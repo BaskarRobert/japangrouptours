@@ -1,0 +1,8 @@
+---
+import { waLink, WA_ICON } from '../data/site.js';
+const { title = 'Ready to plan your Japan day tours?', text = 'Message us on WhatsApp with your dates and group size. We reply with availability and the best tours for you.', wa = 'Hi, I want to plan Japan day tours. My dates are: ' } = Astro.props;
+---
+<div class="cta-band">
+  <div><h2>{title}</h2><p>{text}</p></div>
+  <a class="wa-btn" href={waLink(wa)} target="_blank" rel="noopener"><span class="ico" set:html={WA_ICON} />Chat on WhatsApp</a>
+</div>
