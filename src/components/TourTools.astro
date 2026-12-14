@@ -1,8 +1,15 @@
 ---
-import { WHATSAPP_NUMBER } from '../data/site.js';
+import { WHATSAPP_NUMBER, TOURS } from '../data/site.js';
 // City chips + sort menu + result line. Works on the .tour-list that follows it.
 const { cities = ['Tokyo', 'Mt Fuji', 'Kyoto', 'Osaka', 'Nara'], showHead = true, title = 'Find your day tour' } = Astro.props;
-const sorts = [['rec', 'Recommended'], ['price-asc', 'Price: low to high'], ['price-desc', 'Price: high to low'], ['rating', 'Top rated'], ['short', 'Shortest first']];
+const sorts = [
+  ['rec', 'Recommended', 'Our picks for first-time visitors', '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>'],
+  ['price-asc', 'Price: low to high', 'Cheapest tours first', '<path d="M7 4v16M3 16l4 4 4-4M14 6h7M14 12h5M14 18h3"/>'],
+  ['price-desc', 'Price: high to low', 'Premium tours first', '<path d="M7 20V4M3 8l4-4 4 4M14 6h3M14 12h5M14 18h7"/>'],
+  ['rating', 'Top rated', 'Highest guest rating first', '<path d="M7 10v10H4V10zM7 10l4-7c1.7 0 2.5 1 2.2 2.6L12.6 9H19a2 2 0 0 1 2 2.3l-1.3 7A2 2 0 0 1 17.7 20H7"/>'],
+  ['short', 'Shortest first', 'Fewer hours on the road', '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>'],
+];
+const count = (c) => TOURS.filter((t) => t.city === c || t.alsoCity === c).length;
 ---
 <div class="tour-tools" data-tour-tools data-wa={WHATSAPP_NUMBER}>
   <div class="section-head">
@@ -13,14 +20,24 @@ const sorts = [['rec', 'Recommended'], ['price-asc', 'Price: low to high'], ['pr
         <span data-sort-label>Sort: Recommended</span>
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
       </button>
-      <ul class="sort-menu" role="listbox" aria-label="Sort tours" hidden data-sort-menu>
-        {sorts.map(([v, label], i) => <li role="option" tabindex="0" data-sort={v} aria-selected={i === 0 ? 'true' : 'false'}>{label}</li>)}
-      </ul>
+      <div class="sort-pop" hidden data-sort-menu>
+        <div class="sb-sheet-head"><strong>Sort tours</strong><button type="button" class="sb-close" aria-label="Close" data-sort-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+        <ul class="sort-menu" role="listbox" aria-label="Sort tours">
+          {sorts.map(([v, label, note, icon], i) => (
+            <li role="option" tabindex="0" data-sort={v} data-label={label} aria-selected={i === 0 ? 'true' : 'false'}>
+              <span class="so-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icon} /></span>
+              <span class="so-text"><strong>{label}</strong><small>{note}</small></span>
+              <span class="so-radio" aria-hidden="true"></span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="sb-backdrop" hidden data-sort-backdrop></div>
     </div>
   </div>
   <div class="chips" role="group" aria-label="Filter by city">
-    <button type="button" class="chip active" data-filter="all" aria-pressed="true">All tours</button>
-    {cities.map((c) => <button type="button" class="chip" data-filter={c} aria-pressed="false">{c}</button>)}
+    <button type="button" class="chip active" data-filter="all" aria-pressed="true">All tours <span class="chip-n">{TOURS.length}</span></button>
+    {cities.map((c) => <button type="button" class="chip" data-filter={c} aria-pressed="false">{c} <span class="chip-n">{count(c)}</span></button>)}
   </div>
   <p class="result-line" aria-live="polite" data-result></p>
 </div>
@@ -76,7 +93,7 @@ const sorts = [['rec', 'Recommended'], ['price-asc', 'Price: low to high'], ['pr
       const extra = [state.guests, state.date && fmtDate(state.date)].filter(Boolean).join(', ');
       result.innerHTML = '';
       const text = document.createElement('span');
-      const sortName = state.sort === 'rec' ? '' : ` · sorted by ${(menu.querySelector(`[data-sort="${state.sort}"]`)?.textContent ?? '').toLowerCase()}`;
+      const sortName = state.sort === 'rec' ? '' : ` · sorted by ${((menu.querySelector<HTMLElement>(`[data-sort="${state.sort}"]`)?.dataset.label ?? '')).toLowerCase()}`;
       text.textContent = `${shown} ${shown === 1 ? 'tour' : 'tours'}${where}${extra ? ` · ${extra}` : ''}${sortName}`;
       result.appendChild(text);
       if (state.city !== 'all' || state.date || state.guests) {
@@ -97,13 +114,23 @@ const sorts = [['rec', 'Recommended'], ['price-asc', 'Price: low to high'], ['pr
 
     chips.forEach((c) => c.addEventListener('click', () => { state.city = c.dataset.filter ?? 'all'; document.dispatchEvent(new CustomEvent('tour-city', { detail: state.city })); render(true); }));
 
-    const open = (on: boolean) => { menu.hidden = !on; btn.setAttribute('aria-expanded', String(on)); };
+    const backdrop = tools.querySelector<HTMLElement>('[data-sort-backdrop]')!;
+    const phone = () => window.matchMedia('(max-width: 640px)').matches;
+    const open = (on: boolean) => {
+      menu.hidden = !on;
+      btn.setAttribute('aria-expanded', String(on));
+      backdrop.hidden = !(on && phone());
+      document.documentElement.classList.toggle('sheet-open', on && phone());
+      if (on) menu.querySelector<HTMLElement>('[aria-selected="true"]')?.focus({ preventScroll: true });
+    };
+    backdrop.addEventListener('click', () => open(false));
+    tools.querySelector('[data-sort-close]')!.addEventListener('click', () => { open(false); btn.focus(); });
     btn.addEventListener('click', (e) => { e.stopPropagation(); open(menu.hidden); });
     menu.querySelectorAll<HTMLElement>('[data-sort]').forEach((o) => {
       const pick = () => {
         state.sort = o.dataset.sort ?? 'rec';
         menu.querySelectorAll('[data-sort]').forEach((x) => x.setAttribute('aria-selected', String(x === o)));
-        label.textContent = 'Sort: ' + o.textContent;
+        label.textContent = 'Sort: ' + (o.dataset.label ?? '');
         open(false);
         btn.focus();
         render(true);
