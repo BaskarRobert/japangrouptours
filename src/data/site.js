@@ -36,14 +36,6 @@ export const WA_ICON = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden
 // real ones from the tour operators you book with.
 export const TOURS = [
   {
-    slug: 'tokyo-city-tour', name: 'Tokyo City Tour', city: 'Tokyo', citySlug: 'tokyo',
-    photo: PHOTOS.tokyo, hours: 10, rating: '4.9', reviews: '1,200+', price: '5,999',
-    summary: 'See old and new Tokyo in one day: Senso-ji temple in Asakusa, Meiji Shrine, Harajuku and the famous Shibuya Crossing, with a guide who knows what Indian travellers need.',
-    meeting: 'Central Tokyo (exact point shared on WhatsApp)', start: '8:30 AM',
-    highlights: ['Senso-ji temple and Nakamise shopping street in Asakusa', 'Views of Tokyo Skytree from the Sumida River', 'Imperial Palace outer gardens', 'Meiji Shrine in its forest park', 'Takeshita Street in Harajuku', 'Shibuya Crossing and the Hachiko statue'],
-    itinerary: [['8:30 AM', 'Meet the group and guide in central Tokyo'], ['9:30 AM', 'Asakusa: Senso-ji temple and Nakamise street'], ['11:30 AM', 'Sumida River and Skytree photo stop'], ['1:00 PM', 'Lunch break (veg options suggested)'], ['2:30 PM', 'Meiji Shrine and Harajuku'], ['5:00 PM', 'Shibuya Crossing, then the tour ends']],
-  },
-  {
     slug: 'mt-fuji-hakone-day-tour', name: 'Mt Fuji & Hakone', city: 'Mt Fuji', citySlug: 'mt-fuji',
     photo: PHOTOS.fuji, hours: 11, rating: '4.9', reviews: '980+', price: '7,499',
     summary: 'A full day trip from Tokyo to Lake Kawaguchi, the Chureito Pagoda and Hakone, with the best Mt Fuji viewpoints on a clear day.',
@@ -52,8 +44,16 @@ export const TOURS = [
     itinerary: [['8:00 AM', 'Coach leaves Shinjuku'], ['10:30 AM', 'Chureito Pagoda viewpoint'], ['12:00 PM', 'Lake Kawaguchi and lunch break'], ['2:00 PM', 'Oshino Hakkai village'], ['4:00 PM', 'Lake Ashi, Hakone'], ['7:00 PM', 'Back in Tokyo']],
   },
   {
+    slug: 'tokyo-city-tour', name: 'Tokyo City Tour', city: 'Tokyo', citySlug: 'tokyo',
+    photo: PHOTOS.tokyo, hours: 9, rating: '4.9', reviews: '1,200+', price: '5,999',
+    summary: 'See old and new Tokyo in one day: Senso-ji temple in Asakusa, Meiji Shrine, Harajuku and the famous Shibuya Crossing, with a guide who knows what Indian travellers need.',
+    meeting: 'Central Tokyo (exact point shared on WhatsApp)', start: '8:30 AM',
+    highlights: ['Senso-ji temple and Nakamise shopping street in Asakusa', 'Views of Tokyo Skytree from the Sumida River', 'Imperial Palace outer gardens', 'Meiji Shrine in its forest park', 'Takeshita Street in Harajuku', 'Shibuya Crossing and the Hachiko statue'],
+    itinerary: [['8:30 AM', 'Meet the group and guide in central Tokyo'], ['9:30 AM', 'Asakusa: Senso-ji temple and Nakamise street'], ['11:30 AM', 'Sumida River and Skytree photo stop'], ['1:00 PM', 'Lunch break (veg options suggested)'], ['2:30 PM', 'Meiji Shrine and Harajuku'], ['5:00 PM', 'Shibuya Crossing, then the tour ends']],
+  },
+  {
     slug: 'kyoto-highlights-day-tour', name: 'Kyoto Highlights', city: 'Kyoto', citySlug: 'kyoto',
-    photo: PHOTOS.kyoto, hours: 10, rating: '4.8', reviews: '870+', price: '6,499',
+    photo: PHOTOS.kyoto, hours: 9, rating: '4.8', reviews: '870+', price: '6,499',
     summary: 'The Kyoto everyone dreams of: thousands of red torii gates at Fushimi Inari, Kiyomizu-dera temple, the old Gion district and the Golden Pavilion.',
     meeting: 'Kyoto or Osaka (exact point shared on WhatsApp)', start: '8:30 AM',
     highlights: ['Fushimi Inari shrine and its torii gate tunnels', 'Kiyomizu-dera temple and its wooden stage', 'Walk through the Gion geisha district', 'Kinkaku-ji, the Golden Pavilion', 'Arashiyama bamboo grove'],

@@ -50,8 +50,8 @@ const org = { '@context': 'https://schema.org', '@type': 'TravelAgency', name: '
       <nav class="nav" aria-label="Main">
         {nav.map(([label, href]) => <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>)}
       </nav>
-      <a class="wa-outline" href={waLink(waText)} target="_blank" rel="noopener">
-        <span class="ico" set:html={WA_ICON} />WhatsApp
+      <a class="wa-outline" href={waLink(waText)} target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+        <span class="ico" set:html={WA_ICON} /><span class="wa-txt">WhatsApp</span>
       </a>
     </div>
   </header>

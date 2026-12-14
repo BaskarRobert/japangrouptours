@@ -4,7 +4,7 @@ const { tour: t } = Astro.props;
 const url = `/tours/${t.slug}/`;
 const wa = `Hi, I want to book the ${t.name} (₹${t.price} per person).`;
 ---
-<li class="tour" data-cities={[t.city, t.alsoCity].filter(Boolean).join("|")} data-price={t.price.replace(/,/g, "")} data-hours={t.hours} data-rating={t.rating} data-wa={wa}>
+<li class="tour" data-cities={[t.city, t.alsoCity].filter(Boolean).join("|")} data-price={t.price.replace(/,/g, "")} data-hours={t.hours} data-rating={t.rating} data-reviews={t.reviews.replace(/[^0-9]/g, "")} data-wa={wa}>
   <a href={url} class="tour-thumb"><img src={img(t.photo, 480)} alt={t.name} width="240" height="105" loading="lazy" /></a>
   <div class="tour-info">
     <h3><a href={url}>{t.name}</a></h3>

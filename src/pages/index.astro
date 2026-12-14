@@ -43,6 +43,7 @@ import { TOURS, CITIES, GUIDES, PHOTOS, img } from '../data/site.js';
         </label>
         <button type="submit" class="search-btn" aria-label="Search tours">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
+          <span class="search-txt">Search tours</span>
         </button>
       </form>
     </section>
@@ -194,7 +195,10 @@ import { TOURS, CITIES, GUIDES, PHOTOS, img } from '../data/site.js';
         e.preventDefault();
         document.dispatchEvent(new CustomEvent('tour-search', { detail: { city: city.value || 'all', date: date.value, guests: guests.value } }));
       });
-      city.addEventListener('change', () => form.requestSubmit());
+      // Picking a city filters the list straight away, without jumping away from the search box
+      city.addEventListener('change', () => {
+        document.dispatchEvent(new CustomEvent('tour-search', { detail: { city: city.value || 'all', date: date.value, guests: guests.value, scroll: false } }));
+      });
       document.addEventListener('tour-city', (e) => { city.value = (e as CustomEvent).detail; });
       document.addEventListener('tour-search-cleared', () => { form.reset(); date.type = 'text'; });
     }

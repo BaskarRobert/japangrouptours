@@ -44,13 +44,14 @@ const sorts = [['rec', 'Recommended'], ['price-asc', 'Price: low to high'], ['pr
     const num = (r: HTMLElement, k: string) => parseFloat(r.dataset[k] ?? '0');
     const fmtDate = (d: string) => new Date(d + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 
-    const render = () => {
+    const flash = () => { list.classList.remove('flash'); void list.offsetWidth; list.classList.add('flash'); };
+    const render = (animate = false) => {
       const sorted = [...rows].sort((a, b) => {
         switch (state.sort) {
           case 'price-asc': return num(a, 'price') - num(b, 'price');
           case 'price-desc': return num(b, 'price') - num(a, 'price');
-          case 'rating': return num(b, 'rating') - num(a, 'rating') || num(a, 'order') - num(b, 'order');
-          case 'short': return num(a, 'hours') - num(b, 'hours') || num(a, 'order') - num(b, 'order');
+          case 'rating': return num(b, 'rating') - num(a, 'rating') || num(b, 'reviews') - num(a, 'reviews');
+          case 'short': return num(a, 'hours') - num(b, 'hours') || num(a, 'price') - num(b, 'price');
           default: return num(a, 'order') - num(b, 'order');
         }
       });
@@ -75,7 +76,8 @@ const sorts = [['rec', 'Recommended'], ['price-asc', 'Price: low to high'], ['pr
       const extra = [state.guests, state.date && fmtDate(state.date)].filter(Boolean).join(', ');
       result.innerHTML = '';
       const text = document.createElement('span');
-      text.textContent = `${shown} ${shown === 1 ? 'tour' : 'tours'}${where}${extra ? ` · ${extra}` : ''}`;
+      const sortName = state.sort === 'rec' ? '' : ` · sorted by ${(menu.querySelector(`[data-sort="${state.sort}"]`)?.textContent ?? '').toLowerCase()}`;
+      text.textContent = `${shown} ${shown === 1 ? 'tour' : 'tours'}${where}${extra ? ` · ${extra}` : ''}${sortName}`;
       result.appendChild(text);
       if (state.city !== 'all' || state.date || state.guests) {
         const clear = document.createElement('button');
@@ -88,11 +90,12 @@ const sorts = [['rec', 'Recommended'], ['price-asc', 'Price: low to high'], ['pr
         });
         result.appendChild(clear);
       }
+      if (animate) flash();
       empty.hidden = shown > 0;
       empty.textContent = 'No tours match yet. Message us on WhatsApp and we will find one for you.';
     };
 
-    chips.forEach((c) => c.addEventListener('click', () => { state.city = c.dataset.filter ?? 'all'; document.dispatchEvent(new CustomEvent('tour-city', { detail: state.city })); render(); }));
+    chips.forEach((c) => c.addEventListener('click', () => { state.city = c.dataset.filter ?? 'all'; document.dispatchEvent(new CustomEvent('tour-city', { detail: state.city })); render(true); }));
 
     const open = (on: boolean) => { menu.hidden = !on; btn.setAttribute('aria-expanded', String(on)); };
     btn.addEventListener('click', (e) => { e.stopPropagation(); open(menu.hidden); });
@@ -103,7 +106,7 @@ const sorts = [['rec', 'Recommended'], ['price-asc', 'Price: low to high'], ['pr
         label.textContent = 'Sort: ' + o.textContent;
         open(false);
         btn.focus();
-        render();
+        render(true);
       };
       o.addEventListener('click', pick);
       o.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
@@ -113,9 +116,10 @@ const sorts = [['rec', 'Recommended'], ['price-asc', 'Price: low to high'], ['pr
 
     document.addEventListener('tour-search', (e) => {
       const d = (e as CustomEvent).detail;
-      Object.assign(state, d);
-      render();
-      tools.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const { scroll = true, ...rest } = d;
+      Object.assign(state, rest);
+      render(true);
+      if (scroll) tools.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     render();
   }

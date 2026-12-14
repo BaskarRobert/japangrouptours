@@ -298,7 +298,26 @@
 .result-line button:hover { text-decoration: underline; }
 .tour-empty { padding: 28px; text-align: center; color: var(--muted); border: 1px dashed #CDD5E4; border-radius: 16px; list-style: none; }
 .tour-tools { scroll-margin-top: 90px; }
-.field input[type="date"] { flex: 1; min-width: 0; border: 0; background: transparent; font: 500 16px Inter, sans-serif; color: var(--ink); padding: 13px 2px; cursor: pointer; }
-.field input[type="date"]:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 8px; }
+.field input { flex: 1; min-width: 0; border: 0; outline: 0; -webkit-appearance: none; appearance: none; background: transparent; font: 500 16px Inter, sans-serif; color: var(--ink); padding: 13px 2px; cursor: pointer; }
+.field input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 8px; }
 .field input[type="date"]:invalid, .field input[type="date"][data-empty="true"] { color: var(--ink); }
 @media (max-width: 640px) { .sort-menu { right: auto; left: 0; } .section-head .sort { margin-left: auto; } }
+
+/* Brief highlight when the tour list changes, so a sort or filter is visible */
+.tour-list.flash > .tour:not([hidden]) { animation: tourFlash .45s ease; }
+@keyframes tourFlash { from { opacity: .25; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .tour-list.flash > .tour { animation: none; } }
+
+/* Phone: heading on its own line, sort button under it; header WhatsApp becomes an icon on small screens */
+@media (max-width: 640px) {
+  .tour-tools .section-head { flex-wrap: wrap; row-gap: 14px; }
+  .tour-tools .section-head h2 { flex: 1 1 100%; }
+  .tour-tools .section-head .sort { margin-left: 0; }
+}
+@media (max-width: 420px) {
+  .header .wa-outline .wa-txt { display: none; }
+  .header .wa-outline { padding: 8px; }
+}
+.field input::placeholder { color: var(--ink); opacity: 1; }
+.search-txt { display: none; }
+@media (max-width: 640px) { .search-btn { gap: 8px; font: 600 16px Inter, sans-serif; } .search-btn .search-txt { display: inline; } }
