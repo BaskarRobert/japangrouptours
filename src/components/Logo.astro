@@ -1,17 +1,27 @@
 ---
 const { light = false } = Astro.props;
 ---
-<a href="/" class="logo" aria-label="Japangrouptours.in home">
-  <svg width="52" height="30" viewBox="0 0 52 30" aria-hidden="true">
-    <circle cx="33" cy="9" r="8" fill="#E62E2D" />
-    <path d="M1 29 L18 9 Q21 6 24 9 L44 29 Z" fill={light ? '#FFFFFF' : '#1550E6'} />
-    <path d="M18 9 Q21 6 24 9 L28 14 L25 13 L22 16 L20 13 L17 15 L14 14 Z" fill={light ? '#1550E6' : '#FFFFFF'} />
-    <path d="M30 29 L40 18 L51 29 Z" fill={light ? '#C9D7FF' : '#0B2C8F'} />
-  </svg>
-  <span style={light ? 'color:#fff' : ''}>Japangrouptours.in</span>
+<a href="/" class:list={['logo', { light }]} aria-label="Japangrouptours.in home">
+  <img src="/logo/emblem-160.png" alt="" width="54" height="54" />
+  <span class="words">
+    <span class="name">Japan Group Tours<span class="tld">.in</span></span>
+    <span class="tag">Curated tours for Indian travelers</span>
+  </span>
 </a>
 
 <style>
-  .logo { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: #0E1630; font: 700 19px/1 'Poppins', sans-serif; letter-spacing: -0.01em; }
-  @media (max-width: 640px) { .logo { font-size: 16px; gap: 6px; } .logo svg { width: 42px; height: 24px; } }
+  .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: #13224F; }
+  .logo img { width: 54px; height: 54px; flex: 0 0 54px; }
+  .words { display: flex; flex-direction: column; gap: 3px; }
+  .name { font: 800 19px/1 'Poppins', sans-serif; text-transform: uppercase; letter-spacing: -0.01em; white-space: nowrap; }
+  .tld { color: #F7931E; text-transform: none; }
+  .tag { font: 600 8.6px/1 'Poppins', sans-serif; text-transform: uppercase; letter-spacing: .07em; white-space: nowrap; }
+  .light { color: #fff; }
+  .light img { background: #fff; border-radius: 50%; }
+  @media (max-width: 640px) {
+    .logo { gap: 8px; }
+    .logo img { width: 42px; height: 42px; flex-basis: 42px; }
+    .name { font-size: 15px; }
+    .tag { font-size: 6.8px; }
+  }
 </style>
