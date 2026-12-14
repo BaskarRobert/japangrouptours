@@ -282,3 +282,23 @@
   .lead { font-size: 16.5px; }
 }
 .section-title { font-size: clamp(26px, 3vw, 34px); font-weight: 800; letter-spacing: -0.03em; }
+
+/* Sort menu and results */
+.sort { position: relative; }
+.filter-btn[aria-expanded="true"] { border-color: var(--blue); box-shadow: 0 4px 14px rgba(21,80,230,.12); }
+.filter-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.filter-btn .chev { transition: transform .2s; }
+.sort-menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 15; min-width: 220px; margin: 0; padding: 6px; list-style: none; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 20px 40px -12px rgba(14,22,48,.25); }
+.sort-menu li { padding: 10px 14px; border-radius: 10px; font-size: 15px; cursor: pointer; }
+.sort-menu li:hover, .sort-menu li:focus-visible { background: var(--soft); outline: none; }
+.sort-menu li[aria-selected="true"] { color: var(--blue); font-weight: 600; }
+.sort-menu li[aria-selected="true"]::after { content: "✓"; float: right; }
+.result-line { display: flex; align-items: center; gap: 12px; margin: 16px 0 0; font-size: 14.5px; color: var(--muted); min-height: 22px; }
+.result-line button { border: 0; background: none; color: var(--blue); font: 600 14.5px Inter, sans-serif; cursor: pointer; padding: 0; }
+.result-line button:hover { text-decoration: underline; }
+.tour-empty { padding: 28px; text-align: center; color: var(--muted); border: 1px dashed #CDD5E4; border-radius: 16px; list-style: none; }
+.tour-tools { scroll-margin-top: 90px; }
+.field input[type="date"] { flex: 1; min-width: 0; border: 0; background: transparent; font: 500 16px Inter, sans-serif; color: var(--ink); padding: 13px 2px; cursor: pointer; }
+.field input[type="date"]:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 8px; }
+.field input[type="date"]:invalid, .field input[type="date"][data-empty="true"] { color: var(--ink); }
+@media (max-width: 640px) { .sort-menu { right: auto; left: 0; } .section-head .sort { margin-left: auto; } }

@@ -1,0 +1,122 @@
+---
+import { WHATSAPP_NUMBER } from '../data/site.js';
+// City chips + sort menu + result line. Works on the .tour-list that follows it.
+const { cities = ['Tokyo', 'Mt Fuji', 'Kyoto', 'Osaka', 'Nara'], showHead = true, title = 'Find your day tour' } = Astro.props;
+const sorts = [['rec', 'Recommended'], ['price-asc', 'Price: low to high'], ['price-desc', 'Price: high to low'], ['rating', 'Top rated'], ['short', 'Shortest first']];
+---
+<div class="tour-tools" data-tour-tools data-wa={WHATSAPP_NUMBER}>
+  <div class="section-head">
+    {showHead ? <h2>{title}</h2> : <span />}
+    <div class="sort">
+      <button type="button" class="filter-btn" aria-haspopup="listbox" aria-expanded="false" data-sort-btn>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" /><circle cx="16" cy="7" r="2" /><circle cx="10" cy="17" r="2" /></svg>
+        <span data-sort-label>Sort: Recommended</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+      </button>
+      <ul class="sort-menu" role="listbox" aria-label="Sort tours" hidden data-sort-menu>
+        {sorts.map(([v, label], i) => <li role="option" tabindex="0" data-sort={v} aria-selected={i === 0 ? 'true' : 'false'}>{label}</li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="chips" role="group" aria-label="Filter by city">
+    <button type="button" class="chip active" data-filter="all" aria-pressed="true">All tours</button>
+    {cities.map((c) => <button type="button" class="chip" data-filter={c} aria-pressed="false">{c}</button>)}
+  </div>
+  <p class="result-line" aria-live="polite" data-result></p>
+</div>
+
+<script>
+  const tools = document.querySelector<HTMLElement>('[data-tour-tools]');
+  const list = tools?.parentElement?.querySelector<HTMLElement>('.tour-list');
+  if (tools && list) {
+    const WHATSAPP_NUMBER = tools.dataset.wa ?? '';
+    const rows = [...list.querySelectorAll<HTMLElement>('.tour')];
+    rows.forEach((r, i) => (r.dataset.order = String(i)));
+    const chips = [...tools.querySelectorAll<HTMLButtonElement>('.chip')];
+    const btn = tools.querySelector<HTMLButtonElement>('[data-sort-btn]')!;
+    const menu = tools.querySelector<HTMLElement>('[data-sort-menu]')!;
+    const label = tools.querySelector<HTMLElement>('[data-sort-label]')!;
+    const result = tools.querySelector<HTMLElement>('[data-result]')!;
+    const empty = document.createElement('li');
+    empty.className = 'tour-empty';
+    list.appendChild(empty);
+    const state = { city: 'all', sort: 'rec', date: '', guests: '' };
+    const num = (r: HTMLElement, k: string) => parseFloat(r.dataset[k] ?? '0');
+    const fmtDate = (d: string) => new Date(d + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+
+    const render = () => {
+      const sorted = [...rows].sort((a, b) => {
+        switch (state.sort) {
+          case 'price-asc': return num(a, 'price') - num(b, 'price');
+          case 'price-desc': return num(b, 'price') - num(a, 'price');
+          case 'rating': return num(b, 'rating') - num(a, 'rating') || num(a, 'order') - num(b, 'order');
+          case 'short': return num(a, 'hours') - num(b, 'hours') || num(a, 'order') - num(b, 'order');
+          default: return num(a, 'order') - num(b, 'order');
+        }
+      });
+      let shown = 0;
+      sorted.forEach((r) => {
+        const ok = state.city === 'all' || (r.dataset.cities ?? '').split('|').includes(state.city);
+        r.hidden = !ok;
+        if (ok) shown++;
+        list.insertBefore(r, empty);
+        let msg = r.dataset.wa ?? '';
+        if (state.guests) msg += ` Group size: ${state.guests}.`;
+        msg += state.date ? ` Our preferred date is ${fmtDate(state.date)}.` : ' Please share available dates.';
+        const a = r.querySelector<HTMLAnchorElement>('.wa-btn');
+        if (a) a.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      });
+      chips.forEach((c) => {
+        const on = (c.dataset.filter ?? 'all') === state.city;
+        c.classList.toggle('active', on);
+        c.setAttribute('aria-pressed', String(on));
+      });
+      const where = state.city === 'all' ? '' : ` in ${state.city}`;
+      const extra = [state.guests, state.date && fmtDate(state.date)].filter(Boolean).join(', ');
+      result.innerHTML = '';
+      const text = document.createElement('span');
+      text.textContent = `${shown} ${shown === 1 ? 'tour' : 'tours'}${where}${extra ? ` · ${extra}` : ''}`;
+      result.appendChild(text);
+      if (state.city !== 'all' || state.date || state.guests) {
+        const clear = document.createElement('button');
+        clear.type = 'button';
+        clear.textContent = 'Clear';
+        clear.addEventListener('click', () => {
+          Object.assign(state, { city: 'all', date: '', guests: '' });
+          document.dispatchEvent(new CustomEvent('tour-search-cleared'));
+          render();
+        });
+        result.appendChild(clear);
+      }
+      empty.hidden = shown > 0;
+      empty.textContent = 'No tours match yet. Message us on WhatsApp and we will find one for you.';
+    };
+
+    chips.forEach((c) => c.addEventListener('click', () => { state.city = c.dataset.filter ?? 'all'; document.dispatchEvent(new CustomEvent('tour-city', { detail: state.city })); render(); }));
+
+    const open = (on: boolean) => { menu.hidden = !on; btn.setAttribute('aria-expanded', String(on)); };
+    btn.addEventListener('click', (e) => { e.stopPropagation(); open(menu.hidden); });
+    menu.querySelectorAll<HTMLElement>('[data-sort]').forEach((o) => {
+      const pick = () => {
+        state.sort = o.dataset.sort ?? 'rec';
+        menu.querySelectorAll('[data-sort]').forEach((x) => x.setAttribute('aria-selected', String(x === o)));
+        label.textContent = 'Sort: ' + o.textContent;
+        open(false);
+        btn.focus();
+        render();
+      };
+      o.addEventListener('click', pick);
+      o.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+    });
+    document.addEventListener('click', (e) => { if (!menu.hidden && !menu.contains(e.target as Node)) open(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { open(false); btn.focus(); } });
+
+    document.addEventListener('tour-search', (e) => {
+      const d = (e as CustomEvent).detail;
+      Object.assign(state, d);
+      render();
+      tools.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    render();
+  }
+</script>

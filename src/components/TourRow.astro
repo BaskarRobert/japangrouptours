@@ -2,8 +2,9 @@
 import { img, waLink, WA_ICON } from '../data/site.js';
 const { tour: t } = Astro.props;
 const url = `/tours/${t.slug}/`;
+const wa = `Hi, I want to book the ${t.name} (₹${t.price} per person).`;
 ---
-<li class="tour" data-city={t.city}>
+<li class="tour" data-cities={[t.city, t.alsoCity].filter(Boolean).join("|")} data-price={t.price.replace(/,/g, "")} data-hours={t.hours} data-rating={t.rating} data-wa={wa}>
   <a href={url} class="tour-thumb"><img src={img(t.photo, 480)} alt={t.name} width="240" height="105" loading="lazy" /></a>
   <div class="tour-info">
     <h3><a href={url}>{t.name}</a></h3>
@@ -18,7 +19,7 @@ const url = `/tours/${t.slug}/`;
     <strong>₹{t.price}</strong>
     <span>per person</span>
   </div>
-  <a class="wa-btn" href={waLink(`Hi, I want to book the ${t.name} (₹${t.price} per person). Please share available dates.`)} target="_blank" rel="noopener">
+  <a class="wa-btn" href={waLink(wa + ' Please share available dates.')} target="_blank" rel="noopener">
     <span class="ico" set:html={WA_ICON} />
     <span>Enquire on<br />WhatsApp</span>
   </a>

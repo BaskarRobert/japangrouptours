@@ -60,7 +60,7 @@ export const TOURS = [
     itinerary: [['8:30 AM', 'Meet the group and guide'], ['9:00 AM', 'Fushimi Inari shrine'], ['11:00 AM', 'Kiyomizu-dera and the old lanes around it'], ['1:00 PM', 'Lunch break (veg options suggested)'], ['2:30 PM', 'Kinkaku-ji, the Golden Pavilion'], ['4:00 PM', 'Arashiyama bamboo grove, then the tour ends']],
   },
   {
-    slug: 'osaka-nara-day-tour', name: 'Osaka & Nara', city: 'Osaka', citySlug: 'osaka',
+    slug: 'osaka-nara-day-tour', name: 'Osaka & Nara', city: 'Osaka', alsoCity: 'Nara', citySlug: 'osaka',
     photo: PHOTOS.osaka, hours: 10, rating: '4.8', reviews: '760+', price: '6,999',
     summary: 'Osaka Castle and the lights of Dotonbori, plus the friendly deer of Nara Park and the giant Buddha of Todai-ji, all in one easy day.',
     meeting: 'Osaka (exact point shared on WhatsApp)', start: '8:30 AM',

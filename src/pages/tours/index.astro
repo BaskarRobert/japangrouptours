@@ -3,27 +3,16 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import TourRow from '../../components/TourRow.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import TourTools from '../../components/TourTools.astro';
 import { TOURS } from '../../data/site.js';
-const filters = ['All tours', 'Tokyo', 'Mt Fuji', 'Kyoto', 'Osaka'];
 ---
 <Base title="Shared Day Tours in Japan for Indian Travellers | Japangrouptours.in" description="Book shared day tours in Tokyo, Mt Fuji, Kyoto, Osaka and Nara. Prices in rupees per person, veg meal help and easy booking on WhatsApp.">
   <main>
     <PageHead crumbs={[]} title="Shared day tours in Japan" lead="Join a small group with a guide and see Japan's best places in one easy day. Every tour is priced in rupees per person and booked over WhatsApp." />
     <section class="container section page-end" style="padding-top:28px">
-      <div class="chips" role="group" aria-label="Filter by city">
-        {filters.map((f, i) => <button type="button" class:list={['chip', { active: i === 0 }]} data-filter={i === 0 ? 'all' : f}>{f}</button>)}
-      </div>
+      <TourTools showHead={false} />
       <ul class="tour-list">{TOURS.map((t) => <TourRow tour={t} />)}</ul>
       <CtaBand />
     </section>
   </main>
-  <script>
-    const chips = document.querySelectorAll<HTMLButtonElement>('.chip');
-    const tours = document.querySelectorAll<HTMLElement>('.tour');
-    chips.forEach((c) => c.addEventListener('click', () => {
-      const city = c.dataset.filter ?? 'all';
-      chips.forEach((x) => x.classList.toggle('active', x === c));
-      tours.forEach((t) => { t.hidden = !(city === 'all' || t.dataset.city === city); });
-    }));
-  </script>
 </Base>
