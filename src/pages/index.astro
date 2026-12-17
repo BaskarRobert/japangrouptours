@@ -52,50 +52,63 @@ import { TOURS, CITIES, GUIDES, PHOTOS, img } from '../data/site.js';
     </section>
 
     <!-- Made for Indian travellers -->
-    <section class="container section">
-      <div class="made">
-        <h2>Made for Indian travellers</h2>
-        <ul class="made-list">
-          <li>
-            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M8 32h32M11 32a13 13 0 0 1 26 0M24 15v4M20 15h8M6 38h36" /></svg>
-            Veg &amp; Jain<br />meals
-          </li>
-          <li>
-            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M24 8c9.4 0 17 6 17 13.5S33.4 35 24 35c-1.8 0-3.6-.2-5.2-.7L10 38l2.4-6.6C9 29 7 25.5 7 21.5 7 14 14.6 8 24 8z" /><circle cx="17" cy="21.5" r="1.6" fill="currentColor" /><circle cx="24" cy="21.5" r="1.6" fill="currentColor" /><circle cx="31" cy="21.5" r="1.6" fill="currentColor" /></svg>
-            Hindi &amp;<br />Tamil help
-          </li>
-          <li>
-            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="12" y="6" width="24" height="36" rx="3" /><circle cx="24" cy="20" r="6" /><path d="M18 20h12M24 14c-2 2-2 10 0 12M24 14c2 2 2 10 0 12M17 32h14M19 37h10" /></svg>
-            Visa<br />guidance
-          </li>
-          <li>
-            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="24" cy="15" r="5" /><circle cx="12" cy="19" r="4" /><circle cx="36" cy="19" r="4" /><path d="M15 36c0-6 4-10 9-10s9 4 9 10M4 36c0-5 3-8 8-8 1.6 0 3 .3 4 1M44 36c0-5-3-8-8-8-1.6 0-3 .3-4 1" /></svg>
-            Small<br />groups
-          </li>
-        </ul>
-        <div class="made-photo">
-          <img src={img(PHOTOS.travellers, 900)} alt="Indian family visiting Osaka Castle" width="460" height="260" loading="lazy" />
+    <section id="why" class="container section">
+      <div class="why">
+        <img class="why-photo" src={img(PHOTOS.whyMain, 1100)} alt="Indian traveller smiling under the torii gates at Fushimi Inari, Kyoto" width="560" height="400" loading="lazy" />
+        <div class="why-body">
+          <h2>Made for Indian travellers</h2>
+          <ul class="why-list">
+            <li>
+              <svg class="why-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 26c-1-6 1-12 7-16 4-2 8-2 10-2-.5 5-2 10-7 13-3 2-6 3-10 5z" fill="#3BB273" /><path d="M24 26c0-5-2-9-7-12-3-1.5-6-2-8-2 .5 4 2 8 6 10 3 2 6 3 9 4z" fill="#7ED3A0" /><path d="M6 25h36c0 9-7 16-16 16h-4C13 41 6 34 6 25z" fill="#1F7A4D" /><rect x="14" y="40" width="20" height="3" rx="1.5" fill="#1F7A4D" /></svg>
+              <h3>Veg &amp; Jain meals</h3>
+              <p>Request your preferred meals before you travel.</p>
+            </li>
+            <li>
+              <svg class="why-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M20 18h18a6 6 0 0 1 6 6v9a6 6 0 0 1-6 6h-1v5l-6-5h-5a6 6 0 0 1-6-6z" fill="#8DB4FF" /><path d="M10 6h20a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H17l-7 6v-6a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6z" fill="#1F55E0" /><rect x="11" y="13" width="17" height="3" rx="1.5" fill="#fff" /><rect x="11" y="19" width="11" height="3" rx="1.5" fill="#fff" /></svg>
+              <h3>Hindi &amp; Tamil support</h3>
+              <p>Ask about your tour in Hindi or Tamil.</p>
+            </li>
+            <li>
+              <svg class="why-ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="4" width="30" height="40" rx="5" fill="#5B3FD6" /><rect x="9" y="4" width="6" height="40" rx="3" fill="#4329B5" /><circle cx="26" cy="20" r="8" fill="none" stroke="#fff" stroke-width="2.4" /><path d="M18 20h16M26 12c-3 3-3 13 0 16M26 12c3 3 3 13 0 16" fill="none" stroke="#fff" stroke-width="2.2" /><rect x="19" y="33" width="14" height="3" rx="1.5" fill="#fff" /></svg>
+              <h3>Visa guidance</h3>
+              <p>Check which documents you need for a <a href="/guides/japan-visa-for-indians/">Japan visa</a>.</p>
+            </li>
+            <li>
+              <svg class="why-ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="12" cy="17" r="5" fill="#F4A582" /><circle cx="36" cy="17" r="5" fill="#F4A582" /><path d="M2 37c0-7 4-11 10-11 3 0 5 1 6.5 2.5L14 38H2z" fill="#F4A582" /><path d="M46 37c0-7-4-11-10-11-3 0-5 1-6.5 2.5L34 38h12z" fill="#F4A582" /><circle cx="24" cy="13" r="7" fill="#E0573A" /><path d="M11 40c0-9 6-15 13-15s13 6 13 15z" fill="#E0573A" /></svg>
+              <h3>Small groups</h3>
+              <p>Join other travellers on a shared day tour.</p>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
 
     <!-- How it works -->
-    <section class="container section">
-      <h2>How it works</h2>
-      <div class="steps">
-        <div class="step">
-          <div><b>01</b><h3>Choose a tour</h3></div>
-          <img class="step-art step-img" src="/images/step-choose.webp" alt="" width="96" height="96" loading="lazy" />
-        </div>
-        <div class="step">
-          <div><b>02</b><h3>Chat on<br />WhatsApp</h3></div>
-          <img class="step-art step-img" src="/images/step-whatsapp.webp" alt="" width="96" height="96" loading="lazy" />
-        </div>
-        <div class="step">
-          <div><b>03</b><h3>Confirm<br />your trip</h3></div>
-          <img class="step-art step-img" src="/images/step-confirm.webp" alt="" width="96" height="96" loading="lazy" />
-        </div>
+    <section id="how" class="container section">
+      <div class="section-head">
+        <h2>How it works</h2>
+        <a class="view-all" href="/tours/">Browse tours <span aria-hidden="true">→</span></a>
       </div>
+      <ol class="how-steps">
+        <li class="how-step s1">
+          <p class="how-label">Step 1</p>
+          <svg class="how-art" viewBox="0 0 120 100" aria-hidden="true"><path d="M8 40l30-10 34 10 40-12v56l-40 12-34-10-30 10z" fill="#C7D9FF" /><path d="M38 30v56M72 40v56" stroke="#fff" stroke-width="5" /><path d="M20 78c10-14 26-8 34-2s20 2 26-6" fill="none" stroke="#1F55E0" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 8" /><path d="M64 6a20 20 0 0 1 20 20c0 15-20 34-20 34S44 41 44 26A20 20 0 0 1 64 6z" fill="#1F55E0" /><circle cx="64" cy="26" r="7.5" fill="#fff" /></svg>
+          <h3>Choose a day tour</h3>
+          <p>Pick a destination, travel date and group size. You can leave the date open.</p>
+        </li>
+        <li class="how-step s2">
+          <p class="how-label">Step 2</p>
+          <svg class="how-art" viewBox="0 0 120 100" aria-hidden="true"><path d="M52 34h44a16 16 0 0 1 16 16v14a16 16 0 0 1-16 16h-2l4 14-18-14H52a16 16 0 0 1-16-16V50a16 16 0 0 1 16-16z" fill="#A6E1C2" /><path d="M24 8h52a18 18 0 0 1 18 18v14a18 18 0 0 1-18 18H38L18 74l4-16a18 18 0 0 1-16-18V26A18 18 0 0 1 24 8z" fill="#2E9A5E" /><circle cx="34" cy="33" r="5.5" fill="#fff" /><circle cx="50" cy="33" r="5.5" fill="#fff" /><circle cx="66" cy="33" r="5.5" fill="#fff" /></svg>
+          <h3>Enquire on WhatsApp</h3>
+          <p>Open the prefilled message, add any meal requests or questions, then send it.</p>
+        </li>
+        <li class="how-step s3">
+          <p class="how-label">Step 3</p>
+          <svg class="how-art" viewBox="0 0 120 100" aria-hidden="true"><rect x="22" y="12" width="78" height="46" rx="8" transform="rotate(-10 61 35)" fill="#F7C3AE" /><rect x="14" y="28" width="82" height="52" rx="8" transform="rotate(-10 55 54)" fill="#E2694A" /><path d="M70 30l6 44" transform="rotate(-10 55 54)" stroke="#F7C3AE" stroke-width="3" stroke-dasharray="5 5" /><path d="M30 52l24-4M32 62l14-2.5" stroke="#FCE3D8" stroke-width="5" stroke-linecap="round" /><circle cx="90" cy="72" r="17" fill="#A8382A" stroke="#fff" stroke-width="4" /><path d="M82 72l6 6 10-11" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <h3>Confirm your trip</h3>
+          <p>Review availability and the final price with us. Your booking is complete once we confirm it.</p>
+        </li>
+      </ol>
     </section>
 
     <!-- Traveller stories -->
