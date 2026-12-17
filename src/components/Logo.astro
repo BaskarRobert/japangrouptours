@@ -24,4 +24,10 @@ const { light = false } = Astro.props;
     .name { font-size: 15px; }
     .tag { font-size: 6.8px; }
   }
+  @media (max-width: 360px) {
+    .logo { gap: 6px; }
+    .logo img { width: 34px; height: 34px; flex-basis: 34px; }
+    .name { font-size: 13px; }
+    .tag { font-size: 6px; }
+  }
 </style>
