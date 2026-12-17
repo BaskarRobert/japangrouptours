@@ -542,16 +542,15 @@ html.menu-open .wa-float { display: none; }
 .how-head { text-align: center; max-width: 640px; margin: 0 auto; position: relative; }
 .how-head h2 { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.08; }
 .how-head .lead { margin-left: auto; margin-right: auto; }
-.how-steps { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; position: relative; counter-reset: none; }
-.how-steps::before { content: ""; position: absolute; top: 22px; left: calc(16.66% + 28px); right: calc(16.66% + 28px); border-top: 2px dashed #A9C1F5; }
+.how-steps { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); --gap: 28px; position: relative; counter-reset: none; }
+.how-step:not(:last-child)::after { content: ""; position: absolute; top: 36px; height: 4px; left: calc(50% + 56px); width: calc(100% + var(--gap) - 112px); background: radial-gradient(circle, #7FA3F2 1.8px, transparent 2.2px) 0 50% / 14px 4px repeat-x; }
 .how-step { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
-.how-num { position: relative; z-index: 1; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--blue); color: #fff; font: 700 18px Poppins, sans-serif; box-shadow: 0 0 0 7px #EEF4FF, 0 10px 20px -6px rgba(21,80,230,.55); }
-.how-ico { display: grid; place-items: center; width: 76px; height: 76px; margin: 28px 0 0; border-radius: 24px; background: #fff; color: var(--blue); box-shadow: 0 18px 36px -18px rgba(14,22,48,.35), 0 0 0 1px rgba(14,22,48,.04); transition: transform .3s; }
+.how-ico { position: relative; z-index: 1; display: grid; place-items: center; width: 76px; height: 76px; margin: 0; border-radius: 24px; background: #fff; color: var(--blue); box-shadow: 0 18px 36px -18px rgba(14,22,48,.35), 0 0 0 1px rgba(14,22,48,.04); transition: transform .3s; }
 .how-ico svg { width: 36px; height: 36px; }
 .how-ico.wa { color: #fff; background: linear-gradient(140deg, #2FCB5F 0%, #1E9E3E 100%); box-shadow: 0 18px 36px -16px rgba(30,158,62,.6); }
 .how-ico.wa svg { width: 38px; height: 38px; }
 .how-step:hover .how-ico { transform: translateY(-4px) rotate(-3deg); }
-.how-step h3 { margin-top: 22px; font-size: 21px; font-weight: 700; }
+.how-step h3 { margin-top: 24px; font-size: 21px; font-weight: 700; }
 .how-step p { margin: 10px 0 0; max-width: 30ch; font-size: 15.5px; line-height: 1.6; color: var(--muted); }
 .how-link { display: inline-flex; gap: 6px; margin-top: 12px; color: var(--blue); font-weight: 600; font-size: 15px; text-decoration: none; transition: gap .2s; }
 .how-link:hover { gap: 10px; }
@@ -568,7 +567,7 @@ html.menu-open .wa-float { display: none; }
   .why-list { grid-template-columns: 1fr; gap: 12px; margin-top: 24px; }
   .why-list li { padding: 16px; }
   .how { margin-top: 80px; padding: 72px 0 80px; }
-  .how-steps { gap: 20px; }
+  .how-steps { --gap: 20px; }
   .how-step p { font-size: 15px; }
 }
 @media (max-width: 640px) {
@@ -586,12 +585,13 @@ html.menu-open .wa-float { display: none; }
   .how { margin-top: 64px; padding: 56px 0 64px; }
   .how-head { text-align: left; }
   .how-steps { grid-template-columns: 1fr; gap: 0; margin-top: 36px; }
-  .how-steps::before { top: 23px; bottom: 60px; left: 22px; right: auto; border-top: 0; border-left: 2px dashed #A9C1F5; }
-  .how-step { display: grid; grid-template-columns: 46px minmax(0, 1fr); column-gap: 18px; text-align: left; align-items: start; padding-bottom: 28px; }
+  .how-step:not(:last-child)::after { top: 68px; bottom: 12px; left: 26px; width: 4px; height: auto; background: radial-gradient(circle, #7FA3F2 1.8px, transparent 2.2px) 50% 0 / 4px 12px repeat-y; }
+  .how-step { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 18px; text-align: left; align-items: start; padding-bottom: 28px; }
   .how-step:last-child { padding-bottom: 0; }
-  .how-num { grid-row: 1 / span 4; }
-  .how-ico { display: none; }
-  .how-step h3 { margin-top: 9px; font-size: 19px; grid-column: 2; }
+  .how-ico { grid-row: 1 / span 4; width: 56px; height: 56px; border-radius: 18px; }
+  .how-ico svg { width: 28px; height: 28px; }
+  .how-ico.wa svg { width: 30px; height: 30px; }
+  .how-step h3 { margin-top: 4px; font-size: 19px; grid-column: 2; }
   .how-step p { grid-column: 2; max-width: none; margin-top: 6px; }
   .how-link { grid-column: 2; justify-self: start; }
   .how-cta { align-items: stretch; margin-top: 36px; text-align: center; }
