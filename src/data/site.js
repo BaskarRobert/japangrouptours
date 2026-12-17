@@ -31,6 +31,7 @@ export const PHOTOS = {
   nara: 'day-nara', // deer in Nara Park
   naraCity: 'view6',
   travellers: 'travellers', // Indian family in Osaka
+  whyMain: 'hero-kyoto', // Indian traveller at Fushimi Inari
   storyPriya: 'review-priya',
   storyRohan: 'review-rohan',
   guideVisa: 'hero-kyoto', // traveller at Fushimi Inari
