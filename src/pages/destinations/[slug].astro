@@ -12,10 +12,10 @@ const { c } = Astro.props;
 const tours = TOURS.filter((t) => t.citySlug === c.slug || (c.slug === 'nara' && t.citySlug === 'osaka'));
 const others = CITIES.filter((x) => x.slug !== c.slug);
 ---
-<Base title={`${c.name} Day Tours for Indian Travellers | Japangrouptours.in`} description={`${c.intro.split('.')[0]}. Top sights in ${c.name} and shared day tours with prices in rupees.`} image={img(c.photo, 1200)}>
+<Base title={`${c.name} Day Tours for Indian Travellers | Japangrouptours.in`} description={`${c.intro.split('.')[0]}. Top sights in ${c.name} and shared day tours with prices in rupees.`} image={img(c.banner, 1200)}>
   <main>
     <PageHead crumbs={[['Destinations', '/destinations/']]} title={`${c.name} day tours`} lead={c.intro}>
-      <div class="banner"><img src={img(c.photo, 1400)} alt={c.name} width="1160" height="420" fetchpriority="high" /></div>
+      <div class="banner"><img src={img(c.banner, 1400)} alt={c.name} width="1160" height="420" fetchpriority="high" /></div>
     </PageHead>
 
     <div class="container detail">

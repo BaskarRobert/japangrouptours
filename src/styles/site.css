@@ -522,3 +522,28 @@ html.menu-open .wa-float { display: none; }
   .wa-float { transition: opacity .2s, transform .2s; }
   html:not(.scrolled) .wa-float { opacity: 0; transform: scale(.8); pointer-events: none; }
 }
+
+/* ---- Upgrade from the zip design: tour photos, itinerary, FAQ, price estimate ---- */
+.step-img { object-fit: contain; width: 96px; height: 96px; flex: 0 0 96px; }
+.tour-photos { margin: 28px 0 40px; display: grid; grid-template-columns: 2fr 1fr; gap: 14px; height: clamp(220px, 34vw, 430px); }
+.tour-photos img { width: 100%; height: 100%; object-fit: cover; border-radius: 22px; box-shadow: 0 24px 50px -28px rgba(14,22,48,.45); }
+.plan-note { margin-top: -6px; font-size: 14.5px !important; color: var(--muted) !important; }
+.timeline.plan h3 { font-size: 17px; margin: 2px 0 4px; }
+.timeline.plan span { display: block; font-size: 15.5px; line-height: 1.6; color: #3B4560; }
+.faq { display: grid; gap: 10px; }
+.faq details { border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; background: #fff; }
+.faq summary { cursor: pointer; font-weight: 600; font-size: 16px; list-style-position: outside; }
+.faq details p { margin: 10px 0 0; font-size: 15.5px; }
+.quote-fields { display: grid; gap: 12px; margin-top: 18px; }
+.quote-fields label { display: grid; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--muted); }
+.quote-fields input, .quote-fields select { font: 500 16px Inter, sans-serif; color: var(--ink); padding: 11px 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; width: 100%; min-height: 46px; }
+.quote-fields input:focus-visible, .quote-fields select:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+.estimate { display: flex; justify-content: space-between; align-items: baseline; margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); font-size: 14.5px; color: var(--muted); }
+.estimate output { font: 800 22px Poppins, sans-serif; color: var(--ink); }
+.age-note { margin: 8px 0 0; font-size: 13px !important; line-height: 1.5 !important; color: var(--muted) !important; }
+@media (max-width: 640px) {
+  .tour-photos { grid-template-columns: 1fr; height: auto; }
+  .tour-photos img { height: 240px; }
+  .tour-photos img + img { display: none; }
+  .step-img { width: 72px; height: 72px; flex-basis: 72px; }
+}

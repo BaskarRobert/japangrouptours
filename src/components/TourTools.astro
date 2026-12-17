@@ -57,7 +57,7 @@ const count = (c) => TOURS.filter((t) => t.city === c || t.alsoCity === c).lengt
     const empty = document.createElement('li');
     empty.className = 'tour-empty';
     list.appendChild(empty);
-    const state = { city: 'all', sort: 'rec', date: '', guests: '' };
+    const state = { city: 'all', sort: 'rec', date: '', guests: '', adults: 0, children: 0, infants: 0 };
     const num = (r: HTMLElement, k: string) => parseFloat(r.dataset[k] ?? '0');
     const fmtDate = (d: string) => new Date(d + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 
@@ -83,6 +83,15 @@ const count = (c) => TOURS.filter((t) => t.city === c || t.alsoCity === c).lengt
         msg += state.date ? ` Our preferred date is ${fmtDate(state.date)}.` : ' Please share available dates.';
         const a = r.querySelector<HTMLAnchorElement>('.wa-btn');
         if (a) a.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+        // Carry the chosen date and guests to the tour page's price estimate.
+        const q = new URLSearchParams();
+        if (state.date) q.set('date', state.date);
+        if (state.adults + state.children + state.infants) {
+          q.set('adults', String(state.adults)); q.set('children', String(state.children)); q.set('infants', String(state.infants));
+        }
+        r.querySelectorAll<HTMLAnchorElement>('a[data-tour-link]').forEach((l) => {
+          l.href = (l.dataset.tourLink ?? '') + (q.size ? '?' + q : '');
+        });
       });
       chips.forEach((c) => {
         const on = (c.dataset.filter ?? 'all') === state.city;
@@ -101,7 +110,7 @@ const count = (c) => TOURS.filter((t) => t.city === c || t.alsoCity === c).lengt
         clear.type = 'button';
         clear.textContent = 'Clear';
         clear.addEventListener('click', () => {
-          Object.assign(state, { city: 'all', date: '', guests: '' });
+          Object.assign(state, { city: 'all', date: '', guests: '', adults: 0, children: 0, infants: 0 });
           document.dispatchEvent(new CustomEvent('tour-search-cleared'));
           render();
         });

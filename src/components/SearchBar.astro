@@ -155,7 +155,7 @@ const ICON = {
       if (state.infants) parts.push(`${state.infants} ${state.infants === 1 ? 'infant' : 'infants'}`);
       return parts.join(', ');
     };
-    const fire = (scroll: boolean) => document.dispatchEvent(new CustomEvent('tour-search', { detail: { city: state.city, date: state.date, guests: guestsText(), scroll } }));
+    const fire = (scroll: boolean) => document.dispatchEvent(new CustomEvent('tour-search', { detail: { city: state.city, date: state.date, guests: guestsText(), adults: state.adults, children: state.children, infants: state.infants, scroll } }));
 
     // Where
     const cityOpts = [...seg('city').querySelectorAll<HTMLElement>('[data-city]')];

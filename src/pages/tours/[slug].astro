@@ -3,55 +3,75 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import TourRow from '../../components/TourRow.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { TOURS, INCLUDED, NOT_INCLUDED, EMAIL, img, waLink, WA_ICON } from '../../data/site.js';
+import { TOURS, INCLUDED, NOT_INCLUDED, EMAIL, WHATSAPP_NUMBER, img, waLink, WA_ICON } from '../../data/site.js';
 export function getStaticPaths() {
   return TOURS.map((t) => ({ params: { slug: t.slug }, props: { t } }));
 }
 const { t } = Astro.props;
 const others = TOURS.filter((x) => x.slug !== t.slug);
+const price = Number(t.price.replace(/,/g, ''));
 const wa = `Hi, I want to book the ${t.name} (₹${t.price} per person). Please share available dates.`;
-const jsonld = { '@context': 'https://schema.org', '@type': 'TouristTrip', name: t.name, description: t.summary, image: img(t.photo, 1200), touristType: 'Indian travellers', itinerary: { '@type': 'ItemList', itemListElement: t.highlights.map((h, i) => ({ '@type': 'ListItem', position: i + 1, name: h })) }, offers: { '@type': 'Offer', price: t.price.replace(/,/g, ''), priceCurrency: 'INR', availability: 'https://schema.org/InStock', url: new URL(`/tours/${t.slug}/`, Astro.site).href } };
+const abs = (u) => new URL(u, Astro.site).href;
+const jsonld = { '@context': 'https://schema.org', '@type': 'TouristTrip', name: t.name, description: t.summary, image: abs(img(t.photo, 1600)), touristType: 'Indian travellers', itinerary: { '@type': 'ItemList', itemListElement: t.itinerary.map(([, stop], i) => ({ '@type': 'ListItem', position: i + 1, name: stop })) }, offers: { '@type': 'Offer', price: String(price), priceCurrency: 'INR', availability: 'https://schema.org/InStock', url: abs(`/tours/${t.slug}/`) } };
+const guestOptions = Array.from({ length: 20 }, (_, i) => i + 1);
 ---
-<Base title={`${t.name} for Indian Travellers, ₹${t.price} | Japangrouptours.in`} description={`${t.summary.split('.')[0]}. Shared day tour, about ${t.hours} hours, ₹${t.price} per person. Book on WhatsApp.`} image={img(t.photo, 1200)} jsonld={jsonld} waText={wa}>
+<Base title={`${t.name} for Indian Travellers, ₹${t.price} | Japangrouptours.in`} description={`${t.summary.split('.')[0]}. Shared day tour, about ${t.hours} hours, ₹${t.price} per person. Book on WhatsApp.`} image={img(t.photo, 1600)} jsonld={jsonld} waText={wa}>
   <main>
-    <PageHead crumbs={[['Tours', '/tours/'], [t.city, `/destinations/${t.citySlug}/`]]} title={t.name}>
+    <PageHead crumbs={[['Tours', '/tours/'], [t.city, `/destinations/${t.citySlug}/`]]} title={t.name} lead={t.summary}>
       <ul class="facts">
-        <li>Full day, about {t.hours} hours</li>
-        <li>Starts {t.start}</li>
-        <li>Shared small group</li>
+        <li>Shared day tour · {t.hours} hours</li>
+        <li>{t.start} – {t.end} JST</li>
+        <li>Meet at {t.meeting}</li>
         <li><span class="star">★</span> {t.rating} ({t.reviews} reviews)</li>
       </ul>
-      <div class="banner"><img src={img(t.photo, 1400)} alt={t.name} width="1160" height="420" fetchpriority="high" /></div>
+      <div class="tour-photos">
+        <img src={img(t.photo, 1600)} alt={t.photoAlt} width="760" height="430" fetchpriority="high" />
+        <img src={img(t.photo2, 1100)} alt={t.photo2Alt} width="380" height="430" loading="lazy" />
+      </div>
     </PageHead>
 
     <div class="container detail page-end">
       <article>
-        <h2>About this tour</h2>
-        <p>{t.summary}</p>
-
         <h2>Highlights</h2>
         <ul class="ticks">{t.highlights.map((h) => <li>{h}</li>)}</ul>
 
-        <h2>Itinerary</h2>
-        <ol class="timeline">{t.itinerary.map(([time, what]) => <li><b>{time}</b><span>{what}</span></li>)}</ol>
+        <h2>{t.dayTitle}</h2>
+        <p class="plan-note">Sample itinerary · All times are local and approximate.</p>
+        <ol class="timeline plan">{t.itinerary.map(([time, stop, about]) => <li><b>{time}</b><h3>{stop}</h3><span>{about}</span></li>)}</ol>
 
         <h2>What's included</h2>
+        <p>{t.included}</p>
         <div class="two">
           <div><h3>Included</h3><ul class="ticks">{INCLUDED.map((x) => <li>{x}</li>)}</ul></div>
           <div><h3>Not included</h3><ul class="ticks no">{NOT_INCLUDED.map((x) => <li>{x}</li>)}</ul></div>
         </div>
 
         <h2>Meeting point</h2>
-        <p>{t.meeting}. Please reach 15 minutes before {t.start}.</p>
+        <p>{t.meeting}. Please reach 15 minutes before {t.start}. We confirm the exact exit and meeting landmark on WhatsApp.</p>
 
-        <p class="note">Times are a guide and can change with traffic, weather and seasons. We confirm the exact plan, meeting point and inclusions on WhatsApp before you pay.</p>
+        <h2>Before you go</h2>
+        <div class="faq">
+          {t.faq.map(([q, a], i) => <details open={i === 0}><summary>{q}</summary><p>{a}</p></details>)}
+        </div>
+
+        <p class="note">Sample prices and times. They can change with traffic, weather and seasons. We confirm the exact plan, meeting point and inclusions on WhatsApp before you pay.</p>
       </article>
 
-      <aside class="book-card" aria-label="Book this tour">
+      <aside class="book-card" id="quote" aria-label="Book this tour" data-quote data-price={price} data-name={t.name} data-wa={WHATSAPP_NUMBER}>
         <div class="from">Price from</div>
         <div class="amount">₹{t.price}</div>
         <div class="pp">per person, shared tour</div>
-        <a class="wa-btn" href={waLink(wa)} target="_blank" rel="noopener"><span class="ico" set:html={WA_ICON} />Enquire on WhatsApp</a>
+        <div class="quote-fields">
+          <label>Travel date<input type="date" data-q-date /></label>
+          <label>Travellers
+            <select data-q-people>
+              {guestOptions.map((n) => <option value={n} selected={n === 2}>{n} {n === 1 ? 'guest' : 'guests'}</option>)}
+            </select>
+          </label>
+        </div>
+        <div class="estimate">Estimated total <output data-q-total>₹{(price * 2).toLocaleString('en-IN')}</output></div>
+        <p class="age-note" data-q-note hidden></p>
+        <a class="wa-btn" data-q-wa href={waLink(wa)} target="_blank" rel="noopener"><span class="ico" set:html={WA_ICON} />Enquire on WhatsApp</a>
         <a class="alt" href={`mailto:${EMAIL}?subject=${encodeURIComponent(t.name + ' enquiry')}`}>or email {EMAIL}</a>
         <ul>
           <li>No online payment needed to enquire</li>
@@ -68,3 +88,46 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'TouristTrip', name:
     </section>
   </main>
 </Base>
+
+<script>
+  // Price estimate: reads ?date=&adults=&children=&infants= passed from the search bar.
+  const box = document.querySelector<HTMLElement>('[data-quote]');
+  if (box) {
+    const price = Number(box.dataset.price);
+    const name = box.dataset.name ?? '';
+    const phone = box.dataset.wa ?? '';
+    const date = box.querySelector<HTMLInputElement>('[data-q-date]')!;
+    const people = box.querySelector<HTMLSelectElement>('[data-q-people]')!;
+    const total = box.querySelector<HTMLOutputElement>('[data-q-total]')!;
+    const note = box.querySelector<HTMLElement>('[data-q-note]')!;
+    const wa = box.querySelector<HTMLAnchorElement>('[data-q-wa]')!;
+    const japanToday = () => new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+    date.min = japanToday();
+    const q = new URLSearchParams(location.search);
+    const qd = q.get('date');
+    if (qd && /^\d{4}-\d{2}-\d{2}$/.test(qd) && qd >= date.min) date.value = qd;
+    const n = (k: string) => { const v = Number(q.get(k)); return Number.isInteger(v) && v >= 0 && v <= 20 ? v : 0; };
+    let party = { adults: n('adults'), children: n('children'), infants: n('infants') };
+    let size = party.adults + party.children + party.infants;
+    if (size > 0 && size <= 20) people.value = String(size);
+    else party = { adults: 0, children: 0, infants: 0 };
+    const fmt = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+    const plural = (c: number, one: string, many: string) => `${c} ${c === 1 ? one : many}`;
+    const update = () => {
+      const count = Number(people.value);
+      // Keep the child/infant split from the search only while the total still matches.
+      if (party.adults + party.children + party.infants !== count) party = { adults: count, children: 0, infants: 0 };
+      const paying = count - party.infants;
+      total.textContent = paying > 0 ? '₹' + (paying * price).toLocaleString('en-IN') : 'On request';
+      const who = [party.adults && plural(party.adults, 'adult', 'adults'), party.children && plural(party.children, 'child', 'children'), party.infants && plural(party.infants, 'infant', 'infants')].filter(Boolean).join(', ');
+      note.hidden = !(party.children || party.infants);
+      note.textContent = `${who}. Sample estimate uses full child fare and excludes infants.`;
+      const msg = `Hi, I want to book the ${name} for ${who || plural(count, 'guest', 'guests')} on ${date.value ? fmt(date.value) : 'a flexible date'}. Estimated total ${total.textContent}. Please confirm availability, the meeting point, inclusions and meal options.`;
+      wa.href = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+    };
+    people.addEventListener('change', update);
+    date.addEventListener('input', update);
+    wa.addEventListener('click', (e) => { if (!date.reportValidity()) e.preventDefault(); });
+    update();
+  }
+</script>
