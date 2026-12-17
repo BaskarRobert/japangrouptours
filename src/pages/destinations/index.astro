@@ -11,7 +11,7 @@ import { CITIES, img } from '../../data/site.js';
       <div class="city-grid">
         {CITIES.map((c) => (
           <a class="city-card" href={`/destinations/${c.slug}/`}>
-            <img src={img(c.photo, 700)} alt="" width="380" height="300" loading="lazy" />
+            <img src={img(c.banner, 700)} alt="" width="380" height="300" loading="lazy" />
             <div><h2>{c.name}</h2><p>{c.bestFor}</p></div>
           </a>
         ))}
