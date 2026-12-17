@@ -50,11 +50,39 @@ const org = { '@context': 'https://schema.org', '@type': 'TravelAgency', name: '
       <nav class="nav" aria-label="Main">
         {nav.map(([label, href]) => <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>)}
       </nav>
-      <a class="wa-outline" href={waLink(waText)} target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-        <span class="ico" set:html={WA_ICON} /><span class="wa-txt">WhatsApp</span>
-      </a>
+      <div class="header-actions">
+        <a class="wa-outline" href={waLink(waText)} target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+          <span class="ico" set:html={WA_ICON} /><span class="wa-txt">WhatsApp</span>
+        </a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu">
+          <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </button>
+      </div>
     </div>
+    <nav id="mnav" class="mnav" aria-label="Mobile" hidden>
+      <div class="container">
+        {nav.map(([label, href]) => <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}<span aria-hidden="true">›</span></a>)}
+      </div>
+    </nav>
   </header>
+  <script>
+    const btn = document.querySelector('.menu-btn');
+    const menu = document.getElementById('mnav');
+    if (btn && menu) {
+      const set = (open) => {
+        menu.hidden = !open;
+        btn.setAttribute('aria-expanded', String(open));
+        btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        document.documentElement.classList.toggle('menu-open', open);
+      };
+      btn.addEventListener('click', () => set(menu.hidden));
+      menu.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });
+      const onScroll = () => document.documentElement.classList.toggle('scrolled', window.scrollY > 360);
+      onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+      window.matchMedia('(min-width: 961px)').addEventListener('change', (m) => { if (m.matches) set(false); });
+    }
+  </script>
     <slot />
   <!-- Footer -->
   <footer class="footer">

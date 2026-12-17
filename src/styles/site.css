@@ -427,3 +427,98 @@ html.sheet-open, html.sheet-open body { overflow: hidden; }
 .sb.has-open { z-index: 60; }
 html.sheet-open .wa-float { display: none; }
 @media (min-width: 641px) { .sb.has-open { z-index: 15; } }
+
+/* ===== Responsive fixes: mobile menu, tablet header, overflow ===== */
+.header-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.menu-btn { display: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid #D5DCEA; background: #fff; cursor: pointer; padding: 0; flex-direction: column; align-items: center; justify-content: center; gap: 5px; color: var(--ink); }
+.menu-btn .bar { display: block; width: 20px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .2s, opacity .2s; }
+.menu-btn[aria-expanded="true"] .bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] .bar:nth-child(2) { opacity: 0; }
+.menu-btn[aria-expanded="true"] .bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.menu-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.mnav { border-top: 1px solid var(--line); background: #fff; box-shadow: 0 24px 40px -24px rgba(14,22,48,.35); max-height: calc(100vh - 64px); overflow-y: auto; }
+.mnav .container { padding-top: 6px; padding-bottom: 14px; }
+.mnav a { display: flex; justify-content: space-between; align-items: center; padding: 15px 2px; font: 600 17px Inter, sans-serif; text-decoration: none; color: var(--ink); border-bottom: 1px solid var(--line); }
+.mnav a:last-child { border-bottom: 0; }
+.mnav a span { color: #A9B2C6; font-size: 22px; line-height: 1; }
+.mnav a[aria-current="page"] { color: var(--blue); }
+html.menu-open .wa-float { display: none; }
+
+/* Hero photos never wider than their track */
+.hero-photos { grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr) minmax(0, 1fr); }
+
+/* Tables in guides scroll inside themselves instead of pushing the page sideways */
+.prose table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.prose th, .prose td { min-width: 110px; }
+
+/* Tablet */
+@media (max-width: 960px) {
+  .nav { display: none; }
+  .menu-btn { display: inline-flex; }
+  .header-row { height: 68px; }
+  /* Tour row: photo on the left, title on top, price and button on one line below */
+  .tour { grid-template-columns: 200px minmax(0, 1fr) auto; grid-template-rows: auto auto; gap: 10px 20px; }
+  .tour .tour-thumb { grid-row: 1 / span 2; align-self: center; }
+  .tour .tour-info { grid-column: 2 / 4; align-self: end; }
+  .tour .price { grid-column: 2; grid-row: 2; align-self: center; }
+  .tour .wa-btn { grid-column: 3; grid-row: 2; justify-self: end; align-self: center; }
+  /* Made for Indian travellers: icons in an even grid */
+  .made-list { flex: 1 1 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .made-photo { height: 200px; }
+  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .step { flex-direction: column-reverse; align-items: flex-start; justify-content: flex-end; padding: 22px; min-height: 0; }
+  .step-art { width: 96px; height: 80px; flex: 0 0 auto; align-self: flex-end; }
+  .stories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .story { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .story img { width: 72px; height: 72px; flex-basis: 72px; }
+  .guides { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .guide h3 { font-size: 17px; }
+}
+
+/* Phone */
+@media (max-width: 640px) {
+  .header-row { height: 64px; }
+  .menu-btn { width: 40px; height: 40px; }
+  .hero-photos { grid-template-columns: minmax(0, 1fr); }
+  /* Tour row: small photo + title, then price and button aligned on one line */
+  .tour { grid-template-columns: 104px minmax(0, 1fr); grid-template-rows: auto auto; gap: 14px 14px; align-items: center; }
+  .tour .tour-thumb { grid-row: 1; grid-column: 1; }
+  .tour .tour-info { grid-column: 2; grid-row: 1; align-self: center; }
+  .tour img { width: 104px; height: 84px; }
+  .tour .price { grid-column: 1; grid-row: 2; }
+  .tour .wa-btn { grid-column: 2; grid-row: 2; padding: 10px 16px; font-size: 14px; }
+  .made { padding: 28px 22px; }
+  .made h2 { font-size: 26px; }
+  .made-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
+  .made-photo { width: calc(100% + 44px); margin: 0 -22px -28px; height: 170px; }
+  .steps { grid-template-columns: 1fr; }
+  .step { flex-direction: row; align-items: center; justify-content: space-between; padding: 20px 20px 20px 24px; }
+  .step-art { width: 104px; height: 86px; align-self: center; }
+  .stories, .guides { grid-template-columns: 1fr; }
+  .story { padding: 22px; }
+  .story img { width: 60px; height: 60px; flex-basis: 60px; }
+  .cities { grid-template-columns: repeat(5, 108px); gap: 16px; margin-right: -16px; padding-right: 16px; scrollbar-width: none; }
+  .cities::-webkit-scrollbar { display: none; }
+  .city span { font-size: 16px; margin-top: 10px; }
+  .wa-float { right: 16px; bottom: 16px; width: 52px; height: 52px; padding: 13px; }
+  .cta-band .wa-btn { width: 100%; justify-content: center; }
+  .page-head h1 { word-break: break-word; }
+  .footer-brand p { margin-left: 0; }
+}
+@media (max-width: 360px) {
+  .container { padding-left: 14px; padding-right: 14px; }
+  .header-row { gap: 8px; }
+  .header-actions { gap: 6px; }
+  .header .wa-outline { padding: 7px; }
+  .menu-btn { width: 38px; height: 38px; }
+  .tour { grid-template-columns: 88px minmax(0, 1fr); }
+  .tour img { width: 88px; height: 72px; }
+  .tour h3 { font-size: 16.5px; }
+  .price strong { font-size: 19px; }
+  .tour .wa-btn { padding: 9px 12px; gap: 8px; }
+}
+/* Phone: floating WhatsApp button appears after scrolling, so it never covers the search bar (header has WhatsApp too) */
+@media (max-width: 640px) {
+  .wa-float { transition: opacity .2s, transform .2s; }
+  html:not(.scrolled) .wa-float { opacity: 0; transform: scale(.8); pointer-events: none; }
+}
