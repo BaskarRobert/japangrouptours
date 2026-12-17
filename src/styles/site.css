@@ -511,91 +511,55 @@ html.menu-open .wa-float { display: none; }
   .tour-photos img + img { display: none; }
 }
 
-/* ---- Made for Indian travellers: photo collage + feature list ---- */
-.eyebrow { margin: 0 0 10px; color: var(--blue); font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
-.section .lead, .how .lead { margin: 14px 0 0; font-size: 17px; line-height: 1.65; color: var(--muted); max-width: 54ch; }
-.why { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 72px; align-items: center; padding-top: 104px; }
-.why-media { position: relative; padding: 0 0 48px 28px; }
-.why-blob { position: absolute; inset: 36px 36px 0 0; border-radius: 36px; background: linear-gradient(140deg, #1550E6 0%, #3B7BFF 100%); transform: rotate(-4deg); box-shadow: 0 30px 60px -30px rgba(21,80,230,.6); }
-.why-blob::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(circle at 1px 1px, rgba(255,255,255,.28) 1.2px, transparent 0) 0 0 / 18px 18px; }
-.why-main { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; border-radius: 28px; background: #DCE6F7; box-shadow: 0 30px 60px -30px rgba(14,22,48,.55); }
-.why-card { position: absolute; margin: 0; background: #fff; border-radius: 18px; box-shadow: 0 22px 44px -18px rgba(14,22,48,.38), 0 0 0 1px rgba(14,22,48,.04); }
-.why-family { left: 0; bottom: 0; width: 220px; padding: 10px 10px 14px; transform: rotate(-3deg); }
-.why-family img { display: block; width: 100%; height: auto; aspect-ratio: 234 / 140; object-fit: cover; border-radius: 12px; }
-.why-family figcaption { margin-top: 10px; padding: 0 4px; font: 600 13.5px/1.35 Poppins, sans-serif; color: var(--ink); }
-.why-chip { top: 28px; right: -18px; display: flex; align-items: center; gap: 10px; padding: 10px 16px 10px 10px; font-size: 13px; font-weight: 600; line-height: 1.25; color: var(--ink); }
-.why-chip b { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #FFF1E6; color: #E8730C; font: 800 20px Poppins, sans-serif; }
-.why-body h2 { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.08; }
-.why-list { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.why-list li { display: flex; gap: 16px; align-items: flex-start; padding: 20px; border: 1px solid var(--line); border-radius: 20px; background: #fff; transition: border-color .25s, box-shadow .25s, transform .25s; }
-.why-list li:hover { border-color: #C9D8FB; transform: translateY(-3px); box-shadow: 0 18px 36px -20px rgba(21,80,230,.4); }
-.why-ico { flex: 0 0 48px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: linear-gradient(140deg, #E8F0FF 0%, #D6E3FF 100%); color: var(--blue); }
-.why-ico svg { width: 26px; height: 26px; }
-.why-list h3 { font-size: 17px; font-weight: 700; line-height: 1.3; }
-.why-list p { margin: 6px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--muted); }
-.why-list a { color: var(--blue); font-weight: 600; text-decoration: none; white-space: nowrap; }
-.why-list a:hover { text-decoration: underline; }
+/* ---- Made for Indian travellers: light panel, photo + 2x2 features ---- */
+.why { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; padding: 28px 40px 28px 28px; background: #F2F6FE; border: 1px solid #E2EAF8; border-radius: 32px; }
+.why-photo { display: block; width: 100%; height: 100%; min-height: 360px; aspect-ratio: 10 / 7; object-fit: cover; object-position: center 28%; border-radius: 22px; background: #DCE6F7; }
+.why-body h2 { font-size: clamp(28px, 3.2vw, 40px); line-height: 1.1; }
+.why-list { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 36px; }
+.why-ico { display: block; width: 44px; height: 44px; }
+.why-list h3 { margin-top: 14px; font-size: 18px; font-weight: 700; line-height: 1.3; }
+.why-list p { margin: 6px 0 0; font-size: 15.5px; line-height: 1.6; color: var(--muted); }
+.why-list a { color: inherit; text-decoration: underline; text-decoration-color: #B9C6E0; text-underline-offset: 3px; }
+.why-list a:hover { color: var(--blue); text-decoration-color: currentColor; }
 
-/* ---- How it works: numbered steps joined by a line ---- */
-.how { margin-top: 104px; padding: 88px 0 96px; background: linear-gradient(180deg, #F3F7FF 0%, #EAF1FF 100%); position: relative; overflow: hidden; }
-.how::before { content: ""; position: absolute; width: 520px; height: 520px; right: -160px; top: -220px; border-radius: 50%; background: radial-gradient(circle, rgba(21,80,230,.10) 0%, rgba(21,80,230,0) 70%); }
-.how-head { text-align: center; max-width: 640px; margin: 0 auto; position: relative; }
-.how-head h2 { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.08; }
-.how-head .lead { margin-left: auto; margin-right: auto; }
-.how-steps { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); --gap: 28px; position: relative; counter-reset: none; }
-.how-step:not(:last-child)::after { content: ""; position: absolute; top: 36px; height: 4px; left: calc(50% + 56px); width: calc(100% + var(--gap) - 112px); background: radial-gradient(circle, #7FA3F2 1.8px, transparent 2.2px) 0 50% / 14px 4px repeat-x; }
-.how-step { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
-.how-ico { position: relative; z-index: 1; display: grid; place-items: center; width: 76px; height: 76px; margin: 0; border-radius: 24px; background: #fff; color: var(--blue); box-shadow: 0 18px 36px -18px rgba(14,22,48,.35), 0 0 0 1px rgba(14,22,48,.04); transition: transform .3s; }
-.how-ico svg { width: 36px; height: 36px; }
-.how-ico.wa { color: #fff; background: linear-gradient(140deg, #2FCB5F 0%, #1E9E3E 100%); box-shadow: 0 18px 36px -16px rgba(30,158,62,.6); }
-.how-ico.wa svg { width: 38px; height: 38px; }
-.how-step:hover .how-ico { transform: translateY(-4px) rotate(-3deg); }
-.how-step h3 { margin-top: 24px; font-size: 21px; font-weight: 700; }
-.how-step p { margin: 10px 0 0; max-width: 30ch; font-size: 15.5px; line-height: 1.6; color: var(--muted); }
-.how-link { display: inline-flex; gap: 6px; margin-top: 12px; color: var(--blue); font-weight: 600; font-size: 15px; text-decoration: none; transition: gap .2s; }
-.how-link:hover { gap: 10px; }
-.how-cta { margin-top: 52px; display: flex; flex-direction: column; align-items: center; gap: 12px; position: relative; }
-.how-cta .wa-btn { padding: 14px 28px; font-size: 16px; border-radius: 999px; }
-.how-note { margin: 0; font-size: 14px; color: var(--muted); }
-.how + .section { padding-top: 88px; }
+/* ---- How it works: three tinted step cards joined by dotted lines ---- */
+.how-steps { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.how-step { position: relative; display: flex; flex-direction: column; border-radius: 26px; padding: 28px 30px 32px; min-height: 250px; transition: transform .25s, box-shadow .25s; }
+.how-step:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -24px rgba(14,22,48,.35); }
+.how-step.s1 { background: #EEF3FE; --c: #1F55E0; }
+.how-step.s2 { background: #ECF7F0; --c: #23774A; }
+.how-step.s3 { background: #FCF1EC; --c: #B23A2A; }
+.how-step:not(:last-child)::after { content: ""; position: absolute; top: 50%; left: 100%; width: 32px; height: 4px; margin-top: -2px; background: radial-gradient(circle, #A3B4D3 1.6px, transparent 2px) 0 50% / 8px 4px repeat-x; }
+.how-label { margin: 0; color: var(--c); font: 700 13px Inter, sans-serif; letter-spacing: .16em; text-transform: uppercase; }
+.how-art { position: absolute; top: 22px; right: 24px; width: 92px; height: 78px; transition: transform .3s; }
+.how-step:hover .how-art { transform: rotate(-4deg) scale(1.04); }
+.how-step h3 { margin-top: 0; padding-top: 72px; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+.how-step p:not(.how-label) { margin: 10px 0 0; font-size: 15.5px; line-height: 1.6; color: #3B4560; max-width: 34ch; }
 
 @media (max-width: 960px) {
-  .why { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); gap: 40px; padding-top: 80px; align-items: start; }
-  .why-media { padding: 0 0 40px 16px; }
-  .why-family { width: 170px; }
-  .why-chip { right: -10px; }
-  .why-list { grid-template-columns: 1fr; gap: 12px; margin-top: 24px; }
-  .why-list li { padding: 16px; }
-  .how { margin-top: 80px; padding: 72px 0 80px; }
-  .how-steps { --gap: 20px; }
-  .how-step p { font-size: 15px; }
+  .why { grid-template-columns: 1fr; gap: 28px; padding: 20px 20px 32px; }
+  .why-photo { min-height: 0; aspect-ratio: 16 / 9; }
+  .why-body { padding: 0 12px; }
+  .how-steps { gap: 20px; }
+  .how-step:not(:last-child)::after { width: 20px; }
+  .how-step { padding: 24px 22px 26px; min-height: 240px; }
+  .how-art { width: 72px; height: 62px; right: 18px; top: 18px; }
+  .how-step h3 { font-size: 19px; padding-top: 60px; }
+  .how-step p:not(.how-label) { font-size: 14.5px; }
 }
 @media (max-width: 640px) {
-  .why { grid-template-columns: 1fr; gap: 36px; padding-top: 64px; }
-  .why-media { padding: 0 8px 40px 16px; }
-  .why-blob { inset: 24px 20px 0 0; border-radius: 28px; }
-  .why-main { border-radius: 22px; aspect-ratio: 1 / 1; object-position: center 25%; }
-  .why-family { width: 168px; padding: 8px 8px 10px; }
-  .why-family figcaption { font-size: 12px; margin-top: 8px; }
-  .why-chip { right: -4px; top: 18px; padding: 8px 12px 8px 8px; font-size: 12px; }
-  .why-chip b { width: 34px; height: 34px; font-size: 17px; border-radius: 10px; }
-  .section .lead, .how .lead { font-size: 16px; }
-  .why-list { grid-template-columns: 1fr; gap: 12px; margin-top: 24px; }
-  .why-list li { padding: 16px; gap: 14px; }
-  .how { margin-top: 64px; padding: 56px 0 64px; }
-  .how-head { text-align: left; }
-  .how-steps { grid-template-columns: 1fr; gap: 0; margin-top: 36px; }
-  .how-step:not(:last-child)::after { top: 68px; bottom: 12px; left: 26px; width: 4px; height: auto; background: radial-gradient(circle, #7FA3F2 1.8px, transparent 2.2px) 50% 0 / 4px 12px repeat-y; }
-  .how-step { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 18px; text-align: left; align-items: start; padding-bottom: 28px; }
-  .how-step:last-child { padding-bottom: 0; }
-  .how-ico { grid-row: 1 / span 4; width: 56px; height: 56px; border-radius: 18px; }
-  .how-ico svg { width: 28px; height: 28px; }
-  .how-ico.wa svg { width: 30px; height: 30px; }
-  .how-step h3 { margin-top: 4px; font-size: 19px; grid-column: 2; }
-  .how-step p { grid-column: 2; max-width: none; margin-top: 6px; }
-  .how-link { grid-column: 2; justify-self: start; }
-  .how-cta { align-items: stretch; margin-top: 36px; text-align: center; }
-  .how-cta .wa-btn { justify-content: center; }
-  .how + .section { padding-top: 64px; }
+  .why { padding: 14px 14px 26px; border-radius: 24px; }
+  .why-photo { aspect-ratio: 4 / 3; border-radius: 16px; object-position: center 25%; }
+  .why-body { padding: 0 8px; }
+  .why-list { grid-template-columns: 1fr 1fr; gap: 24px 18px; margin-top: 22px; }
+  .why-ico { width: 38px; height: 38px; }
+  .why-list h3 { font-size: 16px; margin-top: 10px; }
+  .why-list p { font-size: 14px; line-height: 1.5; }
+  .how-steps { grid-template-columns: 1fr; gap: 24px; }
+  .how-step { min-height: 0; padding: 22px 22px 24px; }
+  .how-step:not(:last-child)::after { top: 100%; left: 50%; width: 4px; height: 24px; margin: 0 0 0 -2px; background: radial-gradient(circle, #A3B4D3 1.6px, transparent 2px) 50% 0 / 4px 8px repeat-y; }
+  .how-art { width: 64px; height: 54px; }
+  .how-step h3 { padding-top: 44px; font-size: 19px; }
 }
-@media (prefers-reduced-motion: reduce) { .why-list li:hover, .how-step:hover .how-ico { transform: none; } }
+@media (max-width: 380px) { .why-list { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .how-step:hover, .how-step:hover .how-art { transform: none; } }

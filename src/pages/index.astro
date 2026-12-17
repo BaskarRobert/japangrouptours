@@ -4,7 +4,7 @@ import TourRow from '../components/TourRow.astro';
 import GuideCard from '../components/GuideCard.astro';
 import TourTools from '../components/TourTools.astro';
 import SearchBar from '../components/SearchBar.astro';
-import { TOURS, CITIES, GUIDES, PHOTOS, img, waLink, WA_ICON } from '../data/site.js';
+import { TOURS, CITIES, GUIDES, PHOTOS, img } from '../data/site.js';
 
 ---
 <Base>
@@ -52,73 +52,63 @@ import { TOURS, CITIES, GUIDES, PHOTOS, img, waLink, WA_ICON } from '../data/sit
     </section>
 
     <!-- Made for Indian travellers -->
-    <section id="why" class="container section why">
-      <div class="why-media">
-        <span class="why-blob" aria-hidden="true"></span>
-        <img class="why-main" src={img(PHOTOS.whyMain, 900)} alt="Indian traveller smiling under the torii gates at Fushimi Inari, Kyoto" width="460" height="580" loading="lazy" />
-        <figure class="why-card why-family">
-          <img src={img(PHOTOS.travellers, 300)} alt="Indian family at Osaka Castle" width="234" height="140" loading="lazy" />
-          <figcaption>Planned for Indian families and friends</figcaption>
-        </figure>
-        <p class="why-card why-chip"><b>₹</b><span>Prices in<br />rupees</span></p>
-      </div>
-
-      <div class="why-body">
-        <p class="eyebrow">Why travel with us</p>
-        <h2>Made for Indian travellers</h2>
-        <p class="lead">Japan is easier when someone understands what you need. Every tour is planned around Indian food habits, languages and travel questions.</p>
-        <ul class="why-list">
-          <li>
-            <span class="why-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h18M5 15a7 7 0 0 1 14 0M12 6V8M10 6h4M2.5 19h19" /></svg></span>
-            <div><h3>Veg &amp; Jain meals</h3><p>Tell us your diet and we suggest veg and Jain friendly places on every route.</p></div>
-          </li>
-          <li>
-            <span class="why-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c5 0 9 3.2 9 7.2s-4 7.2-9 7.2c-1 0-1.9-.1-2.8-.4L4.5 19.5l1.3-3.6C4 14.6 3 12.8 3 10.7 3 6.7 7 3.5 12 3.5z" /><path d="M8.5 10.7h.01M12 10.7h.01M15.5 10.7h.01" stroke-width="2.6" /></svg></span>
-            <div><h3>Hindi &amp; Tamil help</h3><p>Ask for Hindi or Tamil support when you enquire, so nothing gets lost in translation.</p></div>
-          </li>
-          <li>
-            <span class="why-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2" /><circle cx="12" cy="10" r="3.2" /><path d="M8.8 10h6.4M12 6.8c-1 1-1 5.4 0 6.4M12 6.8c1 1 1 5.4 0 6.4M9 17h6" /></svg></span>
-            <div><h3>Visa guidance</h3><p>Clear steps for Indian passport holders. <a href="/guides/japan-visa-for-indians/">Read the visa guide</a></p></div>
-          </li>
-          <li>
-            <span class="why-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="3" /><circle cx="5.5" cy="9.5" r="2.2" /><circle cx="18.5" cy="9.5" r="2.2" /><path d="M7 19.5c0-3.3 2.2-5.5 5-5.5s5 2.2 5 5.5M1.8 19c0-2.6 1.5-4.3 3.7-4.3.8 0 1.5.2 2 .5M22.2 19c0-2.6-1.5-4.3-3.7-4.3-.8 0-1.5.2-2 .5" /></svg></span>
-            <div><h3>Small groups</h3><p>Shared day tours that feel personal and unhurried, never like a crowded coach.</p></div>
-          </li>
-        </ul>
+    <section id="why" class="container section">
+      <div class="why">
+        <img class="why-photo" src={img(PHOTOS.whyMain, 1100)} alt="Indian traveller smiling under the torii gates at Fushimi Inari, Kyoto" width="560" height="400" loading="lazy" />
+        <div class="why-body">
+          <h2>Made for Indian travellers</h2>
+          <ul class="why-list">
+            <li>
+              <svg class="why-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 26c-1-6 1-12 7-16 4-2 8-2 10-2-.5 5-2 10-7 13-3 2-6 3-10 5z" fill="#3BB273" /><path d="M24 26c0-5-2-9-7-12-3-1.5-6-2-8-2 .5 4 2 8 6 10 3 2 6 3 9 4z" fill="#7ED3A0" /><path d="M6 25h36c0 9-7 16-16 16h-4C13 41 6 34 6 25z" fill="#1F7A4D" /><rect x="14" y="40" width="20" height="3" rx="1.5" fill="#1F7A4D" /></svg>
+              <h3>Veg &amp; Jain meals</h3>
+              <p>Request your preferred meals before you travel.</p>
+            </li>
+            <li>
+              <svg class="why-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M20 18h18a6 6 0 0 1 6 6v9a6 6 0 0 1-6 6h-1v5l-6-5h-5a6 6 0 0 1-6-6z" fill="#8DB4FF" /><path d="M10 6h20a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H17l-7 6v-6a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6z" fill="#1F55E0" /><rect x="11" y="13" width="17" height="3" rx="1.5" fill="#fff" /><rect x="11" y="19" width="11" height="3" rx="1.5" fill="#fff" /></svg>
+              <h3>Hindi &amp; Tamil support</h3>
+              <p>Ask about your tour in Hindi or Tamil.</p>
+            </li>
+            <li>
+              <svg class="why-ico" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="4" width="30" height="40" rx="5" fill="#5B3FD6" /><rect x="9" y="4" width="6" height="40" rx="3" fill="#4329B5" /><circle cx="26" cy="20" r="8" fill="none" stroke="#fff" stroke-width="2.4" /><path d="M18 20h16M26 12c-3 3-3 13 0 16M26 12c3 3 3 13 0 16" fill="none" stroke="#fff" stroke-width="2.2" /><rect x="19" y="33" width="14" height="3" rx="1.5" fill="#fff" /></svg>
+              <h3>Visa guidance</h3>
+              <p>Check which documents you need for a <a href="/guides/japan-visa-for-indians/">Japan visa</a>.</p>
+            </li>
+            <li>
+              <svg class="why-ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="12" cy="17" r="5" fill="#F4A582" /><circle cx="36" cy="17" r="5" fill="#F4A582" /><path d="M2 37c0-7 4-11 10-11 3 0 5 1 6.5 2.5L14 38H2z" fill="#F4A582" /><path d="M46 37c0-7-4-11-10-11-3 0-5 1-6.5 2.5L34 38h12z" fill="#F4A582" /><circle cx="24" cy="13" r="7" fill="#E0573A" /><path d="M11 40c0-9 6-15 13-15s13 6 13 15z" fill="#E0573A" /></svg>
+              <h3>Small groups</h3>
+              <p>Join other travellers on a shared day tour.</p>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
 
     <!-- How it works -->
-    <section id="how" class="how">
-      <div class="container">
-        <div class="how-head">
-          <p class="eyebrow">Simple booking</p>
-          <h2>How it works</h2>
-          <p class="lead">Three easy steps from browsing to your day in Japan. No forms and no account needed.</p>
-        </div>
-        <ol class="how-steps">
-          <li class="how-step">
-            <span class="how-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" /><circle cx="12" cy="10" r="2.4" /></svg></span>
-            <h3>Choose a tour</h3>
-            <p>Browse day tours in Tokyo, Mt Fuji, Kyoto, Osaka and Nara, with prices shown in rupees.</p>
-            <a class="how-link" href="/tours/">See all tours <span aria-hidden="true">→</span></a>
-          </li>
-          <li class="how-step">
-            <span class="how-ico wa" aria-hidden="true" set:html={WA_ICON} />
-            <h3>Chat on WhatsApp</h3>
-            <p>Send your dates and group size. We check availability and answer your questions.</p>
-          </li>
-          <li class="how-step">
-            <span class="how-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5V6a1.5 1.5 0 0 1 1.5-1.5h15A1.5 1.5 0 0 1 21 6v2.5a2.5 2.5 0 0 0 0 5V16a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16v-2.5a2.5 2.5 0 0 0 0-5z" /><path d="m9 11 2 2 4-4" /></svg></span>
-            <h3>Confirm your trip</h3>
-            <p>Get your meeting point and day plan on WhatsApp, then enjoy Japan with your group.</p>
-          </li>
-        </ol>
-        <div class="how-cta">
-          <a class="wa-btn" href={waLink('Hi, I want to book a Japan day tour. My dates are: ')} target="_blank" rel="noopener"><span class="ico" set:html={WA_ICON} />Start on WhatsApp</a>
-          <p class="how-note">Tell us your dates and group size to get started.</p>
-        </div>
+    <section id="how" class="container section">
+      <div class="section-head">
+        <h2>How it works</h2>
+        <a class="view-all" href="/tours/">Browse tours <span aria-hidden="true">→</span></a>
       </div>
+      <ol class="how-steps">
+        <li class="how-step s1">
+          <p class="how-label">Step 1</p>
+          <svg class="how-art" viewBox="0 0 120 100" aria-hidden="true"><path d="M8 40l30-10 34 10 40-12v56l-40 12-34-10-30 10z" fill="#C7D9FF" /><path d="M38 30v56M72 40v56" stroke="#fff" stroke-width="5" /><path d="M20 78c10-14 26-8 34-2s20 2 26-6" fill="none" stroke="#1F55E0" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 8" /><path d="M64 6a20 20 0 0 1 20 20c0 15-20 34-20 34S44 41 44 26A20 20 0 0 1 64 6z" fill="#1F55E0" /><circle cx="64" cy="26" r="7.5" fill="#fff" /></svg>
+          <h3>Choose a day tour</h3>
+          <p>Pick a destination, travel date and group size. You can leave the date open.</p>
+        </li>
+        <li class="how-step s2">
+          <p class="how-label">Step 2</p>
+          <svg class="how-art" viewBox="0 0 120 100" aria-hidden="true"><path d="M52 34h44a16 16 0 0 1 16 16v14a16 16 0 0 1-16 16h-2l4 14-18-14H52a16 16 0 0 1-16-16V50a16 16 0 0 1 16-16z" fill="#A6E1C2" /><path d="M24 8h52a18 18 0 0 1 18 18v14a18 18 0 0 1-18 18H38L18 74l4-16a18 18 0 0 1-16-18V26A18 18 0 0 1 24 8z" fill="#2E9A5E" /><circle cx="34" cy="33" r="5.5" fill="#fff" /><circle cx="50" cy="33" r="5.5" fill="#fff" /><circle cx="66" cy="33" r="5.5" fill="#fff" /></svg>
+          <h3>Enquire on WhatsApp</h3>
+          <p>Open the prefilled message, add any meal requests or questions, then send it.</p>
+        </li>
+        <li class="how-step s3">
+          <p class="how-label">Step 3</p>
+          <svg class="how-art" viewBox="0 0 120 100" aria-hidden="true"><rect x="22" y="12" width="78" height="46" rx="8" transform="rotate(-10 61 35)" fill="#F7C3AE" /><rect x="14" y="28" width="82" height="52" rx="8" transform="rotate(-10 55 54)" fill="#E2694A" /><path d="M70 30l6 44" transform="rotate(-10 55 54)" stroke="#F7C3AE" stroke-width="3" stroke-dasharray="5 5" /><path d="M30 52l24-4M32 62l14-2.5" stroke="#FCE3D8" stroke-width="5" stroke-linecap="round" /><circle cx="90" cy="72" r="17" fill="#A8382A" stroke="#fff" stroke-width="4" /><path d="M82 72l6 6 10-11" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <h3>Confirm your trip</h3>
+          <p>Review availability and the final price with us. Your booking is complete once we confirm it.</p>
+        </li>
+      </ol>
     </section>
 
     <!-- Traveller stories -->
