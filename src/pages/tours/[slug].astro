@@ -10,10 +10,13 @@ export function getStaticPaths() {
 }
 const { t } = Astro.props;
 const d = t.d;
-const others = TOURS.filter((x) => x.slug !== t.slug);
+// Related tours: same city first, then others, four in all.
+const others = [...TOURS.filter((x) => x.slug !== t.slug && (x.city === t.city || x.alsoCity === t.city || x.city === t.alsoCity)), ...TOURS.filter((x) => x.slug !== t.slug && x.city !== t.city && x.alsoCity !== t.city && x.city !== t.alsoCity)].slice(0, 4);
 const price = t.priceNum;
-const unit = d.walking ? 'group' : 'vehicle'; // private tours on foot are priced per group
-const carWord = d.walking ? 'group' : 'car';
+const unit = d.unit ?? (d.walking ? 'group' : 'vehicle'); // private tours on foot (or by train) are priced per group
+const carWord = unit === 'group' ? 'group' : 'car';
+const famBasis = d.walking ? 'Your own guide' : unit === 'group' ? 'Your own guide and transport' : 'One vehicle with hotel pick-up';
+const privateBase = d.privateBase ?? (d.walking ? ['Your guide meets you at your hotel lobby', 'Your own pace, with stops you choose'] : ['Pick-up and drop-off at your hotel in the city', 'Fuel, highway tolls and parking']);
 const from = fromPrices(d, price);
 const abs = (u) => new URL(u, Astro.site).href;
 const url = abs(`/tours/${t.slug}/`);
@@ -93,7 +96,7 @@ const pricing = { shared: { adult: price, child: d.childPrice }, private: d.priv
           <p class="answer">{answer}</p>
           <dl class="glance">
             <div><dt>Duration</dt><dd>{d.duration}, {t.start} to {t.end} JST</dd></div>
-            <div><dt>Starts and ends</dt><dd>{t.meeting} (private tours: your hotel)</dd></div>
+            {t.endPoint ? <><div><dt>Starts</dt><dd>{t.meeting} (private tours: your hotel)</dd></div><div><dt>Ends</dt><dd>{t.endPoint}</dd></div></> : <div><dt>Starts and ends</dt><dd>{t.meeting} (private tours: your hotel)</dd></div>}
             <div><dt>Group size</dt><dd>{d.groupSize}</dd></div>
             <div><dt>Language</dt><dd>{d.languages}</dd></div>
             <div><dt>Distance</dt><dd>{d.distance}</dd></div>
@@ -181,7 +184,7 @@ const pricing = { shared: { adult: price, child: d.childPrice }, private: d.priv
             <h3>Example: family of 4 (2 adults, 2 children)</h3>
             <dl>
               <div><dt>Shared tour</dt><dd>{inr(famShared)}<small>2 × {inr(price)} + 2 × {inr(d.childPrice)}</small></dd></div>
-              <div><dt>Private tour</dt><dd>{inr(famPrivate)}<small>One vehicle with hotel pick-up, {inr(Math.round(famPrivate / 4))} per person</small></dd></div>
+              <div><dt>Private tour</dt><dd>{inr(famPrivate)}<small>{famBasis}, {inr(Math.round(famPrivate / 4))} per person</small></dd></div>
             </dl>
             <p>Add lunch and any entry tickets from the table above.</p>
           </div>
@@ -197,8 +200,7 @@ const pricing = { shared: { adult: price, child: d.childPrice }, private: d.priv
           <div class="extra-box">
             <h3>With a private or group tour</h3>
             <ul class="ticks">
-              {d.walking ? <li>Your guide meets you at your hotel lobby</li> : <li>Pick-up and drop-off at your hotel in the city</li>}
-              {d.walking ? <li>Your own pace, with stops you choose</li> : <li>Fuel, highway tolls and parking</li>}
+              {privateBase.map((x) => <li>{x}</li>)}
               {d.privateExtras.map((x) => <li>{x}</li>)}
             </ul>
           </div>
@@ -206,7 +208,7 @@ const pricing = { shared: { adult: price, child: d.childPrice }, private: d.priv
 
         <section id="meeting" class="anchor">
           <h2>Meeting point</h2>
-          <p><strong>Shared tour:</strong> {t.meeting}. Please reach 15 minutes before {t.start}. We send the exact exit and meeting landmark on WhatsApp the day before. <strong>Private and group tours:</strong> we pick you up from your hotel.</p>
+          <p><strong>Shared tour:</strong> {t.meeting}. Please reach 15 minutes before {t.start}. We send the exact exit and meeting landmark on WhatsApp the day before.{t.endPoint && ` The tour ends at ${t.endPoint}.`} <strong>Private and group tours:</strong> {d.walking ? 'your guide meets you at your hotel lobby.' : 'we pick you up from your hotel.'}</p>
           <a class="map-link" href={mapLink} target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
             Open {t.meeting} in Google Maps
@@ -304,6 +306,7 @@ const pricing = { shared: { adult: price, child: d.childPrice }, private: d.priv
     <section class="container page-end" style="padding-top:0">
       <h2 class="section-title">More day tours</h2>
       <ul class="tour-list">{others.map((o) => <TourRow tour={o} />)}</ul>
+      <p class="more-link"><a href="/tours/">See all {TOURS.length} tours</a></p>
       <CtaBand />
     </section>
   </main>

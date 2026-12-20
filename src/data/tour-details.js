@@ -88,7 +88,7 @@ export const DETAILS = {
     bestTime: 'November to February has the clearest views of Mt Fuji. Late March to mid April adds cherry blossom.',
     faq: [
       ['How much does a Mt Fuji day tour from Tokyo cost?', 'The shared tour is ₹7,499 per adult and ₹5,499 per child (3 to 11). A private tour for up to 3 guests is ₹85,999 per vehicle, which includes the guide, driver, tolls and parking. Lunch and the optional Lake Ashi cruise are paid on the day.'],
-      ['Is it better to take a shared or private Mt Fuji tour?', 'Shared is the best value for 1 to 3 people. From about 4 guests, a private tour costs ₹17,000 to ₹25,000 per person and gives you hotel pick-up and your own pace, which helps with elders and children.'],
+      ['Is it better to take a shared or private Mt Fuji tour?', 'Shared is the cheapest way to go at ₹7,499 per adult. A private tour costs more (about ₹17,000 to ₹25,000 per person for 4 to 6 guests) but gives you hotel pick-up, your own car and your own pace, which helps a lot with elders and small children.'],
     ],
   },
   'tokyo-city-tour': {
@@ -191,7 +191,7 @@ export const DETAILS = {
     bestTime: 'Spring and autumn are the most pleasant. In summer, start early: Nara Park has little shade.',
     faq: [
       ['How much is an Osaka and Nara day tour?', 'The shared tour is ₹6,999 per adult and ₹5,199 per child. A private tour for up to 3 guests is ₹77,999 per vehicle. Tōdai-ji entry (¥800), deer crackers and lunch are paid on the day.'],
-      ['How much time do we get in Nara?', 'About five hours, from late morning to late afternoon. That covers lunch, Nara Park and the deer, and the walk to Tōdai-ji, before the drive back to Dotonbori.'],
+      ['How much time do we get in Nara?', 'About four and a half hours, from 11:30 to about 16:00. That covers lunch, Nara Park and the deer, and Tōdai-ji, before the one-hour drive back to Dotonbori.'],
     ],
   },
 };

@@ -12,7 +12,7 @@ export function GET({ site }) {
       t.summary,
       `- Duration: ${d.duration}, ${t.start} to ${t.end} JST. Shared tour meets at ${t.meeting}.`,
       `- Shared tour: ${inr(t.priceNum)} per adult, ${inr(d.childPrice)} per child (3 to 11), infants under 3 free.`,
-      (d.walking ? `- Private walking tour (per group, your own guide): ` : `- Private tour (per vehicle, includes guide, driver, tolls, parking, hotel pick-up): `) + `${d.private.map((p) => `${p.guests[0]} to ${p.guests[1]} guests ${inr(p.total)}`).join('; ')}.`,
+      (d.walking ? `- Private walking tour (per group, your own guide): ` : d.unit === 'group' ? `- Private tour (per group, your own guide, train and local transport): ` : `- Private tour (per vehicle, includes guide, driver, tolls, parking, hotel pick-up): `) + `${d.private.map((p) => `${p.guests[0]} to ${p.guests[1]} guests ${inr(p.total)}`).join('; ')}.`,
       `- Your own group (per person): ${d.group.map((g) => `${g.guests[0]} to ${g.guests[1]} guests ${inr(g.pp)}`).join('; ')}.`,
       `- Paid on the day: ${d.payOnDay.filter((r) => r[1] > 0).map((r) => `${r[0]} ¥${r[1].toLocaleString('en-IN')}${r[2] !== r[1] ? ` to ¥${r[2].toLocaleString('en-IN')}` : ''}`).join('; ')}.`,
       `- Highlights: ${t.highlights.join('; ')}.`,
