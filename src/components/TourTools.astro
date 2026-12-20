@@ -1,7 +1,7 @@
 ---
 import { WHATSAPP_NUMBER, TOURS } from '../data/site.js';
 // City chips + sort menu + result line. Works on the .tour-list that follows it.
-const { cities = ['Tokyo', 'Mt Fuji', 'Kyoto', 'Osaka', 'Nara'], showHead = true, title = 'Find your day tour' } = Astro.props;
+const { cities = ['Tokyo', 'Mt Fuji', 'Kyoto', 'Osaka', 'Nara'], showHead = true, title = 'Find your day tour', limit = 0 } = Astro.props;
 const sorts = [
   ['rec', 'Recommended', 'Our picks for first-time visitors', '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>'],
   ['price-asc', 'Price: low to high', 'Cheapest tours first', '<path d="M7 4v16M3 16l4 4 4-4M14 6h7M14 12h5M14 18h3"/>'],
@@ -11,7 +11,7 @@ const sorts = [
 ];
 const count = (c) => TOURS.filter((t) => t.city === c || t.alsoCity === c).length;
 ---
-<div class="tour-tools" data-tour-tools data-wa={WHATSAPP_NUMBER}>
+<div class="tour-tools" data-tour-tools data-wa={WHATSAPP_NUMBER} data-limit={limit || undefined}>
   <div class="section-head">
     {showHead ? <h2>{title}</h2> : <span />}
     <div class="sort">
@@ -57,7 +57,15 @@ const count = (c) => TOURS.filter((t) => t.city === c || t.alsoCity === c).lengt
     const empty = document.createElement('li');
     empty.className = 'tour-empty';
     list.appendChild(empty);
-    const state = { city: 'all', sort: 'rec', date: '', guests: '', adults: 0, children: 0, infants: 0 };
+    const state = { city: 'all', sort: 'rec', date: '', guests: '', adults: 0, children: 0, infants: 0, all: false };
+    // Optional cap on how many tours show before "Show all" (home page only).
+    const limit = Number(tools.dataset.limit ?? 0);
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'show-all';
+    more.hidden = true;
+    list.after(more);
+    more.addEventListener('click', () => { state.all = true; render(); });
     const num = (r: HTMLElement, k: string) => parseFloat(r.dataset[k] ?? '0');
     const fmtDate = (d: string) => new Date(d + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 
@@ -74,9 +82,10 @@ const count = (c) => TOURS.filter((t) => t.city === c || t.alsoCity === c).lengt
       });
       let shown = 0;
       sorted.forEach((r) => {
-        const ok = state.city === 'all' || (r.dataset.cities ?? '').split('|').includes(state.city);
-        r.hidden = !ok;
+        let ok = state.city === 'all' || (r.dataset.cities ?? '').split('|').includes(state.city);
         if (ok) shown++;
+        if (ok && limit && !state.all && state.city === 'all' && shown > limit) ok = false;
+        r.hidden = !ok;
         list.insertBefore(r, empty);
         let msg = r.dataset.wa ?? '';
         if (state.guests) msg += ` Group size: ${state.guests}.`;
@@ -117,6 +126,8 @@ const count = (c) => TOURS.filter((t) => t.city === c || t.alsoCity === c).lengt
         result.appendChild(clear);
       }
       if (animate) flash();
+      more.hidden = !(limit && !state.all && state.city === 'all' && shown > limit);
+      more.textContent = `Show all ${shown} tours`;
       empty.hidden = shown > 0;
       empty.textContent = 'No tours match yet. Message us on WhatsApp and we will find one for you.';
     };

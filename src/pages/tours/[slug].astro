@@ -12,6 +12,8 @@ const { t } = Astro.props;
 const d = t.d;
 const others = TOURS.filter((x) => x.slug !== t.slug);
 const price = t.priceNum;
+const unit = d.walking ? 'group' : 'vehicle'; // private tours on foot are priced per group
+const carWord = d.walking ? 'group' : 'car';
 const from = fromPrices(d, price);
 const abs = (u) => new URL(u, Astro.site).href;
 const url = abs(`/tours/${t.slug}/`);
@@ -29,14 +31,14 @@ const famPrivate = d.private.find((p) => 4 >= p.guests[0] && 4 <= p.guests[1]).t
 // Plain-language summary used at the top of the page, in the meta description and for AI answers.
 const fromLc = 'f' + t.from.slice(1);
 const tourName = /tour/i.test(t.name) ? t.name : `${t.name} tour`;
-const answer = `The ${tourName} is ${d.durationAdj} guided day trip ${fromLc}, planned for Indian travellers. A shared tour costs ${inr(price)} per adult and ${inr(d.childPrice)} per child. A private tour costs ${inr(d.private[0].total)} per vehicle for up to ${d.private[0].guests[1]} guests, and your own group of 10 to 45 pays from ${inr(from.group)} per person.`;
+const answer = `The ${tourName} is ${d.durationAdj} guided day trip ${fromLc}, planned for Indian travellers. A shared tour costs ${inr(price)} per adult and ${inr(d.childPrice)} per child. A private tour costs ${inr(d.private[0].total)} per ${unit} for up to ${d.private[0].guests[1]} guests, and your own group of 10 to 45 pays from ${inr(from.group)} per person.`;
 
 const faq = [...d.faq, ...t.faq];
 const offer = (name, p, extra = {}) => ({ '@type': 'Offer', name, price: String(p), priceCurrency: 'INR', availability: 'https://schema.org/InStock', url, validFrom: '2026-12-01', ...extra });
 const offers = [
   offer('Shared tour, adult', price),
   offer('Shared tour, child (3 to 11)', d.childPrice),
-  ...d.private.map((p) => offer(`Private tour, ${range(p.guests)} (per vehicle)`, p.total)),
+  ...d.private.map((p) => offer(`Private tour, ${range(p.guests)} (per ${unit})`, p.total)),
   ...d.group.map((g) => offer(`Your own group, ${range(g.guests)} (per person)`, g.pp)),
 ];
 const jsonld = {
@@ -65,14 +67,14 @@ const groupOpts = Array.from({ length: 36 }, (_, i) => i + 10);
 const sections = [['overview', 'Overview'], ['itinerary', 'Itinerary'], ['prices', 'Prices'], ['included', "What's included"], ['meeting', 'Meeting point'], ['know', 'Good to know'], ['faq', 'FAQ']];
 const pricing = { shared: { adult: price, child: d.childPrice }, private: d.private, group: d.group };
 ---
-<Base title={`${d.seoTitle} | Japan Group Tours`} description={`${d.durationAdj[0].toUpperCase() + d.durationAdj.slice(1)} ${tourName} ${fromLc}. Shared ${inr(price)} per person, private from ${inr(d.private[0].total)} per car, groups from ${inr(from.group)}. Veg meals and Hindi help.`} image={img(t.photo, 1600)} preload={{ href: img(t.photo, 1600), srcset: srcset(t.photo), sizes: '(max-width: 640px) 100vw, 760px' }} jsonld={jsonld} waText={wa} bodyClass="has-bookbar">
+<Base title={`${d.seoTitle} | Japan Group Tours`} description={`${d.durationAdj[0].toUpperCase() + d.durationAdj.slice(1)} ${tourName} ${fromLc}. Shared ${inr(price)} per person, private from ${inr(d.private[0].total)} per ${carWord}, groups from ${inr(from.group)}. Veg meals and Hindi help.`} image={img(t.photo, 1600)} preload={{ href: img(t.photo, 1600), srcset: srcset(t.photo), sizes: '(max-width: 640px) 100vw, 760px' }} jsonld={jsonld} waText={wa} bodyClass="has-bookbar">
   <main>
     <PageHead crumbs={[['Tours', '/tours/'], [t.city, `/destinations/${t.citySlug}/`]]} title={d.h1} lead={t.summary}>
       <ul class="facts">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>{d.duration} · {t.start} to {t.end}</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>Meet at {t.meeting}</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6" /></svg>Shared, private or group</li>
-        <li><span class="star">★</span> {t.rating} ({t.reviews} reviews)</li>
+        {t.rating ? <li><span class="star">★</span> {t.rating} ({t.reviews} reviews)</li> : <li class="new-tour">New tour</li>}
       </ul>
       <div class="tour-photos">
         <img src={img(t.photo, 1600)} srcset={srcset(t.photo)} sizes="(max-width: 640px) 100vw, 760px" alt={t.photoAlt} width="760" height="430" fetchpriority="high" decoding="async" />
@@ -129,12 +131,12 @@ const pricing = { shared: { adult: price, child: d.childPrice }, private: d.priv
             </div>
             <div class="pcard featured">
               <div class="pcard-head"><p class="pcard-tag">{BOOKING_TYPES.private.label}</p><span class="pill">Most flexible</span>
-              <p class="pcard-from"><strong>{inr(d.private[0].total)}</strong> per vehicle</p>
+              <p class="pcard-from"><strong>{inr(d.private[0].total)}</strong> per {unit}</p>
               <p class="pcard-for">{BOOKING_TYPES.private.bestFor}</p>
               </div>
               <table class="ptable">
-                <caption class="sr-only">Private tour prices per vehicle</caption>
-                <thead><tr><th scope="col">Guests</th><th scope="col">Per vehicle</th></tr></thead>
+                <caption class="sr-only">Private tour prices per {unit}</caption>
+                <thead><tr><th scope="col">Guests</th><th scope="col">Per {unit}</th></tr></thead>
                 <tbody>{d.private.map((p) => <tr><th scope="row">{p.guests[0]} to {p.guests[1]}<small>{p.vehicle}</small></th><td>{inr(p.total)}<small>{inr(Math.round(p.total / p.guests[1]))} pp at {p.guests[1]}</small></td></tr>)}</tbody>
               </table>
               <button type="button" class="pcard-btn" data-pick="private">Get a private quote</button>
@@ -159,7 +161,7 @@ const pricing = { shared: { adult: price, child: d.childPrice }, private: d.priv
               <caption class="sr-only">Shared, private and group tours compared</caption>
               <thead><tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col">Shared</th><th scope="col">Private</th><th scope="col">Own group</th></tr></thead>
               <tbody>
-                <tr><th scope="row">Price</th><td data-label="Shared">{inr(price)} per adult</td><td data-label="Private">{inr(d.private[0].total)} per vehicle</td><td data-label="Own group">From {inr(from.group)} per person</td></tr>
+                <tr><th scope="row">Price</th><td data-label="Shared">{inr(price)} per adult</td><td data-label="Private">{inr(d.private[0].total)} per {unit}</td><td data-label="Own group">From {inr(from.group)} per person</td></tr>
                 {COMPARE_ROWS.slice(1).map(([label, a, b, c]) => <tr><th scope="row">{label}</th><td data-label="Shared">{a}</td><td data-label="Private">{b}</td><td data-label="Own group">{c}</td></tr>)}
               </tbody>
             </table>
@@ -189,14 +191,14 @@ const pricing = { shared: { adult: price, child: d.childPrice }, private: d.priv
           <h2>What's included</h2>
           <p>{t.included}</p>
           <div class="two">
-            <div><h3>Included</h3><ul class="ticks">{INCLUDED.map((x) => <li>{x}</li>)}</ul></div>
-            <div><h3>Not included</h3><ul class="ticks no">{NOT_INCLUDED.map((x) => <li>{x}</li>)}</ul></div>
+            <div><h3>Included</h3><ul class="ticks">{(d.inc ?? INCLUDED).map((x) => <li>{x}</li>)}</ul></div>
+            <div><h3>Not included</h3><ul class="ticks no">{(d.exc ?? NOT_INCLUDED).map((x) => <li>{x}</li>)}</ul></div>
           </div>
           <div class="extra-box">
             <h3>With a private or group tour</h3>
             <ul class="ticks">
-              <li>Pick-up and drop-off at your hotel in the city</li>
-              <li>Fuel, highway tolls and parking</li>
+              {d.walking ? <li>Your guide meets you at your hotel lobby</li> : <li>Pick-up and drop-off at your hotel in the city</li>}
+              {d.walking ? <li>Your own pace, with stops you choose</li> : <li>Fuel, highway tolls and parking</li>}
               {d.privateExtras.map((x) => <li>{x}</li>)}
             </ul>
           </div>
@@ -253,7 +255,7 @@ const pricing = { shared: { adult: price, child: d.childPrice }, private: d.priv
         <p class="note">Sample prices and times. They can change with traffic, weather and season. We confirm the exact plan, meeting point, inclusions and final price on WhatsApp before you pay. Prices updated {RATE_DATE}.</p>
       </article>
 
-      <aside class="book-card" id="quote" aria-label="Get a price for this tour" data-quote data-pricing={JSON.stringify(pricing)} data-name={tourName} data-wa={WHATSAPP_NUMBER}>
+      <aside class="book-card" id="quote" aria-label="Get a price for this tour" data-quote data-unit={unit} data-pricing={JSON.stringify(pricing)} data-name={tourName} data-wa={WHATSAPP_NUMBER}>
         <div class="bk-types" role="radiogroup" aria-label="Tour type">
           <label><input type="radio" name="bk-type" value="shared" checked /><span>Shared</span></label>
           <label><input type="radio" name="bk-type" value="private" /><span>Private</span></label>
@@ -368,7 +370,7 @@ const pricing = { shared: { adult: price, child: d.childPrice }, private: d.priv
         sum = t.total!;
         line = `${t.vehicle} for ${plural(g, 'guest', 'guests')}, ${inr(Math.round(sum / g))} per person`;
         who = plural(g, 'guest', 'guests');
-        amount.textContent = inr(P.private[0].total!); basis.textContent = 'per vehicle, private tour'; label = 'private tour';
+        amount.textContent = inr(P.private[0].total!); basis.textContent = `per ${box.dataset.unit ?? 'vehicle'}, private tour`; label = 'private tour';
       } else {
         const g = Number(group.value), t = tierFor(P.group, g);
         sum = g * t.pp!;

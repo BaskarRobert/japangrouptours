@@ -12,7 +12,7 @@ export function GET({ site }) {
       t.summary,
       `- Duration: ${d.duration}, ${t.start} to ${t.end} JST. Shared tour meets at ${t.meeting}.`,
       `- Shared tour: ${inr(t.priceNum)} per adult, ${inr(d.childPrice)} per child (3 to 11), infants under 3 free.`,
-      `- Private tour (per vehicle, includes guide, driver, tolls, parking, hotel pick-up): ${d.private.map((p) => `${p.guests[0]} to ${p.guests[1]} guests ${inr(p.total)}`).join('; ')}.`,
+      (d.walking ? `- Private walking tour (per group, your own guide): ` : `- Private tour (per vehicle, includes guide, driver, tolls, parking, hotel pick-up): `) + `${d.private.map((p) => `${p.guests[0]} to ${p.guests[1]} guests ${inr(p.total)}`).join('; ')}.`,
       `- Your own group (per person): ${d.group.map((g) => `${g.guests[0]} to ${g.guests[1]} guests ${inr(g.pp)}`).join('; ')}.`,
       `- Paid on the day: ${d.payOnDay.filter((r) => r[1] > 0).map((r) => `${r[0]} ¥${r[1].toLocaleString('en-IN')}${r[2] !== r[1] ? ` to ¥${r[2].toLocaleString('en-IN')}` : ''}`).join('; ')}.`,
       `- Highlights: ${t.highlights.join('; ')}.`,
@@ -21,7 +21,7 @@ export function GET({ site }) {
 
   const body = `# Japan Group Tours (japangrouptours.in)
 
-> Guided day tours in Japan for Indian travellers: Tokyo, Mt Fuji and Hakone, Kyoto, Osaka and Nara. Every tour can be booked as a shared tour (per person), a private tour (per vehicle, up to 9 guests) or for your own group (10 to 45 guests). Prices are in Indian rupees. Vegetarian and Jain meal help, Hindi and Tamil support, booking on WhatsApp with no online payment needed to enquire.
+> Guided day tours in Japan for Indian travellers: Tokyo, Mt Fuji and Hakone, Kyoto, Osaka and Nara. Every tour can be booked as a shared tour (per person), a private tour (per vehicle, or per group on walking tours, up to 9 guests) or for your own group (10 to 45 guests). Prices are in Indian rupees. Vegetarian and Jain meal help, Hindi and Tamil support, booking on WhatsApp with no online payment needed to enquire.
 
 Prices are sample prices, updated ${RATE_DATE}, and are confirmed on WhatsApp before payment.
 

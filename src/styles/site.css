@@ -506,7 +506,7 @@ html.menu-open .wa-float { display: none; }
 .estimate output { font: 800 22px Poppins, sans-serif; color: var(--ink); }
 .age-note { margin: 8px 0 0; font-size: 13px !important; line-height: 1.5 !important; color: var(--muted) !important; }
 @media (max-width: 640px) {
-  .tour-photos { grid-template-columns: 1fr; height: auto; }
+  .tour-photos { grid-template-columns: minmax(0, 1fr); height: auto; }
   .tour-photos img { height: 240px; }
   .tour-photos img + img { display: none; }
 }
@@ -698,3 +698,12 @@ html.menu-open .wa-float { display: none; }
 .bookbar { transition: transform .25s; }
 .bookbar.away { transform: translateY(110%); }
 .jump li:first-child a { margin-left: -14px; }
+
+/* New tours without reviews yet, and the home page "Show all" button */
+.new-tag { display: inline-block; font-size: 12.5px; font-weight: 700; color: var(--green-dark); background: #E3F5E8; border-radius: 999px; padding: 3px 10px; }
+.facts li.new-tour { background: #E3F5E8; color: var(--green-dark); font-weight: 600; }
+.show-all { display: block; margin: 24px auto 0; border: 1.5px solid var(--blue); background: #fff; color: var(--blue); border-radius: 999px; padding: 12px 28px; font: 600 15px Inter, sans-serif; cursor: pointer; transition: background .2s, color .2s; }
+.show-all:hover { background: var(--blue); color: #fff; }
+.show-all:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.show-all[hidden] { display: none; }
+.tour-photos img, .tour img { background: #DCE6F7; }

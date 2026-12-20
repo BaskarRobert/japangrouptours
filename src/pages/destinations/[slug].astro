@@ -9,7 +9,7 @@ export function getStaticPaths() {
   return CITIES.map((c) => ({ params: { slug: c.slug }, props: { c } }));
 }
 const { c } = Astro.props;
-const tours = TOURS.filter((t) => t.citySlug === c.slug || (c.slug === 'nara' && t.citySlug === 'osaka'));
+const tours = TOURS.filter((t) => t.city === c.name || t.alsoCity === c.name);
 const others = CITIES.filter((x) => x.slug !== c.slug);
 ---
 <Base title={`${c.name} Day Tours for Indian Travellers | Japangrouptours.in`} description={`${c.intro.split('.')[0]}. Top sights in ${c.name} and shared day tours with prices in rupees.`} image={img(c.banner, 1200)}>

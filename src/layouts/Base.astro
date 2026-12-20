@@ -43,6 +43,7 @@ const org = { '@context': 'https://schema.org', '@type': 'TravelAgency', name: '
     {preload && <link rel="preload" as="image" href={preload.href} imagesrcset={preload.srcset} imagesizes={preload.sizes} fetchpriority="high" />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://images.unsplash.com" />
     <!-- Fonts load without blocking the first paint; system fonts show until they arrive. -->
     <link rel="preload" as="style" href={FONTS} />
     <link rel="stylesheet" href={FONTS} media="print" onload="this.media='all'" />
@@ -97,7 +98,7 @@ const org = { '@context': 'https://schema.org', '@type': 'TravelAgency', name: '
         <Logo light />
       </div>
       <div class="footer-cols">
-        <div><h4>Tours</h4><a href="/tours/">All tours</a>{TOURS.map((t) => <a href={`/tours/${t.slug}/`}>{t.name}</a>)}</div>
+        <div><h4>Tours</h4><a href="/tours/">All {TOURS.length} tours</a>{TOURS.slice(0, 6).map((t) => <a href={`/tours/${t.slug}/`}>{t.name}</a>)}</div>
         <div><h4>Destinations</h4>{CITIES.map((c) => <a href={`/destinations/${c.slug}/`}>{c.name}</a>)}</div>
         <div><h4>Travel guide</h4><a href="/guides/">All guides</a>{GUIDES.map((g) => <a href={`/guides/${g.slug}/`}>{g.title}</a>)}</div>
         <div><h4>Company</h4><a href="/about/">About us</a><a href="/contact/">Contact</a><a href="/#reviews">Traveller stories</a></div>

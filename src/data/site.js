@@ -1,4 +1,5 @@
 import { DETAILS } from './tour-details.js';
+import { EXTRA_TOURS } from './tours-extra.js';
 
 // Site-wide settings. Replace the WhatsApp number and email with your real ones.
 export const WHATSAPP_NUMBER = '910000000000'; // country code + number, digits only
@@ -102,7 +103,26 @@ export const TOURS = [
 ];
 
 // Merge the extra page detail (pricing for shared, private and group tours, costs on the day, FAQs).
-for (const t of TOURS) Object.assign(t, { d: DETAILS[t.slug], priceNum: Number(t.price.replace(/,/g, '')) });
+const COMMON_FAQ = [
+  ["Can I request vegetarian or Jain meals?", "Send your dietary requirements when enquiring. Tell us if you avoid fish stock, onion, garlic or root vegetables. We’ll check available options before you confirm."],
+  ["Is Hindi or Tamil support available?", "Request Hindi or Tamil assistance on WhatsApp. Confirm your guide’s spoken language for the selected departure."],
+  ["How do I confirm or change my booking?", "Ask for available seats, the final price and cancellation terms on WhatsApp. An enquiry does not reserve seats or collect payment."],
+];
+const rupees = (n) => '₹' + n.toLocaleString('en-IN');
+for (const x of EXTRA_TOURS) {
+  const { d } = x;
+  const price = Number(x.price.replace(/,/g, ''));
+  const unit = d.walking ? 'group' : 'vehicle';
+  const tourName = /tour|walk/i.test(x.name) ? x.name : `${x.name} tour`;
+  const onDay = d.payOnDay.filter((r) => r[1] > 0).map((r) => r[0].replace(/ \(optional\)/, '')).slice(0, 2).join(' and ');
+  // Price question first, built from the numbers so it always matches the tables.
+  d.faq = [[`How much does the ${tourName} cost?`, `The shared tour is ${rupees(price)} per adult and ${rupees(d.childPrice)} per child (3 to 11). A private tour for up to ${d.private[0].guests[1]} guests is ${rupees(d.private[0].total)} per ${unit}, and groups of 10 to 45 pay from ${rupees(d.group[d.group.length - 1].pp)} per person.${onDay ? ` ${onDay} are paid on the day.` : ''}`]];
+  d.keyword = x.d.h1;
+  x.faq = [...x.faq, ...COMMON_FAQ];
+  x.rating = null; x.reviews = null; // new tour: no reviews yet
+  TOURS.push(x);
+}
+for (const t of TOURS) Object.assign(t, { d: t.d ?? DETAILS[t.slug], priceNum: Number(t.price.replace(/,/g, '')) });
 
 export const INCLUDED = ['Group guide for the day', 'Shared transport from the meeting point', 'Return journey to the meeting point'];
 export const NOT_INCLUDED = ['Meals and snacks (we suggest veg and Jain places)', 'Entry tickets and optional activities', 'Travel to the meeting point and hotel transfers', 'Personal shopping'];
