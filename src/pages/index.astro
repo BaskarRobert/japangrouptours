@@ -31,7 +31,7 @@ import { TOURS, CITIES, GUIDES, PHOTOS, img } from '../data/site.js';
 
     <!-- Find your day tour -->
     <section id="tours" class="container section">
-      <TourTools />
+      <TourTools limit={8} />
 
       <ul class="tour-list">
         {TOURS.map((t) => <TourRow tour={t} />)}

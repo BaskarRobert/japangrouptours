@@ -5,13 +5,43 @@ import TourRow from '../../components/TourRow.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import TourTools from '../../components/TourTools.astro';
 import { TOURS } from '../../data/site.js';
+import { BOOKING_TYPES, COMPARE_ROWS, inr, fromPrices } from '../../data/tour-details.js';
+const abs = (u) => new URL(u, Astro.site).href;
+const lowShared = Math.min(...TOURS.map((t) => t.priceNum));
+const lowPrivate = Math.min(...TOURS.filter((t) => !t.d.walking).map((t) => t.d.private[0].total));
+const lowGroup = Math.min(...TOURS.map((t) => fromPrices(t.d, t.priceNum).group));
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Japan day tours for Indian travellers',
+  numberOfItems: TOURS.length,
+  itemListElement: TOURS.map((t, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`/tours/${t.slug}/`), name: t.d.h1 })),
+};
 ---
-<Base title="Shared Day Tours in Japan for Indian Travellers | Japangrouptours.in" description="Book shared day tours in Tokyo, Mt Fuji, Kyoto, Osaka and Nara. Prices in rupees per person, veg meal help and easy booking on WhatsApp.">
+<Base title="Japan Day Tours: Shared, Private & Group in ₹ | Japan Group Tours" description={`Day tours in Tokyo, Mt Fuji, Kyoto, Osaka and Nara. Shared from ${inr(lowShared)} per person, private from ${inr(lowPrivate)} per car, groups from ${inr(lowGroup)} per person. Veg meals, Hindi help, WhatsApp booking.`} jsonld={jsonld}>
   <main>
-    <PageHead crumbs={[]} title="Shared day tours in Japan" lead="Join a small group with a guide and see Japan's best places in one easy day. Every tour is priced in rupees per person and booked over WhatsApp." />
+    <PageHead crumbs={[]} title="Japan day tours" lead="Join a shared tour, book a private car with your own guide, or bring your whole group. Every tour is priced in rupees and booked over WhatsApp." />
     <section class="container section page-end" style="padding-top:28px">
+      <ul class="type-strip">
+        <li><strong>{BOOKING_TYPES.shared.label}</strong><span>From {inr(lowShared)} per person</span><small>{BOOKING_TYPES.shared.short}</small></li>
+        <li><strong>{BOOKING_TYPES.private.label}</strong><span>From {inr(lowPrivate)} per vehicle</span><small>{BOOKING_TYPES.private.short}</small></li>
+        <li><strong>{BOOKING_TYPES.group.label}</strong><span>From {inr(lowGroup)} per person</span><small>{BOOKING_TYPES.group.short}</small></li>
+      </ul>
       <TourTools showHead={false} />
       <ul class="tour-list">{TOURS.map((t) => <TourRow tour={t} />)}</ul>
+
+      <h2 class="section-title" style="margin-top:72px">Shared, private or group: how they compare</h2>
+      <p class="lead" style="margin-bottom:20px">All {TOURS.length} tours can be booked in any of the three ways. Open a tour to see its full price table.</p>
+      <div class="table-wrap">
+        <table class="compare vs">
+          <caption class="sr-only">Shared, private and group tours compared</caption>
+          <thead><tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col">Shared</th><th scope="col">Private</th><th scope="col">Own group</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Best for</th><td data-label="Shared">{BOOKING_TYPES.shared.bestFor}</td><td data-label="Private">{BOOKING_TYPES.private.bestFor}</td><td data-label="Own group">{BOOKING_TYPES.group.bestFor}</td></tr>
+            {COMPARE_ROWS.map(([label, a, b, c]) => <tr><th scope="row">{label}</th><td data-label="Shared">{a}</td><td data-label="Private">{b}</td><td data-label="Own group">{c}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
       <CtaBand />
     </section>
   </main>
