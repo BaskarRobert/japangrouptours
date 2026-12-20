@@ -1,3 +1,5 @@
+import { DETAILS } from './tour-details.js';
+
 // Site-wide settings. Replace the WhatsApp number and email with your real ones.
 export const WHATSAPP_NUMBER = '910000000000'; // country code + number, digits only
 export const EMAIL = 'hello@japangrouptours.in';
@@ -13,6 +15,10 @@ export const img = (id, w = 800) => {
   if (id.startsWith('photo-')) return `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=75`;
   return `/images/${id}${SMALL[id] && w <= SMALL[id] ? '-small' : ''}.webp`;
 };
+
+// srcset for local photos that have a "-small" copy, so phones download the smaller file.
+const FULL = { 'hero-torii': 1086, 'hero-tokyo': 1086, 'hero-kyoto': 1086, 'hero-fuji': 1672, 'day-tokyo': 1672, 'day-kyoto': 1672, 'day-osaka': 1672, 'day-nara': 1086, 'day-hakone': 1086 };
+export const srcset = (id) => SMALL[id] ? `/images/${id}-small.webp ${SMALL[id]}w, /images/${id}.webp ${FULL[id]}w` : undefined;
 
 export const PHOTOS = {
   heroLeft: 'hero-torii', // Fushimi Inari torii gates
@@ -94,6 +100,9 @@ export const TOURS = [
     faq: [["Is the deer park suitable for children?", "Keep children close and give the deer space. They are wild animals and can push or nip, particularly around food."], ["Can I request vegetarian or Jain meals?", "Send your dietary requirements when enquiring. Tell us if you avoid fish stock, onion, garlic or root vegetables. We’ll check available options before you confirm."], ["Is Hindi or Tamil support available?", "Request Hindi or Tamil assistance on WhatsApp. Confirm your guide’s spoken language for the selected departure."], ["How do I confirm or change my booking?", "Ask for available seats, the final price and cancellation terms on WhatsApp. An enquiry does not reserve seats or collect payment."]],
   },
 ];
+
+// Merge the extra page detail (pricing for shared, private and group tours, costs on the day, FAQs).
+for (const t of TOURS) Object.assign(t, { d: DETAILS[t.slug], priceNum: Number(t.price.replace(/,/g, '')) });
 
 export const INCLUDED = ['Group guide for the day', 'Shared transport from the meeting point', 'Return journey to the meeting point'];
 export const NOT_INCLUDED = ['Meals and snacks (we suggest veg and Jain places)', 'Entry tickets and optional activities', 'Travel to the meeting point and hotel transfers', 'Personal shopping'];

@@ -8,11 +8,14 @@ const {
   image = '/logo/logo-full.png',
   jsonld = null,
   waText = 'Hi, I want to know about your Japan day tours.',
+  preload = null, // { href, srcset, sizes } for the page's main photo, so it starts downloading first
+  bodyClass = undefined,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
 const path = Astro.url.pathname;
 const year = new Date().getFullYear();
+const FONTS = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap';
 const nav = [['Tours', '/tours/'], ['Destinations', '/destinations/'], ['Travel guide', '/guides/'], ['About', '/about/'], ['Contact', '/contact/']];
 const org = { '@context': 'https://schema.org', '@type': 'TravelAgency', name: 'Japan Group Tours', url: 'https://japangrouptours.in/', logo: 'https://japangrouptours.in/logo/emblem-512.png', areaServed: 'IN', description: 'Shared day tours in Japan for Indian travellers.' };
 ---
@@ -37,12 +40,15 @@ const org = { '@context': 'https://schema.org', '@type': 'TravelAgency', name: '
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="icon" href="/favicon-64.png" sizes="64x64" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {preload && <link rel="preload" as="image" href={preload.href} imagesrcset={preload.srcset} imagesizes={preload.sizes} fetchpriority="high" />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://images.unsplash.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+    <!-- Fonts load without blocking the first paint; system fonts show until they arrive. -->
+    <link rel="preload" as="style" href={FONTS} />
+    <link rel="stylesheet" href={FONTS} media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href={FONTS} /></noscript>
   </head>
-  <body>
+  <body class={bodyClass}>
   <!-- Header -->
   <header class="header">
     <div class="container header-row">
