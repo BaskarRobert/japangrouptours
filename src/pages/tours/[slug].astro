@@ -229,21 +229,8 @@ const pricing = { shared: { adult: price, child: d.childPrice }, private: d.priv
             </div>
           </div>
           <h3 class="sub">Cancellation policy</h3>
-          <div class="two">
-            <div class="table-wrap">
-              <table class="compare">
-                <caption>Shared tour</caption>
-                <tbody>{CANCELLATION.shared.map(([w, r]) => <tr><th scope="row">{w}</th><td>{r}</td></tr>)}</tbody>
-              </table>
-            </div>
-            <div class="table-wrap">
-              <table class="compare">
-                <caption>Private and group tours</caption>
-                <tbody>{CANCELLATION.private.map(([w, r]) => <tr><th scope="row">{w}</th><td>{r}</td></tr>)}</tbody>
-              </table>
-            </div>
-          </div>
-          <p class="small">{CANCELLATION.weather} See our <a href="/terms/">booking terms</a>.</p>
+          <p><strong>{CANCELLATION.short}</strong> {CANCELLATION.guest}</p>
+          <p>{CANCELLATION.operator} See our <a href="/terms/">booking terms</a>.</p>
         </section>
 
         <section id="faq" class="anchor">
@@ -292,6 +279,7 @@ const pricing = { shared: { adult: price, child: d.childPrice }, private: d.priv
         <ul>
           <li>No payment needed to ask</li>
           <li>Final price confirmed before you pay</li>
+          <li>No refunds after confirmation</li>
           <li>Veg and Jain meal help, Hindi and Tamil support</li>
         </ul>
       </aside>

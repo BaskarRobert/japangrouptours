@@ -4,9 +4,9 @@ import PageHead from '../../components/PageHead.astro';
 import { EMAIL } from '../../data/site.js';
 import { CANCELLATION } from '../../data/tour-details.js';
 ---
-<Base title="Booking Terms and Cancellation | Japan Group Tours" description="How booking, prices, payment, changes, cancellations and refunds work when you book a Japan day tour through Japan Group Tours.">
+<Base title="Booking Terms and Cancellation | Japan Group Tours" description="How booking, prices, payment, changes and cancellations work, and our no-refund rule, when you book a Japan day tour through Japan Group Tours.">
   <main>
-    <PageHead crumbs={[]} title="Booking terms" lead="How booking, prices, changes and refunds work. Ask us on WhatsApp if anything is unclear before you pay."><p class="updated">Updated <time datetime="2026-12-23">23 December 2026</time></p></PageHead>
+    <PageHead crumbs={[]} title="Booking terms" lead="How booking, prices, changes and cancellations work. Payments are not refunded after confirmation. Ask us on WhatsApp if anything is unclear before you pay."><p class="updated">Updated <time datetime="2026-12-23">23 December 2026</time></p></PageHead>
     <section class="container page-end" style="padding-top:32px">
       <article class="prose">
         <h2>Who runs your tour</h2>
@@ -14,25 +14,17 @@ import { CANCELLATION } from '../../data/tour-details.js';
         <h2>Enquiries and bookings</h2>
         <ul>
           <li>An enquiry on WhatsApp or by email does not reserve seats.</li>
-          <li>We reply with availability, the final price, what is included and the cancellation terms.</li>
+          <li>We reply with availability, the final price and what is included.</li>
           <li>Your booking is complete when you have agreed to those details and we have sent a written confirmation.</li>
           <li>Please check names, date, meeting point and guest ages in the confirmation and tell us about mistakes straight away.</li>
         </ul>
         <h2>Prices</h2>
         <p>Prices on this website are a guide in Indian rupees. They can change with the season, exchange rate and availability. The price in your written confirmation is the one that counts. Meals, entry tickets and optional activities are extra unless the confirmation says they are included.</p>
         <h2>If you cancel</h2>
-        <p>Days are counted in Japan time, back from the tour date.</p>
-        <table>
-          <thead><tr><th scope="col">Shared tour</th><th scope="col">Refund</th></tr></thead>
-          <tbody>{CANCELLATION.shared.map(([w, r]) => <tr><td>{w}</td><td>{r}</td></tr>)}</tbody>
-        </table>
-        <table>
-          <thead><tr><th scope="col">Private or group tour</th><th scope="col">Refund</th></tr></thead>
-          <tbody>{CANCELLATION.private.map(([w, r]) => <tr><td>{w}</td><td>{r}</td></tr>)}</tbody>
-        </table>
-        <p>If different terms apply to your tour, for example because it includes train or museum tickets, we tell you before you pay and they are written in your confirmation.</p>
+        <p><strong>{CANCELLATION.short}</strong> {CANCELLATION.guest}</p>
+        <p>If you need to change your date, message us as early as you can. We ask the operator, but we cannot promise a change.</p>
         <h2>If the tour changes or is cancelled</h2>
-        <p>{CANCELLATION.weather} Routes and times can change on the day because of traffic, weather or closures. Views of Mt Fuji, blossom and autumn colours cannot be guaranteed.</p>
+        <p>{CANCELLATION.operator} Routes and times can change on the day because of traffic, weather or closures. Views of Mt Fuji, blossom and autumn colours cannot be guaranteed.</p>
         <h2>On the day</h2>
         <ul>
           <li>Please reach the meeting point 15 minutes early. Shared tours cannot wait for late guests.</li>

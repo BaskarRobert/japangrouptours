@@ -43,17 +43,9 @@ export const COMPARE_ROWS = [
 ];
 
 export const CANCELLATION = {
-  shared: [
-    ['3 days or more before', 'Full refund'],
-    ['1 to 2 days before', '50% refund'],
-    ['On the day or no-show', 'No refund'],
-  ],
-  private: [
-    ['14 days or more before', 'Full refund'],
-    ['7 to 13 days before', '50% refund'],
-    ['Less than 7 days before', 'No refund'],
-  ],
-  weather: 'If the tour is cancelled for a typhoon, heavy snow or road closures, you can choose a full refund or another date.',
+  short: 'No refunds after your booking is confirmed.',
+  guest: 'Payments are not refunded once your booking is confirmed. This covers cancelling, arriving late and not turning up, for shared, private and group tours. Please check your dates, visa and flights before you confirm.',
+  operator: 'If the operator cancels a tour, for example for a typhoon, heavy snow or road closures, we message you straight away to arrange another date.',
 };
 
 export const DETAILS = {

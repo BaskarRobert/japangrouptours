@@ -42,7 +42,7 @@ Students, employees and business owners may be asked for extra papers, like a le
 
 - **Apply 4 to 6 weeks before you travel**, and closer to the 3-month mark for cherry blossom season in late March and April.
 - **Book refundable hotels** until your visa is approved.
-- **Add booked day tours to your itinerary.** It makes the day-by-day plan easier to follow. A tour booking does not guarantee a visa.
+- **Add booked day tours to your itinerary.** It makes the day-by-day plan easier to follow. A tour booking does not guarantee a visa, and our tour payments are not refunded if a visa is refused.
 - **Keep copies** of every document on your phone and in print.
 
 ## Frequently asked questions

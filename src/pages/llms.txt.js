@@ -31,9 +31,8 @@ ${tours}
 
 ## Cancellation
 
-- Shared tours: ${CANCELLATION.shared.map(([w, r]) => `${w}: ${r}`).join('; ')}.
-- Private and group tours: ${CANCELLATION.private.map(([w, r]) => `${w}: ${r}`).join('; ')}.
-- ${CANCELLATION.weather}
+- ${CANCELLATION.short} ${CANCELLATION.guest}
+- ${CANCELLATION.operator}
 
 ## Destinations
 
