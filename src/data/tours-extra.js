@@ -2,7 +2,6 @@
 // Prices are guide prices in rupees worked out from market rates in Dec 2026 (about ¥1 = ₹0.57).
 // Entry fees are adult prices checked in Nov to Dec 2026. Ratings are not shown until there are real reviews.
 
-const u = (id) => `photo-${id}`; // Unsplash photo (free licence), served from images.unsplash.com
 
 // Price tiers. Private: per vehicle (or per guide on walking tours). Group: per person.
 const car = (a, b, c) => [
@@ -36,7 +35,7 @@ export const EXTRA_TOURS = [
   // ---------------- Tokyo ----------------
   {
     slug: 'tokyo-night-tour', name: 'Tokyo by Night', city: 'Tokyo', citySlug: 'tokyo', from: 'From Tokyo',
-    photo: u('1542051841857-5f90071e7989'), photoAlt: 'Shibuya crossing lit up with neon signs at night', photo2: u('1547448526-5e9d57fa28f7'), photo2Alt: 'Crowds crossing the Shibuya scramble at night',
+    photo: 'shibuya-neon', photoAlt: 'Shibuya crossing lit up with neon signs at night', photo2: 'shibuya-crossing', photo2Alt: 'Crowds crossing the Shibuya scramble at night',
     hours: 4, price: '4,499',
     summary: 'See Tokyo after dark: the neon of Shibuya Crossing, the lantern alleys of Shinjuku and Tokyo Tower lit up over the city.',
     meeting: 'Shibuya Station (Hachikō exit)', start: '18:00', end: '22:00', endPoint: 'Akabanebashi Station, by Tokyo Tower',
@@ -59,7 +58,7 @@ export const EXTRA_TOURS = [
   },
   {
     slug: 'tokyo-teamlab-odaiba-tour', name: 'teamLab & Odaiba', city: 'Tokyo', citySlug: 'tokyo', from: 'From Tokyo',
-    photo: u('1705807671587-81d85d4df63c'), photoAlt: 'Glowing lights inside a teamLab digital art room', photo2: u('1674530493752-719b5514a7f2'), photo2Alt: 'Rainbow Bridge and Tokyo Bay at night',
+    photo: 'teamlab-lamps', photoAlt: 'Glowing lights inside a teamLab digital art room', photo2: 'rainbow-bridge', photo2Alt: 'Rainbow Bridge and Tokyo Bay at night',
     hours: 8, price: '6,999',
     summary: 'A modern Tokyo day for families: the walk-through digital art of teamLab Planets, the Odaiba seafront and Tokyo Bay views from Rainbow Bridge.',
     meeting: 'Tokyo Station', start: '10:00', end: '18:00',
@@ -81,7 +80,7 @@ export const EXTRA_TOURS = [
   },
   {
     slug: 'tokyo-vegetarian-food-tour', name: 'Tokyo Vegetarian Food Walk', city: 'Tokyo', citySlug: 'tokyo', from: 'From Tokyo',
-    photo: u('1765295138774-5e1ae99b2103'), photoAlt: 'A block of silky tofu topped with green onion', photo2: u('1547559101-69ffc8762cb2'), photo2Alt: 'Japanese vegetarian dishes on a serving tray',
+    photo: 'tofu', photoAlt: 'A block of silky tofu topped with green onion', photo2: 'rice-tray', photo2Alt: 'Rice, soup and pickled vegetables on a wooden tray',
     hours: 3.5, price: '5,999',
     summary: 'Taste Tokyo without the worry: a guided food walk in Asakusa with five vegetarian tastings, Jain options on request and the Japanese words you need to order.',
     meeting: 'Asakusa Station (Kaminarimon exit)', start: '11:00', end: '14:30',
@@ -104,7 +103,7 @@ export const EXTRA_TOURS = [
   },
   {
     slug: 'asakusa-ueno-half-day-tour', name: 'Asakusa & Ueno Half Day', city: 'Tokyo', citySlug: 'tokyo', from: 'From Tokyo',
-    photo: u('1580167227251-be70f01b0c51'), photoAlt: 'The Hōzōmon gate at Sensō-ji temple in Asakusa', photo2: u('1537401896437-cc26dd80b369'), photo2Alt: 'Sensō-ji five-storey pagoda lit up at night',
+    photo: 'sensoji-gate', photoAlt: 'The Hōzōmon gate at Sensō-ji temple in Asakusa', photo2: 'sensoji-pagoda', photo2Alt: 'Sensō-ji five-storey pagoda lit up at night',
     hours: 4, price: '3,499',
     summary: "A gentle half day in old Tokyo: Sensō-ji temple and Nakamise street in Asakusa, then Ueno Park and the busy Ameyoko market.",
     meeting: 'Asakusa Station (Kaminarimon exit)', start: '09:00', end: '13:00', endPoint: 'Ueno Station',
@@ -127,7 +126,7 @@ export const EXTRA_TOURS = [
   },
   {
     slug: 'kamakura-enoshima-day-tour', name: 'Kamakura & Enoshima', city: 'Tokyo', citySlug: 'tokyo', from: 'From Tokyo',
-    photo: u('1766511373685-b038b7f69f0f'), photoAlt: 'The Great Buddha of Kamakura', photo2: u('1605371600861-715f380fdb71'), photo2Alt: 'Enoshima island at sunset',
+    photo: 'kamakura-buddha', photoAlt: 'The Great Buddha of Kamakura', photo2: 'enoshima', photo2Alt: 'Enoshima island at sunset',
     hours: 9, price: '5,999',
     summary: "A seaside day trip from Tokyo: the 13-metre Great Buddha of Kamakura, Hase-dera temple, Tsurugaoka Hachimangu shrine and the island of Enoshima.",
     meeting: 'Tokyo Station', start: '08:00', end: '17:00',
@@ -149,7 +148,7 @@ export const EXTRA_TOURS = [
   },
   {
     slug: 'nikko-day-tour', name: 'Nikko World Heritage', city: 'Tokyo', citySlug: 'tokyo', from: 'From Tokyo',
-    photo: u('1593580063310-ff75f3863a47'), photoAlt: 'Kegon Falls in Nikko', photo2: u('1598420328973-18484a664428'), photo2Alt: 'The red Shinkyō bridge in Nikko',
+    photo: 'kegon-falls', photoAlt: 'Kegon Falls in Nikko', photo2: 'shinkyo-bridge', photo2Alt: 'The red Shinkyō bridge in Nikko',
     hours: 11, price: '8,499',
     summary: 'Travel north of Tokyo to Nikko: the carved and gilded Tōshōgū shrine, the red Shinkyō bridge, the hairpin bends of Irohazaka and the 97-metre Kegon Falls.',
     meeting: 'Shinjuku Station', start: '07:30', end: '18:30',
@@ -171,7 +170,7 @@ export const EXTRA_TOURS = [
   },
   {
     slug: 'kawagoe-day-tour', name: 'Kawagoe Little Edo', city: 'Tokyo', citySlug: 'tokyo', from: 'From Tokyo',
-    photo: u('1763469866743-2f6541081e67'), photoAlt: 'A rickshaw on a street of old warehouses in Kawagoe', photo2: u('1680827237099-75f88f4264f1'), photo2Alt: 'Kawagoe storehouse street at dusk',
+    photo: 'kawagoe-street', photoAlt: 'A rickshaw on a street of old warehouses in Kawagoe', photo2: 'kawagoe-dusk', photo2Alt: 'Kawagoe storehouse street at dusk',
     hours: 6, price: '4,999',
     summary: 'Step back 200 years in Kawagoe, an old merchant town about 30 minutes by train from Ikebukuro with clay warehouses, a bell tower, candy alley and Hikawa shrine.',
     meeting: 'Ikebukuro Station', start: '09:30', end: '15:30',
@@ -196,7 +195,7 @@ export const EXTRA_TOURS = [
   // ---------------- Mt Fuji ----------------
   {
     slug: 'mt-fuji-kawaguchiko-day-tour', name: 'Mt Fuji & Lake Kawaguchiko', city: 'Mt Fuji', citySlug: 'mt-fuji', from: 'From Tokyo',
-    photo: u('1677254817050-cb9b29fbb16e'), photoAlt: 'Chureito Pagoda with Mt Fuji behind', photo2: u('1726016775372-c3f523e06fd3'), photo2Alt: 'Mt Fuji from Oishi Park on Lake Kawaguchiko',
+    photo: 'chureito-pagoda', photoAlt: 'Chureito Pagoda with Mt Fuji behind', photo2: 'oishi-park', photo2Alt: 'Mt Fuji from Oishi Park on Lake Kawaguchiko',
     hours: 10, price: '6,999',
     summary: 'The classic Mt Fuji photo day: Chureito Pagoda above Fujiyoshida, the flower gardens of Oishi Park on Lake Kawaguchiko and the spring ponds of Oshino Hakkai.',
     meeting: 'Shinjuku Station', start: '07:30', end: '17:30',
@@ -218,7 +217,7 @@ export const EXTRA_TOURS = [
   },
   {
     slug: 'hakone-day-tour', name: 'Hakone Ropeway & Lake Ashi', city: 'Mt Fuji', citySlug: 'mt-fuji', from: 'From Tokyo',
-    photo: u('1631488408876-2dc3a7312657'), photoAlt: 'A pirate ship cruise boat on Lake Ashi', photo2: u('1583901342520-0ce87c2750a8'), photo2Alt: 'Steam vents at Owakudani valley',
+    photo: 'lake-ashi-ship', photoAlt: 'A pirate ship cruise boat on Lake Ashi', photo2: 'owakudani', photo2Alt: 'Steam vents at Owakudani valley',
     hours: 10, price: '7,999',
     summary: 'Ride the Hakone Ropeway over the steaming Owakudani valley, try a black egg, cruise Lake Ashi on a pirate ship and walk to the red gate of Hakone Shrine.',
     meeting: 'Shinjuku Station', start: '08:00', end: '18:00',
@@ -242,7 +241,7 @@ export const EXTRA_TOURS = [
   // ---------------- Kyoto ----------------
   {
     slug: 'kyoto-arashiyama-kinkakuji-tour', name: 'Arashiyama & Golden Pavilion', city: 'Kyoto', citySlug: 'kyoto', from: 'From Kyoto',
-    photo: u('1698618988744-737573cb6a7a'), photoAlt: 'Path through the Arashiyama bamboo grove', photo2: u('1610265082060-7234c9de51ab'), photo2Alt: 'Kinkaku-ji, the Golden Pavilion, beside its pond',
+    photo: 'bamboo-grove', photoAlt: 'Path through the Arashiyama bamboo grove', photo2: 'kinkakuji', photo2Alt: 'Kinkaku-ji, the Golden Pavilion, beside its pond',
     hours: 8, price: '6,999',
     summary: 'Western Kyoto in a day: the Arashiyama bamboo grove, the Zen garden of Tenryū-ji, the Togetsukyō bridge and Kinkaku-ji, the Golden Pavilion.',
     meeting: 'Kyoto Station', start: '08:30', end: '16:30',
@@ -264,7 +263,7 @@ export const EXTRA_TOURS = [
   },
   {
     slug: 'fushimi-inari-morning-walk', name: 'Fushimi Inari Early Morning Walk', city: 'Kyoto', citySlug: 'kyoto', from: 'From Kyoto',
-    photo: 'hero-torii', photoAlt: 'Tunnel of red torii gates at Fushimi Inari', photo2: u('1581550377501-3d5d372b3f3e'), photo2Alt: 'Wooden torii gates on the mountain path',
+    photo: 'hero-torii', photoAlt: 'Tunnel of red torii gates at Fushimi Inari', photo2: 'hero-kyoto', photo2Alt: 'A traveller among the red torii gates',
     hours: 3.5, price: '3,999',
     summary: 'Beat the crowds at Fushimi Inari: start at 7 am, walk up through thousands of red torii gates to the Yotsutsuji viewpoint over Kyoto, and learn what the gates mean.',
     meeting: 'Inari Station (JR Nara line)', start: '07:00', end: '10:30',
@@ -287,7 +286,7 @@ export const EXTRA_TOURS = [
   },
   {
     slug: 'kyoto-temples-gardens-tour', name: 'Kyoto Temples & Gardens', city: 'Kyoto', citySlug: 'kyoto', from: 'From Kyoto',
-    photo: u('1712374949744-dcce9c289182'), photoAlt: 'Moss garden and pond at Ginkaku-ji', photo2: u('1727361364084-69bdbe120f6b'), photo2Alt: 'The ornate Karamon gate at Nijō Castle',
+    photo: 'ginkakuji', photoAlt: 'Moss garden and pond at Ginkaku-ji', photo2: 'nijo-gate', photo2Alt: 'The ornate Karamon gate at Nijō Castle',
     hours: 8, price: '6,999',
     summary: "A calmer Kyoto day: Nijō Castle with its singing floors, the moss and sand gardens of Ginkaku-ji, the canal-side Philosopher's Path and Nanzen-ji temple.",
     meeting: 'Kyoto Station', start: '09:00', end: '17:00',
@@ -309,7 +308,7 @@ export const EXTRA_TOURS = [
   },
   {
     slug: 'gion-evening-walk', name: 'Gion Evening Walk', city: 'Kyoto', citySlug: 'kyoto', from: 'From Kyoto',
-    photo: u('1504493408076-2017927bbb1a'), photoAlt: 'A quiet lane of wooden houses in Gion', photo2: u('1627552074331-d0266f63584e'), photo2Alt: 'Red lanterns glowing on a Kyoto street at night',
+    photo: 'gion-lane', photoAlt: 'A quiet lane of wooden houses in Gion', photo2: 'day-kyoto', photo2Alt: 'Yasaka Pagoda above a street of wooden houses in Kyoto',
     hours: 3, price: '3,999',
     summary: "Walk Kyoto's old geisha district at dusk with a guide: Pontochō alley, the willow-lined Shirakawa canal, the teahouses of Hanamikoji and Yasaka shrine's lanterns.",
     meeting: 'Gion-Shijō Station (exit 7)', start: '17:30', end: '20:30', endPoint: 'Yasaka shrine, Gion',
@@ -356,7 +355,7 @@ export const EXTRA_TOURS = [
   // ---------------- Osaka ----------------
   {
     slug: 'osaka-city-tour', name: 'Osaka City Tour', city: 'Osaka', citySlug: 'osaka', from: 'From Osaka',
-    photo: 'day-osaka', photoAlt: 'Osaka Castle with cherry blossom', photo2: u('1589452271712-64b8a66c7b71'), photo2Alt: 'Shinsekai street and Tsūtenkaku tower',
+    photo: 'day-osaka', photoAlt: 'Osaka Castle with cherry blossom', photo2: 'shinsekai', photo2Alt: 'Shinsekai street and Tsūtenkaku tower',
     hours: 8, price: '5,499',
     summary: "Osaka in a day: the castle and its moats, the Umeda Sky Building's floating garden, the retro Shinsekai district and the neon canal of Dotonbori.",
     meeting: 'Osaka Station', start: '09:30', end: '17:30', endPoint: 'Namba, by Dotonbori',
@@ -378,7 +377,7 @@ export const EXTRA_TOURS = [
   },
   {
     slug: 'osaka-street-food-night-tour', name: 'Osaka Street Food Night', city: 'Osaka', citySlug: 'osaka', from: 'From Osaka',
-    photo: u('1542210940661-5f91cb7afe02'), photoAlt: 'Dotonbori canal and neon signs at night', photo2: u('1742633882704-41ec3a57dbb7'), photo2Alt: 'Takoyaki served on a plate',
+    photo: 'dotonbori', photoAlt: 'Dotonbori canal and neon signs at night', photo2: 'takoyaki', photo2Alt: 'Takoyaki served on a plate',
     hours: 3.5, price: '5,499',
     summary: "Eat your way through Japan's food capital at night: Dotonbori and Hōzenji Yokochō, with four tastings that have veg and Jain friendly versions planned in advance.",
     meeting: 'Namba Station (exit 14)', start: '18:00', end: '21:30',
@@ -401,7 +400,7 @@ export const EXTRA_TOURS = [
   },
   {
     slug: 'hiroshima-miyajima-day-tour', name: 'Hiroshima & Miyajima', city: 'Osaka', citySlug: 'osaka', from: 'From Osaka by bullet train',
-    photo: u('1660212918322-d8b71f3c8ffe'), photoAlt: 'The floating torii gate of Itsukushima Shrine on Miyajima', photo2: u('1637501944190-9fe4515aa8e8'), photo2Alt: 'The Atomic Bomb Dome in Hiroshima',
+    photo: 'miyajima-torii', photoAlt: 'The floating torii gate of Itsukushima Shrine on Miyajima', photo2: 'hiroshima-dome', photo2Alt: 'The Atomic Bomb Dome in Hiroshima',
     hours: 12, price: '22,999',
     summary: 'Ride the Shinkansen from Osaka to Hiroshima: the Peace Memorial Park and Museum, then the ferry to Miyajima and the famous floating torii of Itsukushima Shrine.',
     meeting: 'Shin-Osaka Station (Shinkansen central gate)', start: '07:45', end: '19:45',
@@ -428,7 +427,7 @@ export const EXTRA_TOURS = [
   },
   {
     slug: 'himeji-kobe-day-tour', name: 'Himeji Castle & Kobe', city: 'Osaka', citySlug: 'osaka', from: 'From Osaka',
-    photo: u('1573416033034-e42e14b545d2'), photoAlt: 'Himeji Castle, the White Heron Castle', photo2: u('1775501298727-6c85079086d9'), photo2Alt: 'Kobe waterfront and port tower',
+    photo: 'himeji-castle', photoAlt: 'Himeji Castle, the White Heron Castle', photo2: 'kobe-port', photo2Alt: 'Kobe waterfront and port tower',
     hours: 9, price: '7,999',
     summary: "See Japan's finest original castle, the white Himeji-jō, walk the Kōko-en gardens next door, then visit Kobe's harbour and its Chinatown on the way back to Osaka.",
     meeting: 'Osaka Station', start: '08:30', end: '17:30',
@@ -452,7 +451,7 @@ export const EXTRA_TOURS = [
   // ---------------- Nara ----------------
   {
     slug: 'nara-half-day-tour', name: 'Nara Half Day', city: 'Nara', citySlug: 'nara', from: 'From Osaka or Kyoto',
-    photo: u('1678481926599-9d22060ae552'), photoAlt: 'Rows of bronze lanterns at Kasuga Taisha', photo2: 'day-nara', photo2Alt: 'A deer in Nara Park',
+    photo: 'kasuga-lanterns', photoAlt: 'Rows of bronze lanterns at Kasuga Taisha', photo2: 'day-nara', photo2Alt: 'A deer in Nara Park',
     hours: 5, price: '4,999',
     summary: "A relaxed half day in Nara: meet the bowing deer of Nara Park, see the Great Buddha inside Tōdai-ji and walk the lantern-lined paths of Kasuga Taisha.",
     meeting: 'Kintetsu Nara Station', start: '09:30', end: '14:30',

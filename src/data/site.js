@@ -13,15 +13,15 @@ export const waLink = (text) =>
 
 // Photos. Local files live in public/images/. A name with a "-small" copy
 // (see SMALL below) is served small when the requested width fits.
-// Names starting with "photo-" are Unsplash photos (free licence).
-const SMALL = { 'hero-torii': 480, 'hero-tokyo': 480, 'hero-kyoto': 480, 'hero-fuji': 840, 'day-tokyo': 840, 'day-kyoto': 840, 'day-osaka': 840, 'day-nara': 840, 'day-hakone': 840 };
+// STOCK photos come from Unsplash (free licence). Each has an 840px "-small" copy and a 1600px file.
+const STOCK = ['bamboo-grove', 'chureito-pagoda', 'dotonbori', 'enoshima', 'ginkakuji', 'gion-lane', 'himeji-castle', 'hiroshima-dome', 'kamakura-buddha', 'kasuga-lanterns', 'kawagoe-dusk', 'kawagoe-street', 'kegon-falls', 'kinkakuji', 'kobe-port', 'lake-ashi-ship', 'miyajima-torii', 'nijo-gate', 'oishi-park', 'owakudani', 'rainbow-bridge', 'rice-tray', 'sensoji-gate', 'sensoji-pagoda', 'shibuya-crossing', 'shibuya-neon', 'shinkyo-bridge', 'shinsekai', 'takoyaki', 'teamlab-lamps', 'tofu'];
+const SMALL = { 'hero-torii': 480, 'hero-tokyo': 480, 'hero-kyoto': 480, 'hero-fuji': 840, 'day-tokyo': 840, 'day-kyoto': 840, 'day-osaka': 840, 'day-nara': 840, 'day-hakone': 840, ...Object.fromEntries(STOCK.map((id) => [id, 840])) };
 export const img = (id, w = 800) => {
-  if (id.startsWith('photo-')) return `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=75`;
   return `/images/${id}${SMALL[id] && w <= SMALL[id] ? '-small' : ''}.webp`;
 };
 
 // srcset for local photos that have a "-small" copy, so phones download the smaller file.
-const FULL = { 'hero-torii': 1086, 'hero-tokyo': 1086, 'hero-kyoto': 1086, 'hero-fuji': 1672, 'day-tokyo': 1672, 'day-kyoto': 1672, 'day-osaka': 1672, 'day-nara': 1086, 'day-hakone': 1086 };
+const FULL = { 'hero-torii': 1086, 'hero-tokyo': 1086, 'hero-kyoto': 1086, 'hero-fuji': 1672, 'day-tokyo': 1672, 'day-kyoto': 1672, 'day-osaka': 1672, 'day-nara': 1086, 'day-hakone': 1086, ...Object.fromEntries(STOCK.map((id) => [id, 1600])) };
 export const srcset = (id) => SMALL[id] ? `/images/${id}-small.webp ${SMALL[id]}w, /images/${id}.webp ${FULL[id]}w` : undefined;
 
 // Which part of a photo to keep when it is cropped wide (faces and landmarks sit high in the portrait ones).
@@ -29,8 +29,8 @@ const FOCUS = { 'hero-kyoto': '50% 28%', 'day-nara': '50% 18%', 'day-hakone': '5
 export const focus = (id) => (FOCUS[id] ? `object-position:${FOCUS[id]}` : undefined);
 
 // 1200 x 630 JPG used when a page is shared on WhatsApp, Facebook or X (files in public/og/).
-const OG = ['hero-fuji', 'hero-kyoto', 'hero-torii', 'day-tokyo', 'day-kyoto', 'day-osaka', 'day-nara', 'day-hakone'];
-export const ogImg = (id) => (OG.includes(id) ? `/og/${id}.jpg` : id.startsWith('photo-') ? `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1200&h=630&fm=jpg&q=75` : '/og/hero-fuji.jpg');
+const OG = ['hero-fuji', 'hero-kyoto', 'hero-torii', 'day-tokyo', 'day-kyoto', 'day-osaka', 'day-nara', 'day-hakone', 'bamboo-grove', 'chureito-pagoda', 'dotonbori', 'ginkakuji', 'gion-lane', 'himeji-castle', 'kamakura-buddha', 'kasuga-lanterns', 'kawagoe-street', 'kegon-falls', 'lake-ashi-ship', 'miyajima-torii', 'rice-tray', 'sensoji-gate', 'shibuya-neon', 'teamlab-lamps', 'tofu'];
+export const ogImg = (id) => (OG.includes(id) ? `/og/${id}.jpg` : '/og/hero-fuji.jpg');
 
 export const PHOTOS = {
   heroLeft: 'hero-torii', // Fushimi Inari torii gates
@@ -51,7 +51,7 @@ export const PHOTOS = {
   whyMain: 'hero-kyoto', // Indian traveller at Fushimi Inari
   guideVisa: 'hero-kyoto', // traveller at Fushimi Inari
   guideSeason: 'hero-fuji', // Fuji and cherry blossom
-  guideFood: 'photo-1547559101-69ffc8762cb2', // Japanese meal (Unsplash)
+  guideFood: 'rice-tray', // Japanese meal
   guideTokyoKyoto: 'day-kyoto', // Kyoto street with pagoda
 };
 
