@@ -2,29 +2,45 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import { TOURS, CITIES, GUIDES, PHOTOS, img, srcset } from '../../data/site.js';
+const sizes = '(max-width: 1160px) 100vw, 1112px';
 ---
-<Base title="About Us | Japan Group Tours for Indian Travellers" description="Japan Group Tours helps Indian travellers book shared day tours in Japan, with help in Hindi and Tamil, veg food tips and booking on WhatsApp.">
+<Base title="About Us | Japan Group Tours for Indian Travellers" description="Japan Group Tours helps Indian travellers book shared, private and group day tours in Japan, with prices in rupees, veg food help and booking on WhatsApp.">
   <main>
-    <PageHead crumbs={[]} title="About Japan Group Tours" lead="We help Indian travellers book the best shared day tours in Japan, simply and in your own language." />
-    <section class="container detail page-end" style="padding-top:36px">
+    <PageHead crumbs={[]} title="About Japan Group Tours" lead="We help Indian travellers find and book day tours in Japan, with clear prices in rupees and a real person to ask on WhatsApp.">
+      <div class="banner"><img src={img(PHOTOS.fuji, 1400)} srcset={srcset(PHOTOS.fuji)} sizes={sizes} alt="Mt Fuji across Lake Kawaguchiko with cherry blossom" width="1160" height="420" fetchpriority="high" /></div>
+    </PageHead>
+    <section class="container detail page-end about">
       <article class="prose">
         <h2>What we do</h2>
-        <p>Japan Group Tours is a booking service for Indian travellers. We find good shared day tours in Tokyo, Mt Fuji, Kyoto, Osaka and Nara, explain them clearly, and book your seats for you. The tours are run by local tour operators in Japan.</p>
-        <h2>Why travellers book with us</h2>
+        <p>Japan Group Tours is a booking service for Indian travellers. We help you choose day tours in Tokyo, Mt Fuji, Kyoto, Osaka and Nara, explain what each one costs, and arrange your booking with the operator.</p>
+        <p>We do not run the tours ourselves. Local tour operators in Japan provide the guides and vehicles. Before you pay, we tell you which operator runs your tour.</p>
+        <h2>What you can expect from us</h2>
         <ul>
-          <li><strong>Prices in rupees</strong>, so you know the cost before you go.</li>
-          <li><strong>Booking on WhatsApp</strong>, with quick replies and no complicated forms.</li>
-          <li><strong>Help in Hindi and Tamil</strong> before and during your trip.</li>
-          <li><strong>Veg and Jain food tips</strong> for every tour.</li>
-          <li><strong>Visa help</strong>: tour confirmations you can add to your travel plan.</li>
+          <li><strong>Prices in rupees</strong>, with the extra costs you pay on the day listed in yen.</li>
+          <li><strong>One chat on WhatsApp</strong> for questions, changes and your confirmation. No long forms.</li>
+          <li><strong>Hindi or Tamil help</strong> on request while you plan.</li>
+          <li><strong>Veg and Jain food suggestions</strong> near your lunch stop.</li>
+          <li><strong>Plain answers</strong>, including when a tour is not right for elders, small children or your dates.</li>
         </ul>
         <h2>How booking works</h2>
         <ol>
-          <li>Choose a tour and send us a message on WhatsApp with your dates and group size.</li>
-          <li>We check availability and send you the details and final price.</li>
-          <li>You confirm, and we send your booking confirmation and meeting point.</li>
+          <li>Choose a tour and message us on WhatsApp with your dates and group size.</li>
+          <li>We check seats with the operator and send you the details and final price.</li>
+          <li>You agree, and we send your booking confirmation and meeting point.</li>
         </ol>
+        <p>Read the <a href="/terms/">booking terms</a> for payment, changes and cancellations.</p>
       </article>
+      <aside class="book-card about-side">
+        <p class="side-h">On this site</p>
+        <dl class="stats">
+          <div><dt>Day tours</dt><dd>{TOURS.length}</dd></div>
+          <div><dt>Destinations</dt><dd>{CITIES.length}</dd></div>
+          <div><dt>Ways to book</dt><dd>3</dd></div>
+          <div><dt>Travel guides</dt><dd>{GUIDES.length}</dd></div>
+        </dl>
+        <a class="side-btn" href="/tours/">See all tours</a>
+      </aside>
     </section>
     <section class="container page-end" style="padding-top:0"><CtaBand /></section>
   </main>

@@ -2,16 +2,16 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { CITIES, img } from '../../data/site.js';
+import { CITIES, img, focus } from '../../data/site.js';
 ---
-<Base title="Japan Destinations for Indian Travellers: Tokyo, Kyoto, Osaka | Japangrouptours.in" description="Where to go in Japan: Tokyo, Mt Fuji, Kyoto, Osaka and Nara. What to see in each place and the shared day tours that cover them.">
+<Base title="Places to Visit in Japan by Day Tour | Japan Group Tours" description="Where to go in Japan: Tokyo, Mt Fuji, Kyoto, Osaka and Nara. What to see in each place and the shared day tours that cover them.">
   <main>
     <PageHead title="Destinations in Japan" lead="Pick a place to see what it's famous for, how long to spend there and which day tours cover it." />
     <section class="container page-end">
       <div class="city-grid">
         {CITIES.map((c) => (
           <a class="city-card" href={`/destinations/${c.slug}/`}>
-            <img src={img(c.banner, 700)} alt="" width="380" height="300" loading="lazy" />
+            <img src={img(c.banner, 700)} alt="" style={focus(c.banner)} width="380" height="300" loading="lazy" />
             <div><h2>{c.name}</h2><p>{c.bestFor}</p></div>
           </a>
         ))}

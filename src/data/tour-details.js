@@ -5,7 +5,7 @@
 // - Shared: per person, joining other travellers. Child = age 3 to 11. Under 3 travel free on a lap.
 // - Private: per vehicle, for your party only. Includes guide, driver, fuel, tolls and parking.
 // - Own group: per person for 10 to 45 guests, with a private coach and guide just for your group.
-// Prices are sample rupee prices worked out from Japanese yen rates seen in Dec 2026
+// Prices are guide prices in rupees worked out from Japanese yen rates seen in Dec 2026
 // (about ¥1 = ₹0.57). Replace them with your real operator costs and margin.
 
 export const YEN_TO_INR = 0.571; // 18 Dec 2026 market rate, used only for the "approx ₹" hints
@@ -78,12 +78,12 @@ export const DETAILS = {
       { guests: [30, 45], vehicle: 'Large coach', pp: 6999 },
     ],
     payOnDay: [
-      ['Lunch at Oshino Hakkai or Hakone', 1500, 2500, 'Veg noodles, tempura and rice sets are easy to find'],
+      ['Lunch at Oshino Hakkai or Hakone', 1500, 2500, 'Rice sets and snacks. Noodle soups usually contain fish stock, so tell us your diet'],
       ['Lake Ashi sightseeing cruise (optional)', 1700, 1700, 'One way, adult fare'],
       ['Oshino Hakkai ponds and Lake Kawaguchiko', 0, 0, 'Free to visit'],
     ],
     privateExtras: ['Add Chureito Pagoda or the Hakone Ropeway', 'Start from your hotel anywhere in central Tokyo', 'Child seats on request'],
-    bring: ['Warm layer: it is 8 to 10°C colder at the lakes than in Tokyo', 'Comfortable walking shoes', 'Some cash in yen for small shops', 'Passport (some shops give tax-free prices)'],
+    bring: ['Warm layer: it is 8 to 10°C colder at the lakes than in Tokyo', 'Comfortable walking shoes', 'Some cash in yen for small shops', 'Passport, needed for tax-free shopping'],
     access: 'Mostly flat paths with a few slopes. Suitable for elders who can walk 20 minutes at a time. Tell us about wheelchairs so we can check the vehicle.',
     bestTime: 'November to February has the clearest views of Mt Fuji. Late March to mid April adds cherry blossom.',
     faq: [
@@ -117,7 +117,7 @@ export const DETAILS = {
       ['Sensō-ji temple, Shibuya Crossing', 0, 0, 'Free to visit'],
     ],
     privateExtras: ['Add Meiji Shrine, teamLab or Akihabara', 'Pick-up from your hotel anywhere in central Tokyo', 'Shopping stops at Ginza or Shinjuku'],
-    bring: ['Comfortable walking shoes: you will walk 8,000 to 12,000 steps', 'A light scarf or shawl for temples', 'Some cash in yen for street snacks', 'Passport for tax-free shopping'],
+    bring: ['Comfortable walking shoes: you will walk 8,000 to 12,000 steps', 'A light scarf or shawl for temples', 'Some cash in yen for street snacks', 'Passport for tax-free shopping (the tax is refunded at the airport)'],
     access: 'Pavements are flat and smooth. Stations and Tokyo Tower have lifts. Good for elders and pushchairs.',
     bestTime: 'Any time of year. Late March to early April for cherry blossom, November for autumn colours.',
     faq: [
@@ -147,7 +147,7 @@ export const DETAILS = {
     ],
     payOnDay: [
       ['Kiyomizu-dera entry', 500, 500, 'Adult. Children ¥200'],
-      ['Lunch near Ninenzaka', 1200, 2000, 'Tofu and veg set meals are common in Kyoto'],
+      ['Lunch near Ninenzaka', 1200, 2000, 'Tofu set meals are common in Kyoto. Ask for no fish stock'],
       ['Fushimi Inari, Gion', 0, 0, 'Free to visit'],
     ],
     privateExtras: ['Add Kinkaku-ji or the Arashiyama bamboo grove', 'Pick-up from Kyoto or Osaka hotels', 'Kimono rental stop on request'],
@@ -183,7 +183,7 @@ export const DETAILS = {
       ['Tōdai-ji Great Buddha Hall', 800, 800, 'Adult. Children 6 to 12 ¥400'],
       ['Osaka Castle main tower (optional)', 1200, 1200, 'Adult. Under 15 free with passport'],
       ['Deer crackers in Nara Park', 200, 200, 'Optional, one bundle'],
-      ['Lunch in Nara', 1200, 2000, 'Veg udon and rice sets near the park'],
+      ['Lunch in Nara', 1200, 2000, 'Rice sets and cafés near the park. Tell us if you are vegetarian'],
     ],
     privateExtras: ['Go inside Osaka Castle or add Kasuga Taisha shrine', 'Pick-up from Osaka or Kyoto hotels', 'Evening street food walk in Dotonbori'],
     bring: ['Comfortable walking shoes', 'A bag that closes: deer will try to eat paper and snacks', 'Some cash in yen for entry tickets', 'Hand wipes after feeding the deer'],

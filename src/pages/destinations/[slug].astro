@@ -2,9 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import TourRow from '../../components/TourRow.astro';
-import GuideCard from '../../components/GuideCard.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { CITIES, TOURS, GUIDES, img } from '../../data/site.js';
+import { CITIES, TOURS, img, ogImg, srcset, focus } from '../../data/site.js';
 export function getStaticPaths() {
   return CITIES.map((c) => ({ params: { slug: c.slug }, props: { c } }));
 }
@@ -12,10 +11,10 @@ const { c } = Astro.props;
 const tours = TOURS.filter((t) => t.city === c.name || t.alsoCity === c.name);
 const others = CITIES.filter((x) => x.slug !== c.slug);
 ---
-<Base title={`${c.name} Day Tours for Indian Travellers | Japangrouptours.in`} description={`${c.intro.split('.')[0]}. Top sights in ${c.name} and shared day tours with prices in rupees.`} image={img(c.banner, 1200)}>
+<Base title={`${c.name} Day Tours for Indian Travellers | Japangrouptours.in`} description={`${c.intro.split('.')[0]}. Top sights in ${c.name} and shared day tours with prices in rupees.`} image={ogImg(c.banner)} preload={{ href: img(c.banner, 1400), srcset: srcset(c.banner), sizes: '(max-width: 1160px) 100vw, 1112px' }}>
   <main>
     <PageHead crumbs={[['Destinations', '/destinations/']]} title={`${c.name} day tours`} lead={c.intro}>
-      <div class="banner"><img src={img(c.banner, 1400)} alt={c.name} width="1160" height="420" fetchpriority="high" /></div>
+      <div class="banner"><img src={img(c.banner, 1400)} srcset={srcset(c.banner)} sizes="(max-width: 1160px) 100vw, 1112px" style={focus(c.banner)} alt={c.name} width="1160" height="420" fetchpriority="high" /></div>
     </PageHead>
 
     <div class="container detail">
@@ -24,10 +23,10 @@ const others = CITIES.filter((x) => x.slug !== c.slug);
         <ul class="ticks">{c.sights.map((s) => <li>{s}</li>)}</ul>
       </article>
       <aside class="book-card">
-        <div class="from">Best for</div>
+        <p class="from">Best for</p>
         <p style="font:700 20px/1.35 Poppins,sans-serif;margin:6px 0 0">{c.bestFor}</p>
         <ul>
-          <li>Shared small-group tours</li>
+          <li>Shared, private and group tours</li>
           <li>Prices in rupees</li>
           <li>Booking on WhatsApp</li>
         </ul>
@@ -41,7 +40,7 @@ const others = CITIES.filter((x) => x.slug !== c.slug);
 
     <section class="container section page-end">
       <h2 class="section-title">Other places to visit</h2>
-      <div class="cities" style="margin-top:28px">
+      <div class="cities four" style="margin-top:28px">
         {others.map((o) => <a class="city" href={`/destinations/${o.slug}/`}><img src={img(o.photo, 400)} alt="" width="200" height="200" loading="lazy" /><span>{o.name}</span></a>)}
       </div>
       <CtaBand wa={`Hi, I want to visit ${c.name}. My dates are: `} />

@@ -4,10 +4,28 @@ import TourRow from '../components/TourRow.astro';
 import GuideCard from '../components/GuideCard.astro';
 import TourTools from '../components/TourTools.astro';
 import SearchBar from '../components/SearchBar.astro';
-import { TOURS, CITIES, GUIDES, PHOTOS, img } from '../data/site.js';
+import { TOURS, CITIES, GUIDES, PHOTOS, img, srcset } from '../data/site.js';
+import { CANCELLATION, inr } from '../data/tour-details.js';
 
+const lowest = Math.min(...TOURS.map((t) => t.priceNum));
+const FAQ = [
+  ['How do I book a tour?', 'Choose a tour, tap Enquire on WhatsApp and send the message with your date and group size. We check seats with the tour operator and reply with the final price. Your seat is booked only after you agree and we confirm it.'],
+  ['Do I pay on this website?', 'No. The website does not take payments. We confirm the final price and how to pay on WhatsApp before you pay anything.'],
+  ['How much does a day tour in Japan cost?', `Shared tours start from ${inr(lowest)} per adult. Each tour page has separate prices for shared, private and group tours, and lists what you pay on the day in yen, such as lunch and entry tickets.`],
+  ['Can you arrange vegetarian or Jain food?', 'Tell us your diet when you enquire, including onion, garlic, egg and fish stock. We suggest places near the lunch stop and check what is possible before you confirm. Most tours do not include lunch, so you choose where to eat.'],
+  ['What if I need to cancel?', `For shared tours: ${CANCELLATION.shared.map(([w, r]) => `${w.toLowerCase()}, ${r.toLowerCase()}`).join('; ')}. Private and group tours have longer notice periods, shown on each tour page.`],
+  ['Do I need a visa before I book?', 'You can enquire before you have a visa. Indian passport holders need one to enter Japan, so we suggest applying early and checking the cancellation dates before you confirm a tour.'],
+];
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', name: 'Japan Group Tours', url: 'https://japangrouptours.in/', inLanguage: 'en-IN' },
+    { '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  ],
+};
+const heroSizes = '(max-width: 640px) 100vw, 760px';
 ---
-<Base>
+<Base jsonld={jsonld} preload={{ href: img(PHOTOS.heroCenter, 1400), srcset: srcset(PHOTOS.heroCenter), sizes: heroSizes }}>
 
   <main>
     <!-- Hero -->
@@ -21,9 +39,9 @@ import { TOURS, CITIES, GUIDES, PHOTOS, img } from '../data/site.js';
       </h1>
 
       <div class="hero-photos">
-        <img class="side" src={img(PHOTOS.heroLeft, 600)} alt="Orange torii gates at Fushimi Inari shrine, Kyoto" width="300" height="400" />
-        <img class="main" src={img(PHOTOS.heroCenter, 1400)} alt="Mt Fuji across a lake with cherry blossoms" width="760" height="400" fetchpriority="high" />
-        <img class="side" src={img(PHOTOS.heroRight, 600)} alt="Tokyo street at night with neon signs" width="300" height="400" />
+        <img class="side" src={img(PHOTOS.heroLeft, 600)} alt="Orange torii gates at Fushimi Inari shrine, Kyoto" width="300" height="400" loading="lazy" />
+        <img class="main" src={img(PHOTOS.heroCenter, 1400)} srcset={srcset(PHOTOS.heroCenter)} sizes={heroSizes} alt="Mt Fuji across a lake with cherry blossoms" width="760" height="400" fetchpriority="high" />
+        <img class="side" src={img(PHOTOS.heroRight, 600)} alt="Tokyo Skytree above a street of lanterns at night" width="300" height="400" loading="lazy" />
       </div>
 
       <SearchBar />
@@ -76,7 +94,7 @@ import { TOURS, CITIES, GUIDES, PHOTOS, img } from '../data/site.js';
             <li>
               <svg class="why-ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="12" cy="17" r="5" fill="#F4A582" /><circle cx="36" cy="17" r="5" fill="#F4A582" /><path d="M2 37c0-7 4-11 10-11 3 0 5 1 6.5 2.5L14 38H2z" fill="#F4A582" /><path d="M46 37c0-7-4-11-10-11-3 0-5 1-6.5 2.5L34 38h12z" fill="#F4A582" /><circle cx="24" cy="13" r="7" fill="#E0573A" /><path d="M11 40c0-9 6-15 13-15s13 6 13 15z" fill="#E0573A" /></svg>
               <h3>Small groups</h3>
-              <p>Join other travellers on a shared day tour.</p>
+              <p>Up to 24 on shared tours and 12 on walks, or go private.</p>
             </li>
           </ul>
         </div>
@@ -111,26 +129,11 @@ import { TOURS, CITIES, GUIDES, PHOTOS, img } from '../data/site.js';
       </ol>
     </section>
 
-    <!-- Traveller stories -->
-    <section id="reviews" class="container section">
-      <h2>Traveller stories</h2>
-      <div class="stories">
-        <figure class="story">
-          <img src={img(PHOTOS.storyPriya, 240)} alt="Priya Sharma" width="120" height="120" loading="lazy" />
-          <div>
-            <p class="stars"><span>★★★★★</span> 5.0</p>
-            <blockquote>“The Mt Fuji &amp; Hakone tour was perfectly organised, vegetarian food was easy to find, and the guide even helped us in Hindi. Highly recommend for Indian travellers!”</blockquote>
-            <figcaption>Priya Sharma, Mumbai</figcaption>
-          </div>
-        </figure>
-        <figure class="story">
-          <img src={img(PHOTOS.storyRohan, 240)} alt="Rohan Mehta" width="120" height="120" loading="lazy" />
-          <div>
-            <p class="stars"><span>★★★★★</span> 5.0</p>
-            <blockquote>“Our Tokyo and Kyoto tours were seamless and very well managed. Small group, friendly staff and great support throughout. Felt very comfortable travelling in Japan as an Indian family.”</blockquote>
-            <figcaption>Rohan Mehta, Bengaluru</figcaption>
-          </div>
-        </figure>
+    <!-- Common questions -->
+    <section id="faq" class="container section">
+      <h2>Questions before you book</h2>
+      <div class="faq home-faq">
+        {FAQ.map(([q, a], i) => <details open={i === 0}><summary>{q}</summary><p>{a}</p></details>)}
       </div>
     </section>
 
@@ -141,7 +144,7 @@ import { TOURS, CITIES, GUIDES, PHOTOS, img } from '../data/site.js';
         <a class="view-all" href="/guides/">View all guides <span aria-hidden="true">→</span></a>
       </div>
       <div class="guides">
-        {GUIDES.slice(1).map((g) => <GuideCard guide={g} />)}
+        {GUIDES.slice(0, 3).map((g) => <GuideCard guide={g} />)}
       </div>
     </section>
   </main>

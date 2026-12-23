@@ -5,6 +5,9 @@ import { EXTRA_TOURS } from './tours-extra.js';
 export const WHATSAPP_NUMBER = '910000000000'; // country code + number, digits only
 export const EMAIL = 'hello@japangrouptours.in';
 
+// Still the dummy number? Then the build prints a warning (see astro.config.mjs).
+export const CONTACT_READY = !/^910+$/.test(WHATSAPP_NUMBER);
+
 export const waLink = (text) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 
@@ -20,6 +23,14 @@ export const img = (id, w = 800) => {
 // srcset for local photos that have a "-small" copy, so phones download the smaller file.
 const FULL = { 'hero-torii': 1086, 'hero-tokyo': 1086, 'hero-kyoto': 1086, 'hero-fuji': 1672, 'day-tokyo': 1672, 'day-kyoto': 1672, 'day-osaka': 1672, 'day-nara': 1086, 'day-hakone': 1086 };
 export const srcset = (id) => SMALL[id] ? `/images/${id}-small.webp ${SMALL[id]}w, /images/${id}.webp ${FULL[id]}w` : undefined;
+
+// Which part of a photo to keep when it is cropped wide (faces and landmarks sit high in the portrait ones).
+const FOCUS = { 'hero-kyoto': '50% 28%', 'day-nara': '50% 18%', 'day-hakone': '50% 24%', view6: '50% 30%' };
+export const focus = (id) => (FOCUS[id] ? `object-position:${FOCUS[id]}` : undefined);
+
+// 1200 x 630 JPG used when a page is shared on WhatsApp, Facebook or X (files in public/og/).
+const OG = ['hero-fuji', 'hero-kyoto', 'hero-torii', 'day-tokyo', 'day-kyoto', 'day-osaka', 'day-nara', 'day-hakone'];
+export const ogImg = (id) => (OG.includes(id) ? `/og/${id}.jpg` : id.startsWith('photo-') ? `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1200&h=630&fm=jpg&q=75` : '/og/hero-fuji.jpg');
 
 export const PHOTOS = {
   heroLeft: 'hero-torii', // Fushimi Inari torii gates
@@ -37,10 +48,7 @@ export const PHOTOS = {
   osakaCity: 'view5',
   nara: 'day-nara', // deer in Nara Park
   naraCity: 'view6',
-  travellers: 'travellers', // Indian family in Osaka
   whyMain: 'hero-kyoto', // Indian traveller at Fushimi Inari
-  storyPriya: 'review-priya',
-  storyRohan: 'review-rohan',
   guideVisa: 'hero-kyoto', // traveller at Fushimi Inari
   guideSeason: 'hero-fuji', // Fuji and cherry blossom
   guideFood: 'photo-1547559101-69ffc8762cb2', // Japanese meal (Unsplash)
@@ -55,7 +63,7 @@ export const TOURS = [
   {
     slug: 'mt-fuji-hakone-day-tour', name: "Mt Fuji & Hakone", city: 'Mt Fuji', citySlug: 'mt-fuji', from: 'From Tokyo',
     photo: PHOTOS.fuji, photoAlt: "Mount Fuji across Lake Kawaguchiko", photo2: PHOTOS.hakone, photo2Alt: "Hakone Shrine gate on Lake Ashi",
-    hours: 11, rating: '4.9', reviews: '980+', price: '7,499',
+    hours: 11, price: '7,499',
     summary: "Travel from Tokyo to the Fuji Five Lakes region, visit the spring-fed ponds of Oshino Hakkai and finish beside Lake Ashi in Hakone.",
     meeting: "Shinjuku Station", start: '07:15', end: '18:15',
     dayTitle: "Your day in Fuji and Hakone",
@@ -67,19 +75,19 @@ export const TOURS = [
   {
     slug: 'tokyo-city-tour', name: "Tokyo City Tour", city: 'Tokyo', citySlug: 'tokyo', from: 'From Tokyo',
     photo: PHOTOS.tokyo, photoAlt: "Tokyo Tower above the city", photo2: PHOTOS.heroRight, photo2Alt: "Tokyo Skytree at dusk",
-    hours: 10, rating: '4.9', reviews: '1,200+', price: '5,999',
+    hours: 10, price: '5,999',
     summary: "Explore Tokyo in one day, from the incense and lanterns of Asakusa to the evening crowds at Shibuya Crossing.",
     meeting: "Tokyo Station", start: '08:30', end: '18:30',
     dayTitle: "Your day in Tokyo",
     highlights: ["Kaminarimon gate, Nakamise street and Sensō-ji in Asakusa", "Lunch break in Asakusa (veg and Jain options on request)", "Tokyo Tower photo stop", "Shibuya Crossing and the Hachikō statue"],
     itinerary: [["08:30", "Tokyo Station", "Meet your group at the station. Confirm the exact exit and meeting landmark on WhatsApp before travelling."], ["09:15", "Asakusa and Sensō-ji", "Walk through the Kaminarimon gate, browse Nakamise shopping street and visit the temple grounds."], ["12:00", "Lunch in Asakusa", "Use the break to try a local restaurant. Ask in advance if you need a vegetarian or Jain meal."], ["14:00", "Tokyo Tower", "Take photos from the park around the tower. This stop allows time for the exterior only."], ["16:00", "Shibuya Crossing", "Meet by the Hachikō statue, cross the scramble and explore the surrounding streets before regrouping."], ["18:30", "Return to Tokyo Station", "Allow extra time for traffic before booking onward connections."]],
     included: "The shared tour price covers shared transport from Tokyo Station, a group guide and the return journey. Budget separately for meals, entry tickets, optional activities and travel to the meeting point.",
-    faq: [["Does the tour include the Tokyo Tower observation deck?", "The sample route includes a street-level photo stop. Ask about admission and extra time if you want to go up the tower."], ["Can I request vegetarian or Jain meals?", "Send your dietary requirements when enquiring. Tell us if you avoid fish stock, onion, garlic or root vegetables. We’ll check available options before you confirm."], ["Is Hindi or Tamil support available?", "Request Hindi or Tamil assistance on WhatsApp. Confirm your guide’s spoken language for the selected departure."], ["How do I confirm or change my booking?", "Ask for available seats, the final price and cancellation terms on WhatsApp. An enquiry does not reserve seats or collect payment."]],
+    faq: [["Does the tour include the Tokyo Tower observation deck?", "The route includes a street-level photo stop. Ask about admission and extra time if you want to go up the tower."], ["Can I request vegetarian or Jain meals?", "Send your dietary requirements when enquiring. Tell us if you avoid fish stock, onion, garlic or root vegetables. We’ll check available options before you confirm."], ["Is Hindi or Tamil support available?", "Request Hindi or Tamil assistance on WhatsApp. Confirm your guide’s spoken language for the selected departure."], ["How do I confirm or change my booking?", "Ask for available seats, the final price and cancellation terms on WhatsApp. An enquiry does not reserve seats or collect payment."]],
   },
   {
     slug: 'kyoto-highlights-day-tour', name: "Kyoto Highlights", city: 'Kyoto', citySlug: 'kyoto', from: 'From Kyoto',
     photo: PHOTOS.kyoto, photoAlt: "Kyoto pagoda in spring", photo2: PHOTOS.torii, photo2Alt: "Vermilion shrine gates",
-    hours: 9, rating: '4.8', reviews: '870+', price: '6,499',
+    hours: 9, price: '6,499',
     summary: "Walk through the vermilion gates of Fushimi Inari, climb the historic streets of Higashiyama and explore Gion on a shared day tour from Kyoto.",
     meeting: "Kyoto Station", start: '08:00', end: '17:00',
     dayTitle: "Your day in Kyoto",
@@ -91,7 +99,7 @@ export const TOURS = [
   {
     slug: 'osaka-nara-day-tour', name: "Osaka & Nara", city: 'Osaka', alsoCity: 'Nara', citySlug: 'osaka', from: 'From Osaka',
     photo: PHOTOS.osaka, photoAlt: "Osaka Castle", photo2: PHOTOS.nara, photo2Alt: "A deer in Nara Park",
-    hours: 10, rating: '4.8', reviews: '760+', price: '6,999',
+    hours: 10, price: '6,999',
     summary: "Start at Osaka Castle, meet the deer of Nara Park and visit Tōdai-ji before returning to the neon signs of Dotonbori.",
     meeting: "Osaka Station", start: '08:30', end: '18:30',
     dayTitle: "Your day in Osaka and Nara",
@@ -121,7 +129,6 @@ for (const x of EXTRA_TOURS) {
   d.faq = [[`How much does the ${tourName} cost?`, `The shared tour is ${rupees(price)} per adult and ${rupees(d.childPrice)} per child (3 to 11). A private tour for up to ${d.private[0].guests[1]} guests is ${rupees(d.private[0].total)} per ${unit}, and groups of 10 to 45 pay from ${rupees(d.group[d.group.length - 1].pp)} per person.${onDay ? ` Not included, paid on the day: ${onDay}.` : ''}`]];
   d.keyword = x.d.h1;
   x.faq = [...x.faq, ...COMMON_FAQ];
-  x.rating = null; x.reviews = null; // new tour: no reviews yet
   TOURS.push(x);
 }
 for (const t of TOURS) Object.assign(t, { d: t.d ?? DETAILS[t.slug], priceNum: Number(t.price.replace(/,/g, '')) });
@@ -132,11 +139,11 @@ export const NOT_INCLUDED = ['Meals and snacks (we suggest veg and Jain places)'
 export const CITIES = [
   { slug: 'tokyo', name: 'Tokyo', photo: PHOTOS.tokyoCity, banner: PHOTOS.tokyo,
     intro: 'Tokyo is where most Indian travellers start their Japan trip. It mixes quiet temples and shrines with neon streets, great shopping and some of the easiest vegetarian food in Japan.',
-    sights: ['Senso-ji temple, Asakusa', 'Shibuya Crossing', 'Meiji Shrine and Harajuku', 'Tokyo Skytree and Tokyo Tower', 'Imperial Palace gardens'],
+    sights: ['Sensō-ji temple, Asakusa', 'Shibuya Crossing', 'Meiji Shrine and Harajuku', 'Tokyo Skytree and Tokyo Tower', 'Imperial Palace gardens'],
     bestFor: 'First-time visitors, shopping, food and city life' },
   { slug: 'mt-fuji', name: 'Mt Fuji', photo: PHOTOS.fujiCity, banner: PHOTOS.fuji,
     intro: "Mt Fuji is Japan's highest and most famous mountain. A day trip from Tokyo takes you to the lakes and viewpoints at its base, with Hakone's hot springs nearby.",
-    sights: ['Lake Kawaguchi', 'Chureito Pagoda', 'Oshino Hakkai', 'Hakone and Lake Ashi'],
+    sights: ['Lake Kawaguchiko', 'Chureito Pagoda', 'Oshino Hakkai', 'Hakone and Lake Ashi'],
     bestFor: 'Nature, photos and a break from the city' },
   { slug: 'kyoto', name: 'Kyoto', photo: PHOTOS.kyotoCity, banner: PHOTOS.kyoto,
     intro: "Kyoto was Japan's capital for over a thousand years. Its temples, shrines and old wooden streets make it the best place to see traditional Japan.",
@@ -147,14 +154,15 @@ export const CITIES = [
     sights: ['Osaka Castle', 'Dotonbori', 'Shinsekai', 'Umeda Sky Building'],
     bestFor: 'Food, nightlife and day trips' },
   { slug: 'nara', name: 'Nara', photo: PHOTOS.naraCity, banner: PHOTOS.nara,
-    intro: "Nara was Japan's first permanent capital. Today it is loved for its gentle deer that roam the park and for some of the country's oldest temples.",
-    sights: ['Nara Park and its deer', 'Todai-ji and the Great Buddha', 'Kasuga Taisha shrine', 'Naramachi old town'],
+    intro: "Nara was Japan's first permanent capital. Today it is loved for the deer that roam its park and for some of the country's oldest temples.",
+    sights: ['Nara Park and its deer', 'Tōdai-ji and the Great Buddha', 'Kasuga Taisha shrine', 'Naramachi old town'],
     bestFor: 'Families, kids and history' },
 ];
 
 export const GUIDES = [
-  { slug: 'japan-visa-for-indians', title: 'Japan visa for Indians', photo: PHOTOS.guideVisa, desc: 'How Indian passport holders apply for a Japan tourist visa, what documents you need and how early to apply.' },
-  { slug: 'best-time-to-visit-japan', title: 'When to visit Japan', photo: PHOTOS.guideSeason, desc: 'Cherry blossoms, summer festivals, autumn colours or snow: the best months to visit Japan for each kind of trip.' },
-  { slug: 'vegetarian-food-in-japan', title: 'Vegetarian food in Japan', photo: PHOTOS.guideFood, desc: 'How to eat veg and Jain food in Japan, which dishes to watch out for and the words that help when you order.' },
-  { slug: 'tokyo-or-kyoto', title: 'Tokyo or Kyoto?', photo: PHOTOS.guideTokyoKyoto, desc: 'Short on days? How Tokyo and Kyoto compare, and how to split your time between them.' },
+  { slug: 'japan-visa-for-indians', tours: ['tokyo-city-tour', 'mt-fuji-hakone-day-tour', 'kyoto-highlights-day-tour'], title: 'Japan visa for Indians', photo: PHOTOS.guideVisa, desc: 'How Indian passport holders apply for a Japan tourist visa, what documents you need and how early to apply.' },
+  { slug: 'best-time-to-visit-japan', tours: ['mt-fuji-kawaguchiko-day-tour', 'nikko-day-tour', 'kyoto-temples-gardens-tour'], title: 'When to visit Japan', photo: PHOTOS.guideSeason, desc: 'Cherry blossoms, summer festivals, autumn colours or snow: the best months to visit Japan for each kind of trip.' },
+  { slug: 'vegetarian-food-in-japan', tours: ['tokyo-vegetarian-food-tour', 'osaka-street-food-night-tour', 'kyoto-arashiyama-kinkakuji-tour'], title: 'Vegetarian food in Japan', photo: PHOTOS.guideFood, desc: 'How to eat veg and Jain food in Japan, which dishes to watch out for and the words that help when you order.' },
+  { slug: 'tokyo-or-kyoto', tours: ['tokyo-city-tour', 'kyoto-highlights-day-tour', 'kyoto-nara-day-tour'], title: 'Tokyo or Kyoto?', photo: PHOTOS.guideTokyoKyoto, desc: 'Short on days? How Tokyo and Kyoto compare, and how to split your time between them.' },
+  { slug: 'money-and-taxes-in-japan', tours: ['tokyo-city-tour', 'asakusa-ueno-half-day-tour', 'osaka-city-tour'], title: 'Money and taxes in Japan', photo: PHOTOS.tokyoCity, desc: 'Cash, cards, train cards, the new airport tax refund, the ¥3,000 departure tax and hotel taxes, explained for Indian travellers.' },
 ];

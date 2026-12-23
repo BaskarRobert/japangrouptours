@@ -1,18 +1,16 @@
 ---
-import { img, waLink, WA_ICON } from '../data/site.js';
+import { img, focus, waLink, WA_ICON } from '../data/site.js';
 const { tour: t } = Astro.props;
 const url = `/tours/${t.slug}/`;
 const wa = `Hi, I want to book the ${t.name} (₹${t.price} per person).`;
 ---
-<li class="tour" data-cities={[t.city, t.alsoCity].filter(Boolean).join("|")} data-price={t.price.replace(/,/g, "")} data-hours={t.hours} data-rating={t.rating ?? 0} data-reviews={t.reviews ? t.reviews.replace(/[^0-9]/g, "") : 0} data-wa={wa}>
-  <a href={url} data-tour-link={url} class="tour-thumb"><img src={img(t.photo, 480)} alt={t.photoAlt ?? t.name} width="240" height="105" loading="lazy" /></a>
+<li class="tour" data-cities={[t.city, t.alsoCity].filter(Boolean).join("|")} data-price={t.price.replace(/,/g, "")} data-hours={t.hours} data-wa={wa}>
+  <a href={url} data-tour-link={url} class="tour-thumb"><img src={img(t.photo, 480)} alt={t.photoAlt ?? t.name} style={focus(t.photo)} width="240" height="105" loading="lazy" /></a>
   <div class="tour-info">
     <h3><a href={url} data-tour-link={url}>{t.name}</a></h3>
     <p class="meta">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
       {t.hours} hours · {t.from}
-      <span class="sep">|</span>
-      {t.rating ? <span class="rating"><span class="star">★</span> {t.rating} ({t.reviews} reviews)</span> : <span class="new-tag">New tour</span>}
     </p>
   </div>
   <div class="price">

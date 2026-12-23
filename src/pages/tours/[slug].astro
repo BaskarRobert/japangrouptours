@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import TourRow from '../../components/TourRow.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { TOURS, INCLUDED, NOT_INCLUDED, EMAIL, WHATSAPP_NUMBER, img, srcset, waLink, WA_ICON } from '../../data/site.js';
+import { TOURS, INCLUDED, NOT_INCLUDED, EMAIL, WHATSAPP_NUMBER, img, ogImg, srcset, focus, waLink, WA_ICON } from '../../data/site.js';
 import { BOOKING_TYPES, COMPARE_ROWS, CANCELLATION, RATE_DATE, inr, yenToInr, fromPrices } from '../../data/tour-details.js';
 export function getStaticPaths() {
   return TOURS.map((t) => ({ params: { slug: t.slug }, props: { t } }));
@@ -56,7 +56,7 @@ const jsonld = {
       image: [abs(img(t.photo, 1600)), abs(img(t.photo2, 1100))],
       brand: { '@type': 'Brand', name: 'Japan Group Tours' },
       touristType: ['Indian travellers', 'Families', 'Vegetarian travellers'],
-      provider: { '@type': 'TravelAgency', name: 'Japan Group Tours', url: abs('/') },
+      provider: { '@type': 'Organization', name: 'Japan Group Tours', url: abs('/') },
       itinerary: { '@type': 'ItemList', numberOfItems: t.itinerary.length, itemListElement: t.itinerary.map(([time, stop, about], i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'TouristAttraction', name: stop, description: `${time} · ${about}` } })) },
       offers: { '@type': 'AggregateOffer', priceCurrency: 'INR', lowPrice: String(Math.min(...offers.map((o) => +o.price))), highPrice: String(Math.max(...offers.map((o) => +o.price))), offerCount: String(offers.length), offers },
     },
@@ -70,18 +70,17 @@ const groupOpts = Array.from({ length: 36 }, (_, i) => i + 10);
 const sections = [['overview', 'Overview'], ['itinerary', 'Itinerary'], ['prices', 'Prices'], ['included', "What's included"], ['meeting', 'Meeting point'], ['know', 'Good to know'], ['faq', 'FAQ']];
 const pricing = { shared: { adult: price, child: d.childPrice }, private: d.private, group: d.group };
 ---
-<Base title={`${d.seoTitle} | Japan Group Tours`} description={`${d.durationAdj[0].toUpperCase() + d.durationAdj.slice(1)} ${tourName} ${fromLc}. Shared ${inr(price)} per person, private from ${inr(d.private[0].total)} per ${carWord}, groups from ${inr(from.group)}. Veg meals and Hindi help.`} image={img(t.photo, 1600)} preload={{ href: img(t.photo, 1600), srcset: srcset(t.photo), sizes: '(max-width: 640px) 100vw, 760px' }} jsonld={jsonld} waText={wa} bodyClass="has-bookbar">
+<Base title={d.seoTitle.length > 45 ? d.seoTitle : `${d.seoTitle} | Japan Group Tours`} description={`${d.durationAdj[0].toUpperCase() + d.durationAdj.slice(1)} ${tourName} ${fromLc}. Shared ${inr(price)} per person, private from ${inr(d.private[0].total)} per ${carWord}, groups from ${inr(from.group)}. Veg food help on request.`} image={ogImg(t.photo)} preload={{ href: img(t.photo, 1600), srcset: srcset(t.photo), sizes: '(max-width: 640px) 100vw, 760px' }} jsonld={jsonld} waText={wa} bodyClass="has-bookbar">
   <main>
     <PageHead crumbs={[['Tours', '/tours/'], [t.city, `/destinations/${t.citySlug}/`]]} title={d.h1} lead={t.summary}>
       <ul class="facts">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>{d.duration} · {t.start} to {t.end}</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>Meet at {t.meeting}</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6" /></svg>Shared, private or group</li>
-        {t.rating ? <li><span class="star">★</span> {t.rating} ({t.reviews} reviews)</li> : <li class="new-tour">New tour</li>}
       </ul>
       <div class="tour-photos">
-        <img src={img(t.photo, 1600)} srcset={srcset(t.photo)} sizes="(max-width: 640px) 100vw, 760px" alt={t.photoAlt} width="760" height="430" fetchpriority="high" decoding="async" />
-        <img src={img(t.photo2, 1100)} srcset={srcset(t.photo2)} sizes="380px" alt={t.photo2Alt} width="380" height="430" loading="lazy" decoding="async" />
+        <img src={img(t.photo, 1600)} srcset={srcset(t.photo)} sizes="(max-width: 640px) 100vw, 760px" alt={t.photoAlt} style={focus(t.photo)} width="760" height="430" fetchpriority="high" decoding="async" />
+        <img src={img(t.photo2, 1100)} srcset={srcset(t.photo2)} sizes="380px" alt={t.photo2Alt} style={focus(t.photo2)} width="380" height="430" loading="lazy" decoding="async" />
       </div>
     </PageHead>
 
@@ -108,7 +107,7 @@ const pricing = { shared: { adult: price, child: d.childPrice }, private: d.priv
 
         <section id="itinerary" class="anchor">
           <h2>{t.dayTitle}</h2>
-          <p class="plan-note">Sample itinerary · All times are local and approximate.</p>
+          <p class="plan-note">Typical itinerary · All times are local and approximate.</p>
           <ol class="timeline plan">{t.itinerary.map(([time, stop, about]) => <li><b><time>{time}</time></b><h3>{stop}</h3><span>{about}</span></li>)}</ol>
         </section>
 
@@ -244,7 +243,7 @@ const pricing = { shared: { adult: price, child: d.childPrice }, private: d.priv
               </table>
             </div>
           </div>
-          <p class="small">{CANCELLATION.weather}</p>
+          <p class="small">{CANCELLATION.weather} See our <a href="/terms/">booking terms</a>.</p>
         </section>
 
         <section id="faq" class="anchor">
@@ -254,7 +253,7 @@ const pricing = { shared: { adult: price, child: d.childPrice }, private: d.priv
           </div>
         </section>
 
-        <p class="note">Sample prices and times. They can change with traffic, weather and season. We confirm the exact plan, meeting point, inclusions and final price on WhatsApp before you pay. Prices updated {RATE_DATE}.</p>
+        <p class="note">Prices and times on this page are a guide. They can change with traffic, weather and season. We confirm the exact plan, meeting point, inclusions and final price on WhatsApp before you pay. Prices updated {RATE_DATE}.</p>
       </article>
 
       <aside class="book-card" id="quote" aria-label="Get a price for this tour" data-quote data-unit={unit} data-pricing={JSON.stringify(pricing)} data-name={tourName} data-wa={WHATSAPP_NUMBER}>

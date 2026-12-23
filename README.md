@@ -7,7 +7,7 @@ Shared day tours in Japan for Indian travellers. Built with [Astro](https://astr
 ```
 npm install
 npm run dev      # http://localhost:4321
-npm run build    # outputs to dist/
+npm run build    # outputs to dist/ (needs Node 20.3 or newer)
 ```
 
 ## Pages
@@ -19,21 +19,34 @@ npm run build    # outputs to dist/
 | `/destinations/` and `/destinations/<city>/` | `src/pages/destinations/`, data in `CITIES` |
 | `/guides/` and `/guides/<guide>/` | `src/pages/guides/*.md` (add a new `.md` file and an entry in `GUIDES`) |
 | `/about/`, `/contact/` | `src/pages/about/`, `src/pages/contact/` |
+| `/terms/`, `/privacy/` | `src/pages/terms/`, `src/pages/privacy/` |
 
 Every page has its own title, description, canonical URL and structured data. `sitemap-index.xml` is generated on build and `robots.txt` points to it.
 
-## Things to change before going live
+## Before going live
 
-All in `src/data/site.js`:
+1. `WHATSAPP_NUMBER` in `src/data/site.js`: your number with country code, digits only (for example `9198xxxxxxxx`). The build prints a warning while it is still the placeholder.
+2. `EMAIL` in `src/data/site.js`: a mailbox that exists. Create it in Hostinger under Emails.
+3. Prices: `src/data/site.js`, `src/data/tours-extra.js` and `src/data/tour-details.js` hold guide prices, not operator quotes. Check them with the operators you book with.
+4. Cancellation terms: `CANCELLATION` in `src/data/tour-details.js` appears on every tour page and on `/terms/`.
+5. Add ratings or reviews only when they are real.
 
-- `WHATSAPP_NUMBER`: your WhatsApp number with country code, digits only (for example 9198xxxxxxxx).
-- `EMAIL`: your enquiry email.
-- `TOURS`: real tour names, durations, prices, itineraries and meeting points. Remove the sample ratings and review counts until you have real ones.
-- `INCLUDED` / `NOT_INCLUDED`: what your tour operators actually include.
-- `PHOTOS`: sample Unsplash photos. Replace them with your own images (put files in `public/images/` and change the URLs).
+## Deploy on Hostinger
 
-The traveller stories in `src/pages/index.astro` are sample text. Replace them with real customer reviews.
+**From GitHub (recommended).** In hPanel choose Websites, Add website, Node.js web app, then import this repository.
 
-## Deploy on Hostinger (Web Apps)
+| Setting | Value |
+| --- | --- |
+| Framework | Astro |
+| Node version | 22 |
+| Build command | `npm run build` |
+| Output directory | `dist` |
+| Entry file | leave empty |
 
-Connect this GitHub repository in hPanel, then use build command `npm run build` and output directory `dist`.
+**By upload (any plan).** Run `npm run build`, then upload the contents of `dist/` (not the folder itself, and including the hidden `.htaccess` file) into `public_html`.
+
+`public/.htaccess` handles https, www, the 404 page and caching. After launch, turn on SSL in hPanel, open the site with and without `www`, tap a WhatsApp button, and submit `https://japangrouptours.in/sitemap-index.xml` in Google Search Console.
+
+## Photos
+
+Photos are in `public/images/`. A `-small` copy is used on phones, and `public/og/` holds the 1200 x 630 pictures shown when a page is shared.

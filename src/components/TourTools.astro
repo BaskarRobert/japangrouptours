@@ -6,7 +6,6 @@ const sorts = [
   ['rec', 'Recommended', 'Our picks for first-time visitors', '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>'],
   ['price-asc', 'Price: low to high', 'Cheapest tours first', '<path d="M7 4v16M3 16l4 4 4-4M14 6h7M14 12h5M14 18h3"/>'],
   ['price-desc', 'Price: high to low', 'Premium tours first', '<path d="M7 20V4M3 8l4-4 4 4M14 6h3M14 12h5M14 18h7"/>'],
-  ['rating', 'Top rated', 'Highest guest rating first', '<path d="M7 10v10H4V10zM7 10l4-7c1.7 0 2.5 1 2.2 2.6L12.6 9H19a2 2 0 0 1 2 2.3l-1.3 7A2 2 0 0 1 17.7 20H7"/>'],
   ['short', 'Shortest first', 'Fewer hours on the road', '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>'],
 ];
 const count = (c) => TOURS.filter((t) => t.city === c || t.alsoCity === c).length;
@@ -75,7 +74,6 @@ const count = (c) => TOURS.filter((t) => t.city === c || t.alsoCity === c).lengt
         switch (state.sort) {
           case 'price-asc': return num(a, 'price') - num(b, 'price');
           case 'price-desc': return num(b, 'price') - num(a, 'price');
-          case 'rating': return num(b, 'rating') - num(a, 'rating') || num(b, 'reviews') - num(a, 'reviews');
           case 'short': return num(a, 'hours') - num(b, 'hours') || num(a, 'price') - num(b, 'price');
           default: return num(a, 'order') - num(b, 'order');
         }
@@ -99,7 +97,7 @@ const count = (c) => TOURS.filter((t) => t.city === c || t.alsoCity === c).lengt
           q.set('adults', String(state.adults)); q.set('children', String(state.children)); q.set('infants', String(state.infants));
         }
         r.querySelectorAll<HTMLAnchorElement>('a[data-tour-link]').forEach((l) => {
-          l.href = (l.dataset.tourLink ?? '') + (q.size ? '?' + q : '');
+          l.href = (l.dataset.tourLink ?? '') + (q.toString() ? '?' + q : '');
         });
       });
       chips.forEach((c) => {

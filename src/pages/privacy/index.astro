@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { EMAIL } from '../../data/site.js';
+---
+<Base title="Privacy Policy | Japan Group Tours" description="What information Japan Group Tours receives when you use this website or message us, how we use it and how to have it deleted.">
+  <main>
+    <PageHead crumbs={[]} title="Privacy policy" lead="This website has no accounts, no payment forms and no advertising trackers. We only receive what you choose to send us."><p class="updated">Updated <time datetime="2026-12-23">23 December 2026</time></p></PageHead>
+    <section class="container page-end" style="padding-top:32px">
+      <article class="prose">
+        <h2>What we receive</h2>
+        <ul>
+          <li><strong>When you message or email us:</strong> your name, phone number or email address, travel dates, group size, food needs and anything else you write.</li>
+          <li><strong>When you book:</strong> details the tour operator needs, such as guest names, ages and hotel pick-up address.</li>
+          <li><strong>When you browse:</strong> our hosting provider keeps standard server records, such as your IP address, browser type and the pages requested, for security and to keep the site running.</li>
+        </ul>
+        <p>The date and number of guests you pick in the search bar or price calculator stay in your browser and in the page link. They reach us only if you send the WhatsApp message.</p>
+        <h2>How we use it</h2>
+        <p>We use your details to answer you, check availability, arrange your booking and help you on the day. We do not sell your details or use them for other companies' marketing.</p>
+        <h2>Who we share it with</h2>
+        <ul>
+          <li><strong>The tour operator in Japan</strong> that runs your tour, and only what it needs for the booking.</li>
+          <li><strong>WhatsApp and our email provider</strong>, which carry the messages under their own privacy policies.</li>
+          <li><strong>Authorities</strong>, if the law requires it.</li>
+        </ul>
+        <h2>Cookies and other websites</h2>
+        <p>This website does not set cookies. Links to Google Maps, WhatsApp and official visa websites open those services, which have their own policies.</p>
+        <h2>How long we keep it</h2>
+        <p>We keep messages and booking details for as long as we need them to run your booking, settle any refund or question, and meet legal and tax rules. After that we delete them.</p>
+        <h2>Your choices</h2>
+        <p>You can ask to see, correct or delete the details we hold about you. If you book for other people, please make sure they are happy for you to share their details. For a child's booking, a parent or guardian should send the details.</p>
+        <p>Write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a> for any privacy request or complaint.</p>
+      </article>
+    </section>
+  </main>
+</Base>

@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { EMAIL } from '../../data/site.js';
+import { CANCELLATION } from '../../data/tour-details.js';
+---
+<Base title="Booking Terms and Cancellation | Japan Group Tours" description="How booking, prices, payment, changes, cancellations and refunds work when you book a Japan day tour through Japan Group Tours.">
+  <main>
+    <PageHead crumbs={[]} title="Booking terms" lead="How booking, prices, changes and refunds work. Ask us on WhatsApp if anything is unclear before you pay."><p class="updated">Updated <time datetime="2026-12-23">23 December 2026</time></p></PageHead>
+    <section class="container page-end" style="padding-top:32px">
+      <article class="prose">
+        <h2>Who runs your tour</h2>
+        <p>Japan Group Tours is a booking service. The tours are run by local operators in Japan, who provide the guides, vehicles and services on the day. We tell you the operator's name before you pay, and the operator's own conditions also apply to your tour.</p>
+        <h2>Enquiries and bookings</h2>
+        <ul>
+          <li>An enquiry on WhatsApp or by email does not reserve seats.</li>
+          <li>We reply with availability, the final price, what is included and the cancellation terms.</li>
+          <li>Your booking is complete when you have agreed to those details and we have sent a written confirmation.</li>
+          <li>Please check names, date, meeting point and guest ages in the confirmation and tell us about mistakes straight away.</li>
+        </ul>
+        <h2>Prices</h2>
+        <p>Prices on this website are a guide in Indian rupees. They can change with the season, exchange rate and availability. The price in your written confirmation is the one that counts. Meals, entry tickets and optional activities are extra unless the confirmation says they are included.</p>
+        <h2>If you cancel</h2>
+        <p>Days are counted in Japan time, back from the tour date.</p>
+        <table>
+          <thead><tr><th scope="col">Shared tour</th><th scope="col">Refund</th></tr></thead>
+          <tbody>{CANCELLATION.shared.map(([w, r]) => <tr><td>{w}</td><td>{r}</td></tr>)}</tbody>
+        </table>
+        <table>
+          <thead><tr><th scope="col">Private or group tour</th><th scope="col">Refund</th></tr></thead>
+          <tbody>{CANCELLATION.private.map(([w, r]) => <tr><td>{w}</td><td>{r}</td></tr>)}</tbody>
+        </table>
+        <p>If different terms apply to your tour, for example because it includes train or museum tickets, we tell you before you pay and they are written in your confirmation.</p>
+        <h2>If the tour changes or is cancelled</h2>
+        <p>{CANCELLATION.weather} Routes and times can change on the day because of traffic, weather or closures. Views of Mt Fuji, blossom and autumn colours cannot be guaranteed.</p>
+        <h2>On the day</h2>
+        <ul>
+          <li>Please reach the meeting point 15 minutes early. Shared tours cannot wait for late guests.</li>
+          <li>Tell us before booking about medical needs, wheelchairs, allergies or strict diets. We pass requests to the operator, but we cannot promise that a restaurant kitchen is free of an ingredient.</li>
+          <li>You are responsible for your passport, visa and travel insurance. We recommend insurance that covers medical care and cancellation.</li>
+        </ul>
+        <h2>Questions and complaints</h2>
+        <p>If something goes wrong during a tour, tell the guide and message us straight away so we can help while you are there. Afterwards, write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. Nothing in these terms takes away rights you have under consumer law.</p>
+      </article>
+    </section>
+  </main>
+</Base>

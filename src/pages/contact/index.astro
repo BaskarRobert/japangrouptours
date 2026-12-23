@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import { EMAIL, WHATSAPP_NUMBER, waLink, WA_ICON } from '../../data/site.js';
-const phone = '+' + WHATSAPP_NUMBER;
+const phone = '+' + WHATSAPP_NUMBER.replace(/^(91)(\d{5})(\d{5})$/, '$1 $2 $3').replace(/^(81)(\d{2})(\d{4})(\d{4})$/, '$1 $2 $3 $4');
 ---
 <Base title="Contact Us | Japan Group Tours for Indian Travellers" description="Contact Japan Group Tours on WhatsApp or email to book shared day tours in Japan.">
   <main>
@@ -12,21 +12,31 @@ const phone = '+' + WHATSAPP_NUMBER;
         <div class="contact-card">
           <span class="icon" style="color:var(--green);background:#E3F5E8" set:html={WA_ICON} />
           <h2>WhatsApp</h2>
-          <p>Chat with us for availability, prices and bookings.</p>
+          <p>Best for availability, prices and bookings. Our number is <strong class="nowrap">{phone}</strong>.</p>
           <a class="wa-btn" href={waLink('Hi, I want to book Japan day tours. My dates are: ')} target="_blank" rel="noopener"><span class="ico" set:html={WA_ICON} />Chat on WhatsApp</a>
         </div>
         <div class="contact-card">
           <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg></span>
           <h2>Email</h2>
-          <p>For group bookings, visa letters or longer questions.</p>
+          <p>Best for group bookings, documents and longer questions.</p>
           <a class="link" href={`mailto:${EMAIL}`}>{EMAIL}</a>
         </div>
         <div class="contact-card">
           <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg></span>
-          <h2>Reply times</h2>
-          <p>We usually reply within a few hours, every day of the week, in English, Hindi or Tamil.</p>
-          <a class="link" href={waLink('Hi!')} target="_blank" rel="noopener">{phone}</a>
+          <h2>When we reply</h2>
+          <p>We reply as soon as we can. Japan is 3 hours 30 minutes ahead of India, so a message sent late in the evening may be answered the next morning.</p>
+          <a class="link" href="/#faq">Read common questions</a>
         </div>
+      </div>
+      <div class="contact-tips">
+        <h2>What to put in your message</h2>
+        <ul class="ticks">
+          <li>The tour or city you want, and your travel date (or the week, if you are flexible)</li>
+          <li>How many adults and children, with the children's ages</li>
+          <li>Food needs: vegetarian, Jain, no egg, no onion or garlic</li>
+          <li>Your hotel area, if you want a private or group tour with pick-up</li>
+          <li>Anyone who finds long walks or steps difficult</li>
+        </ul>
       </div>
     </section>
   </main>

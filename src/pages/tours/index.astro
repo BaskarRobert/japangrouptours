@@ -18,10 +18,11 @@ const jsonld = {
   itemListElement: TOURS.map((t, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`/tours/${t.slug}/`), name: t.d.h1 })),
 };
 ---
-<Base title="Japan Day Tours: Shared, Private & Group in ₹ | Japan Group Tours" description={`Day tours in Tokyo, Mt Fuji, Kyoto, Osaka and Nara. Shared from ${inr(lowShared)} per person, private from ${inr(lowPrivate)} per car, groups from ${inr(lowGroup)} per person. Veg meals, Hindi help, WhatsApp booking.`} jsonld={jsonld}>
+<Base title="Japan Day Tours: Prices in Rupees | Japan Group Tours" description={`Day tours in Tokyo, Mt Fuji, Kyoto, Osaka and Nara. Shared from ${inr(lowShared)} per person, private from ${inr(lowPrivate)} per car, groups from ${inr(lowGroup)} per person. Book on WhatsApp.`} jsonld={jsonld}>
   <main>
     <PageHead crumbs={[]} title="Japan day tours" lead="Join a shared tour, book a private car with your own guide, or bring your whole group. Every tour is priced in rupees and booked over WhatsApp." />
     <section class="container section page-end" style="padding-top:28px">
+      <h2 class="sr-only">Ways to book</h2>
       <ul class="type-strip">
         <li><strong>{BOOKING_TYPES.shared.label}</strong><span>From {inr(lowShared)} per person</span><small>{BOOKING_TYPES.shared.short}</small></li>
         <li><strong>{BOOKING_TYPES.private.label}</strong><span>From {inr(lowPrivate)} per vehicle</span><small>{BOOKING_TYPES.private.short}</small></li>
