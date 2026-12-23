@@ -2,7 +2,7 @@
 layout: ../../layouts/Guide.astro
 slug: best-time-to-visit-japan
 title: When to visit Japan
-updated: 2026-12-14
+updated: 2026-12-23
 ---
 
 There is no bad time to visit Japan, but each season feels very different. Here is how the year looks for a holiday from India.
@@ -32,9 +32,17 @@ From **October to late November** the weather is pleasant and the leaves turn re
 
 Winter is cold but dry and sunny in Tokyo, with the clearest views of Mt Fuji. Hotels are cheaper outside the New Year week. Bring a warm jacket, gloves and layers.
 
+## Dates when Japan is on holiday
+
+Trains, hotels and popular sights fill up when Japanese families travel. Book early or plan around these weeks:
+
+- **New Year**, about 29 December to 3 January. Many museums, shops and small restaurants close.
+- **Golden Week**, about 29 April to 5 May
+- **Obon**, around 13 to 16 August
+
 ## Indian school holidays
 
-Many families travel in **May and June** and around **Diwali and Christmas**. May is a lovely time before the rains. Diwali often falls in autumn, which is one of the best seasons in Japan.
+Many families travel in **May and June** and around **Diwali and Christmas**. May is a lovely time before the rains, once Golden Week is over. Diwali often falls in autumn, which is one of the best seasons in Japan.
 
 ## Quick answer
 

@@ -1,20 +1,24 @@
 ---
 import '../styles/site.css';
 import Logo from '../components/Logo.astro';
-import { waLink, WA_ICON, TOURS, CITIES, GUIDES } from '../data/site.js';
+import '../styles/fonts.css';
+import { waLink, WA_ICON, TOURS, CITIES, GUIDES, EMAIL } from '../data/site.js';
 const {
   title = 'Japan Group Tours for Indian Travellers | Japangrouptours.in',
-  description = 'Shared day tours in Tokyo, Mt Fuji, Kyoto, Osaka and Nara for Indian travellers. Prices in rupees, veg and Jain meals, and booking on WhatsApp.',
-  image = '/logo/logo-full.png',
+  description = 'Shared day tours in Tokyo, Mt Fuji, Kyoto, Osaka and Nara for Indian travellers. Prices in rupees, veg and Jain food help, and booking on WhatsApp.',
+  image = '/og/hero-fuji.jpg',
   jsonld = null,
   waText = 'Hi, I want to know about your Japan day tours.',
+  preload = null, // { href, srcset, sizes } for the page's main photo, so it starts downloading first
+  bodyClass = undefined,
+  noindex = false,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
 const path = Astro.url.pathname;
 const year = new Date().getFullYear();
 const nav = [['Tours', '/tours/'], ['Destinations', '/destinations/'], ['Travel guide', '/guides/'], ['About', '/about/'], ['Contact', '/contact/']];
-const org = { '@context': 'https://schema.org', '@type': 'TravelAgency', name: 'Japan Group Tours', url: 'https://japangrouptours.in/', logo: 'https://japangrouptours.in/logo/emblem-512.png', areaServed: 'IN', description: 'Shared day tours in Japan for Indian travellers.' };
+const org = { '@context': 'https://schema.org', '@type': 'Organization', name: 'Japan Group Tours', url: 'https://japangrouptours.in/', logo: 'https://japangrouptours.in/logo/emblem-512.png', areaServed: 'IN', email: EMAIL, description: 'Shared, private and group day tours in Japan for Indian travellers, booked over WhatsApp.' };
 ---
 <!doctype html>
 <html lang="en-IN">
@@ -23,26 +27,30 @@ const org = { '@context': 'https://schema.org', '@type': 'TravelAgency', name: '
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_IN" />
     <meta property="og:site_name" content="Japan Group Tours" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#0A1E5E" />
     <script type="application/ld+json" set:html={JSON.stringify(org)} />
     {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="icon" href="/favicon-64.png" sizes="64x64" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://images.unsplash.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+    {preload && <link rel="preload" as="image" href={preload.href} imagesrcset={preload.srcset} imagesizes={preload.sizes} fetchpriority="high" />}
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/poppins-latin-800.woff2" crossorigin />
   </head>
-  <body>
+  <body class={bodyClass}>
+  <a class="skip" href="#main">Skip to content</a>
   <!-- Header -->
   <header class="header">
     <div class="container header-row">
@@ -50,32 +58,56 @@ const org = { '@context': 'https://schema.org', '@type': 'TravelAgency', name: '
       <nav class="nav" aria-label="Main">
         {nav.map(([label, href]) => <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>)}
       </nav>
-      <a class="wa-outline" href={waLink(waText)} target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-        <span class="ico" set:html={WA_ICON} /><span class="wa-txt">WhatsApp</span>
-      </a>
+      <div class="header-actions">
+        <a class="wa-outline" href={waLink(waText)} target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+          <span class="ico" set:html={WA_ICON} /><span class="wa-txt">WhatsApp</span>
+        </a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu">
+          <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </button>
+      </div>
     </div>
+    <nav id="mnav" class="mnav" aria-label="Mobile" hidden>
+      <div class="container">
+        {nav.map(([label, href]) => <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}<span aria-hidden="true">›</span></a>)}
+      </div>
+    </nav>
   </header>
-    <slot />
+  <script>
+    const btn = document.querySelector('.menu-btn');
+    const menu = document.getElementById('mnav');
+    if (btn && menu) {
+      const set = (open) => {
+        menu.hidden = !open;
+        btn.setAttribute('aria-expanded', String(open));
+        btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        document.documentElement.classList.toggle('menu-open', open);
+      };
+      btn.addEventListener('click', () => set(menu.hidden));
+      menu.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });
+      const onScroll = () => document.documentElement.classList.toggle('scrolled', window.scrollY > 360);
+      onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+      window.matchMedia('(min-width: 961px)').addEventListener('change', (m) => { if (m.matches) set(false); });
+    }
+  </script>
+    <div id="main" tabindex="-1"><slot /></div>
   <!-- Footer -->
   <footer class="footer">
     <div class="container footer-grid">
       <div class="footer-brand">
         <Logo light />
+        <p>Day tours in Tokyo, Mt Fuji, Kyoto, Osaka and Nara, booked over WhatsApp. Tours are run by local operators in Japan.</p>
+        <a class="footer-mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
       </div>
       <div class="footer-cols">
-        <div><h4>Tours</h4><a href="/tours/">All tours</a>{TOURS.map((t) => <a href={`/tours/${t.slug}/`}>{t.name}</a>)}</div>
-        <div><h4>Destinations</h4>{CITIES.map((c) => <a href={`/destinations/${c.slug}/`}>{c.name}</a>)}</div>
-        <div><h4>Travel guide</h4><a href="/guides/">All guides</a>{GUIDES.map((g) => <a href={`/guides/${g.slug}/`}>{g.title}</a>)}</div>
-        <div><h4>Company</h4><a href="/about/">About us</a><a href="/contact/">Contact</a><a href="/#reviews">Traveller stories</a></div>
+        <div><p class="footer-h">Tours</p><a href="/tours/">All {TOURS.length} tours</a>{TOURS.slice(0, 6).map((t) => <a href={`/tours/${t.slug}/`}>{t.name}</a>)}</div>
+        <div><p class="footer-h">Destinations</p>{CITIES.map((c) => <a href={`/destinations/${c.slug}/`}>{c.name}</a>)}</div>
+        <div><p class="footer-h">Travel guide</p><a href="/guides/">All guides</a>{GUIDES.map((g) => <a href={`/guides/${g.slug}/`}>{g.title}</a>)}</div>
+        <div><p class="footer-h">Company</p><a href="/about/">About us</a><a href="/contact/">Contact</a><a href="/#faq">Questions</a><a href="/terms/">Booking terms</a><a href="/privacy/">Privacy</a></div>
       </div>
     </div>
     <div class="container footer-bottom">
-      <div class="socials">
-        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" /></svg></a>
-        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8zM10 15V9l5.2 3z" /></svg></a>
-        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-1.6 19.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 12 2z" /></svg></a>
-        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3 9h3v12H3zM9 9h2.9v1.7c.4-.8 1.4-1.9 3.4-1.9 3.2 0 3.7 2.1 3.7 4.8V21h-3v-6.6c0-1.6 0-3.6-2.2-3.6s-2.5 1.7-2.5 3.5V21H9z" /></svg></a>
-      </div>
       <p>© {year} Japangrouptours.in. All rights reserved.</p>
     </div>
   </footer>
@@ -90,8 +122,8 @@ const org = { '@context': 'https://schema.org', '@type': 'TravelAgency', name: '
     --blue-dark: #0F3FC0;
     --navy: #0A1E5E;
     --red: #E62E2D;
-    --green: #1E9E3E;
-    --green-dark: #17822F;
+    --green: #17822F;
+    --green-dark: #116A25;
     --ink: #0E1630;
     --muted: #556079;
     --line: #E3E8F2;

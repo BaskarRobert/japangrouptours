@@ -2,16 +2,17 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { GUIDES, img } from '../../data/site.js';
+import { GUIDES, img, focus } from '../../data/site.js';
 ---
-<Base title="Japan Travel Guide for Indian Travellers | Japangrouptours.in" description="Practical Japan travel guides for Indians: visa, best time to visit, vegetarian food and how to plan your days.">
+<Base title="Japan Travel Guide for Indian Travellers | Japangrouptours.in" description="Practical Japan travel guides for Indians: visa, best time to visit, vegetarian food, money and taxes.">
   <main>
     <PageHead title="Japan travel guide" lead="Simple, practical guides written for Indian travellers planning their first trip to Japan." />
     <section class="container page-end">
+      <h2 class="sr-only">All guides</h2>
       <div class="guide-list">
         {GUIDES.map((g) => (
           <a class="guide" href={`/guides/${g.slug}/`}>
-            <span class="guide-img"><img src={img(g.photo, 700)} alt="" width="560" height="315" loading="lazy" /></span>
+            <span class="guide-img"><img src={img(g.photo, 700)} alt="" style={focus(g.photo)} width="560" height="315" loading="lazy" /></span>
             <h3>{g.title} <span class="arrow" aria-hidden="true">→</span></h3>
             <p>{g.desc}</p>
           </a>

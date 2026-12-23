@@ -2,7 +2,7 @@
 layout: ../../layouts/Guide.astro
 slug: tokyo-or-kyoto
 title: Tokyo or Kyoto?
-updated: 2026-12-14
+updated: 2026-12-23
 ---
 
 Most first trips to Japan include both Tokyo and Kyoto, and for good reason. They feel like two different countries. If you only have a few days, here is how to choose.

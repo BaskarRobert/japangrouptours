@@ -31,7 +31,7 @@ const ICON = {
         </li>
         {cities.map((c) => (
           <li role="option" tabindex="0" data-city={c.name} aria-selected="false">
-            <img class="sb-thumb" src={c.photo} alt="" width="48" height="48" />
+            <img class="sb-thumb" src={c.photo} alt="" width="48" height="48" loading="lazy" />
             <span class="sb-opt-text"><strong>{c.name}</strong><small>{c.count} {c.count === 1 ? 'tour' : 'tours'} · from ₹{c.from}</small></span>
           </li>
         ))}
@@ -71,7 +71,7 @@ const ICON = {
     </button>
     <div class="sb-panel sb-panel-guests" id="sb-guests" role="dialog" aria-label="Choose guests" hidden>
       <div class="sb-sheet-head"><strong>Who is coming?</strong><button type="button" class="sb-close" aria-label="Close" set:html={ICON.x} /></div>
-      {[['adults', 'Adults', 'Age 13 and above'], ['children', 'Children', 'Age 3 to 12'], ['infants', 'Infants', 'Under 3, usually free']].map(([k, name, note]) => (
+      {[['adults', 'Adults', 'Age 12 and above'], ['children', 'Children', 'Age 3 to 11'], ['infants', 'Infants', 'Under 3, free on a lap']].map(([k, name, note]) => (
         <div class="step-row" data-step={k}>
           <span class="step-text"><strong>{name}</strong><small>{note}</small></span>
           <span class="stepper">
@@ -155,7 +155,7 @@ const ICON = {
       if (state.infants) parts.push(`${state.infants} ${state.infants === 1 ? 'infant' : 'infants'}`);
       return parts.join(', ');
     };
-    const fire = (scroll: boolean) => document.dispatchEvent(new CustomEvent('tour-search', { detail: { city: state.city, date: state.date, guests: guestsText(), scroll } }));
+    const fire = (scroll: boolean) => document.dispatchEvent(new CustomEvent('tour-search', { detail: { city: state.city, date: state.date, guests: guestsText(), adults: state.adults, children: state.children, infants: state.infants, scroll } }));
 
     // Where
     const cityOpts = [...seg('city').querySelectorAll<HTMLElement>('[data-city]')];
