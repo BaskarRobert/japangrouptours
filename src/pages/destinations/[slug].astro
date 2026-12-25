@@ -11,7 +11,7 @@ const { c } = Astro.props;
 const tours = TOURS.filter((t) => t.city === c.name || t.alsoCity === c.name);
 const others = CITIES.filter((x) => x.slug !== c.slug);
 ---
-<Base title={`${c.name} Day Tours for Indian Travellers | Japangrouptours.in`} description={`${c.intro.split('.')[0]}. Top sights in ${c.name} and shared day tours with prices in rupees.`} image={ogImg(c.banner)} preload={{ href: img(c.banner, 1400), srcset: srcset(c.banner), sizes: '(max-width: 1160px) 100vw, 1112px' }}>
+<Base title={`${c.name} Day Tours for Indian Travellers | Japangrouptours.in`} description={`${c.intro.split('.')[0]}. Top sights in ${c.name} and guided day tours with guide prices in rupees.`} image={ogImg(c.banner)} preload={{ href: img(c.banner, 1400), srcset: srcset(c.banner), sizes: '(max-width: 1160px) 100vw, 1112px' }}>
   <main>
     <PageHead crumbs={[['Destinations', '/destinations/']]} title={`${c.name} day tours`} lead={c.intro}>
       <div class="banner"><img src={img(c.banner, 1400)} srcset={srcset(c.banner)} sizes="(max-width: 1160px) 100vw, 1112px" style={focus(c.banner)} alt={c.name} width="1160" height="420" fetchpriority="high" /></div>
@@ -34,13 +34,13 @@ const others = CITIES.filter((x) => x.slug !== c.slug);
     </div>
 
     <section class="container section">
-      <h2 class="section-title">Day tours {c.slug === 'nara' ? 'that visit' : 'in'} {c.name}</h2>
+      <h2 class="section-title">Day tours {['nara', 'kamakura'].includes(c.slug) ? 'that visit' : 'in'} {c.name}</h2>
       <ul class="tour-list">{tours.map((t) => <TourRow tour={t} />)}</ul>
     </section>
 
     <section class="container section page-end">
       <h2 class="section-title">Other places to visit</h2>
-      <div class="cities four" style="margin-top:28px">
+      <div class="cities" style="margin-top:28px">
         {others.map((o) => <a class="city" href={`/destinations/${o.slug}/`}><img src={img(o.photo, 400)} alt="" width="200" height="200" loading="lazy" /><span>{o.name}</span></a>)}
       </div>
       <CtaBand wa={`Hi, I want to visit ${c.name}. My dates are: `} />

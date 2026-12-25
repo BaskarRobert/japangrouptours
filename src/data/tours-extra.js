@@ -88,7 +88,7 @@ export const EXTRA_TOURS = [
     highlights: ['Five vegetarian tastings included', 'Jain and no onion or garlic options on request', 'Learn to read menus and ask about fish stock', 'Nakamise street snacks and Sensō-ji temple'],
     itinerary: [['11:00', 'Asakusa Station', 'Meet your guide at the Kaminarimon gate. Tell us your diet when you book.'], ['11:15', 'Nakamise street', 'Try fresh rice crackers and sweet red bean snacks from the old shops.'], ['12:00', 'Tofu and vegetable tempura', 'A sit-down tasting at a vegetarian-friendly restaurant.'], ['13:00', 'Matcha and Japanese sweets', 'Taste matcha and wagashi, and learn how they are made.'], ['14:00', 'Sensō-ji temple', 'Finish with a walk around the temple grounds.'], ['14:30', 'Tour ends', 'Your guide sends a list of veg places near your hotel on WhatsApp.']],
     included: 'The price covers your guide and five tastings. Extra food, drinks and shopping are paid by you.',
-    faq: [['Is all the food 100% vegetarian?', 'Every tasting is made without meat, fish or fish stock (dashi). Tell us if you also avoid egg, dairy, onion, garlic or root vegetables, and we plan the stops around that.']],
+    faq: [['Is all the food 100% vegetarian?', 'We plan every tasting without meat, fish or fish stock (dashi). Tell us if you also avoid egg, dairy, onion, garlic or root vegetables. We check with the restaurants and tell you what is possible before you pay. Small kitchens may cook other food in the same space.']],
     d: {
       h1: 'Tokyo Vegetarian Food Tour in Asakusa', seoTitle: 'Tokyo Vegetarian Food Tour with Jain Options',
       duration: '3.5 hours', durationAdj: 'a 3.5-hour', distance: 'About 2 km on foot in Asakusa', groupSize: SMALL, languages: LANG,
@@ -125,7 +125,7 @@ export const EXTRA_TOURS = [
     },
   },
   {
-    slug: 'kamakura-enoshima-day-tour', name: 'Kamakura & Enoshima', city: 'Tokyo', citySlug: 'tokyo', from: 'From Tokyo',
+    slug: 'kamakura-enoshima-day-tour', name: 'Kamakura & Enoshima', city: 'Kamakura', alsoCity: 'Tokyo', citySlug: 'kamakura', from: 'From Tokyo',
     photo: 'kamakura-buddha', photoAlt: 'The Great Buddha of Kamakura', photo2: 'enoshima', photo2Alt: 'Enoshima island at sunset',
     hours: 9, price: '5,999',
     summary: "A seaside day trip from Tokyo: the 13-metre Great Buddha of Kamakura, Hase-dera temple, Tsurugaoka Hachimangu shrine and the island of Enoshima.",
@@ -203,7 +203,7 @@ export const EXTRA_TOURS = [
     highlights: ['Chureito Pagoda viewpoint', 'Oishi Park flower gardens on Lake Kawaguchiko', 'Oshino Hakkai spring ponds', 'Shared transport from Shinjuku and back'],
     itinerary: [['07:30', 'Shinjuku Station', 'Meet your group. The drive takes about 2 hours.'], ['09:45', 'Chureito Pagoda', 'Climb about 400 steps for the famous view of the pagoda with Mt Fuji behind.'], ['11:30', 'Oshino Hakkai', 'Clear spring-fed ponds and thatched houses. Lunch break here.'], ['14:00', 'Oishi Park', 'Lakeside gardens with lavender in summer and the best lake view of Fuji.'], ['15:30', 'Leave for Tokyo', 'Short stop at a shop for Fuji souvenirs.'], ['17:30', 'Return to Shinjuku Station', 'Allow extra time for traffic.']],
     included: 'The price covers transport from Shinjuku and back, and your guide. Lunch is paid by you. All the stops are free to visit.',
-    faq: [['How many steps to Chureito Pagoda?', 'About 400 steps, or a gentler slope path. Elders can wait at the bottom while the group climbs, or take the slope slowly.']],
+    faq: [['Can we visit Mt Fuji on our own instead?', 'Yes. The highway bus from Shinjuku to Kawaguchiko takes about 1 hour 45 minutes and costs about ¥2,200 each way (checked December 2026). You then use local buses or taxis between the sights. A tour suits you better if you want Chureito Pagoda, Oshino Hakkai and the lake in one day, or if you travel with elders or small children.'], ['How many steps to Chureito Pagoda?', 'About 400 steps, or a gentler slope path. Elders can wait at the bottom while the group climbs, or take the slope slowly.']],
     d: {
       h1: 'Mt Fuji & Lake Kawaguchiko Day Tour from Tokyo', seoTitle: 'Mt Fuji Day Tour: Chureito Pagoda & Kawaguchiko',
       duration: '10 hours', durationAdj: 'a 10-hour', distance: 'About 220 km round trip by road', groupSize: SHARED, languages: LANG,
@@ -385,7 +385,7 @@ export const EXTRA_TOURS = [
     highlights: ['Four tastings included, veg options for each', 'Dotonbori canal and the Glico sign', 'Hōzenji Yokochō lantern alley', 'Taiyaki and matcha soft serve to finish'],
     itinerary: [['18:00', 'Namba Station', 'Meet your guide. Tell us your diet when booking.'], ['18:15', 'Dotonbori', 'Walk the canal and photograph the giant signs.'], ['18:45', 'Tasting 1: okonomiyaki', 'Savoury pancake cooked in front of you. A meat-free, fish-free version is arranged.'], ['19:30', 'Tasting 2: Hōzenji Yokochō', 'Stone alley with a moss-covered statue. Try yaki onigiri (grilled rice balls) at a tiny shop.'], ['20:30', 'Tastings 3 and 4: sweets', 'Taiyaki (fish-shaped cake with sweet bean filling) and matcha soft serve to finish.'], ['21:30', 'Tour ends', 'Near Namba Station.']],
     included: 'The price covers your guide and four tastings. Extra food and drinks are paid by you.',
-    faq: [['Isn’t Osaka street food all meat and seafood?', 'Takoyaki has octopus, but okonomiyaki, yakisoba, sweets and many snacks can be made without meat or fish. We pre-arrange this with the shops on the route.']],
+    faq: [['Isn’t Osaka street food all meat and seafood?', 'Takoyaki has octopus, but okonomiyaki, yakisoba, sweets and many snacks can be made without meat or fish. We ask the shops on the route in advance and tell you what is possible before you pay.']],
     d: {
       h1: 'Osaka Street Food Night Tour', seoTitle: 'Osaka Street Food Night Tour (Veg Options)',
       duration: '3.5 hours', durationAdj: 'a 3.5-hour', distance: 'About 2 km on foot in Namba', groupSize: SMALL, languages: LANG,

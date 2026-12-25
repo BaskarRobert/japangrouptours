@@ -2,7 +2,7 @@
 layout: ../../layouts/Guide.astro
 slug: best-time-to-visit-japan
 title: When to visit Japan
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 There is no bad time to visit Japan, but each season feels very different. Here is how the year looks for a holiday from India.
@@ -42,10 +42,20 @@ Trains, hotels and popular sights fill up when Japanese families travel. Book ea
 
 ## Indian school holidays
 
-Many families travel in **May and June** and around **Diwali and Christmas**. May is a lovely time before the rains, once Golden Week is over. Diwali often falls in autumn, which is one of the best seasons in Japan.
+April and May are the busiest months for visitors from India, when school holidays meet mild weather in Japan. Families also travel around **Diwali and Christmas**. Diwali often falls in autumn, which is one of the best seasons in Japan.
+
+## Planning for April or May 2027
+
+- **Early April** is usually the end of cherry blossom in Tokyo, Kyoto and Osaka. Blossom dates move every year, so check the forecast from January.
+- **Mid to late April** is mild and a little quieter, after the blossom and before the holidays.
+- **29 April to 5 May 2027** is Golden Week. Trains, hotels and Mt Fuji roads are at their busiest, so avoid long trips on these days if you can.
+- **After 6 May** is a good choice for families: warm days, green hills and fewer local holidaymakers, before the rains in June.
+
+You can apply for your visa up to 3 months before you travel, so apply from late January for a trip in late April. See the [visa guide](/guides/japan-visa-for-indians/) and our [7-night plan](/guides/japan-7-day-plan/).
 
 ## Quick answer
 
 - **Best overall:** October to November, or late March to April
+- **Best for Indian summer holidays:** mid April, or after 6 May
 - **Best for Mt Fuji views:** November to February
 - **Best value:** January to early March, and early December

@@ -25,7 +25,7 @@ const FULL = { 'hero-torii': 1086, 'hero-tokyo': 1086, 'hero-kyoto': 1086, 'hero
 export const srcset = (id) => SMALL[id] ? `/images/${id}-small.webp ${SMALL[id]}w, /images/${id}.webp ${FULL[id]}w` : undefined;
 
 // Which part of a photo to keep when it is cropped wide (faces and landmarks sit high in the portrait ones).
-const FOCUS = { 'hero-kyoto': '50% 28%', 'day-nara': '50% 18%', 'day-hakone': '50% 24%', view6: '50% 30%' };
+const FOCUS = { 'kamakura-buddha': '50% 12%', 'hero-kyoto': '50% 28%', 'day-nara': '50% 18%', 'day-hakone': '50% 24%', view6: '50% 30%' };
 export const focus = (id) => (FOCUS[id] ? `object-position:${FOCUS[id]}` : undefined);
 
 // 1200 x 630 JPG used when a page is shared on WhatsApp, Facebook or X (files in public/og/).
@@ -126,11 +126,15 @@ for (const x of EXTRA_TOURS) {
   const yen = (n) => '¥' + n.toLocaleString('en-IN');
   const onDay = d.payOnDay.filter((r) => r[1] > 0).map((r) => `${lc(r[0].replace(/ \([^)]*\)/g, '').replace(/^Lunch: .*/, 'Lunch'))} (${r[1] === r[2] ? yen(r[1]) : `${yen(r[1])} to ${yen(r[2])}`})`).slice(0, 2).join(' and ');
   // Price question first, built from the numbers so it always matches the tables.
-  d.faq = [[`How much does the ${tourName} cost?`, `The shared tour is ${rupees(price)} per adult and ${rupees(d.childPrice)} per child (3 to 11). A private tour for up to ${d.private[0].guests[1]} guests is ${rupees(d.private[0].total)} per ${unit}, and groups of 10 to 45 pay from ${rupees(d.group[d.group.length - 1].pp)} per person.${onDay ? ` Not included, paid on the day: ${onDay}.` : ''}`]];
+  d.faq = [[`How much does the ${tourName} cost?`, `The guide price for the shared tour is ${rupees(price)} per adult and ${rupees(d.childPrice)} per child (3 to 11). A private tour for up to ${d.private[0].guests[1]} guests is ${rupees(d.private[0].total)} per ${unit}, and groups of 10 to 45 pay from ${rupees(d.group[d.group.length - 1].pp)} per person.${onDay ? ` Not included, paid on the day: ${onDay}.` : ''}`]];
   d.keyword = x.d.h1;
   x.faq = [...x.faq, ...COMMON_FAQ];
   TOURS.push(x);
 }
+// Tours shown first on the home page and the Tours page ("Recommended"). The rest follow in the order above.
+const FIRST = ['mt-fuji-kawaguchiko-day-tour', 'tokyo-city-tour', 'kamakura-enoshima-day-tour', 'tokyo-vegetarian-food-tour', 'mt-fuji-hakone-day-tour', 'kyoto-highlights-day-tour', 'osaka-nara-day-tour', 'kyoto-nara-day-tour'];
+const rank = (t) => (FIRST.includes(t.slug) ? FIRST.indexOf(t.slug) : FIRST.length);
+TOURS.sort((a, b) => rank(a) - rank(b));
 for (const t of TOURS) Object.assign(t, { d: t.d ?? DETAILS[t.slug], priceNum: Number(t.price.replace(/,/g, '')) });
 
 export const INCLUDED = ['Group guide for the day', 'Shared transport from the meeting point', 'Return journey to the meeting point'];
@@ -145,6 +149,10 @@ export const CITIES = [
     intro: "Mt Fuji is Japan's highest and most famous mountain. A day trip from Tokyo takes you to the lakes and viewpoints at its base, with Hakone's hot springs nearby.",
     sights: ['Lake Kawaguchiko', 'Chureito Pagoda', 'Oshino Hakkai', 'Hakone and Lake Ashi'],
     bestFor: 'Nature, photos and a break from the city' },
+  { slug: 'kamakura', name: 'Kamakura', photo: 'kamakura-buddha', banner: 'kamakura-buddha',
+    intro: 'Kamakura is a seaside town about an hour by train from Tokyo, known for its 13-metre Great Buddha. Old temples, a lively snack street and the island of Enoshima fit into one day.',
+    sights: ['The Great Buddha at Kōtoku-in', 'Hase-dera temple and its sea views', 'Tsurugaoka Hachimangu shrine', 'Komachi street', 'Enoshima island'],
+    bestFor: 'Temples, the sea and an easy day out of Tokyo' },
   { slug: 'kyoto', name: 'Kyoto', photo: PHOTOS.kyotoCity, banner: PHOTOS.kyoto,
     intro: "Kyoto was Japan's capital for over a thousand years. Its temples, shrines and old wooden streets make it the best place to see traditional Japan.",
     sights: ['Fushimi Inari shrine', 'Kiyomizu-dera temple', 'Gion district', 'Kinkaku-ji, the Golden Pavilion', 'Arashiyama bamboo grove'],
@@ -160,8 +168,10 @@ export const CITIES = [
 ];
 
 export const GUIDES = [
+  { slug: 'japan-7-day-plan', tours: ['tokyo-city-tour', 'mt-fuji-kawaguchiko-day-tour', 'kamakura-enoshima-day-tour', 'kyoto-highlights-day-tour'], title: 'Your first Japan trip: a 7-night plan', photo: 'chureito-pagoda', desc: 'A day-by-day first trip from India with Tokyo, Mt Fuji, Kamakura, Kyoto and Osaka: what to book first, which days are easy alone and where a guide helps.' },
+  { slug: 'japan-trip-cost-from-india', tours: ['mt-fuji-kawaguchiko-day-tour', 'kamakura-enoshima-day-tour', 'asakusa-ueno-half-day-tour'], title: 'Japan trip cost from India', photo: 'sensoji-gate', desc: 'What a week in Japan costs per person in rupees: flights, visa, hotels, food, trains and day tours, for a careful and a comfortable budget.' },
   { slug: 'japan-visa-for-indians', tours: ['tokyo-city-tour', 'mt-fuji-hakone-day-tour', 'kyoto-highlights-day-tour'], title: 'Japan visa for Indians', photo: PHOTOS.guideVisa, desc: 'How Indian passport holders apply for a Japan tourist visa, what documents you need and how early to apply.' },
-  { slug: 'best-time-to-visit-japan', tours: ['mt-fuji-kawaguchiko-day-tour', 'nikko-day-tour', 'kyoto-temples-gardens-tour'], title: 'When to visit Japan', photo: PHOTOS.guideSeason, desc: 'Cherry blossoms, summer festivals, autumn colours or snow: the best months to visit Japan for each kind of trip.' },
+  { slug: 'best-time-to-visit-japan', tours: ['mt-fuji-kawaguchiko-day-tour', 'nikko-day-tour', 'kyoto-temples-gardens-tour'], title: 'When to visit Japan', photo: PHOTOS.guideSeason, desc: 'Cherry blossoms, summer festivals, autumn colours or snow: the best months to visit Japan, with dates to know for April and May 2027.' },
   { slug: 'vegetarian-food-in-japan', tours: ['tokyo-vegetarian-food-tour', 'osaka-street-food-night-tour', 'kyoto-arashiyama-kinkakuji-tour'], title: 'Vegetarian food in Japan', photo: PHOTOS.guideFood, desc: 'How to eat veg and Jain food in Japan, which dishes to watch out for and the words that help when you order.' },
   { slug: 'tokyo-or-kyoto', tours: ['tokyo-city-tour', 'kyoto-highlights-day-tour', 'kyoto-nara-day-tour'], title: 'Tokyo or Kyoto?', photo: PHOTOS.guideTokyoKyoto, desc: 'Short on days? How Tokyo and Kyoto compare, and how to split your time between them.' },
   { slug: 'money-and-taxes-in-japan', tours: ['tokyo-city-tour', 'asakusa-ueno-half-day-tour', 'osaka-city-tour'], title: 'Money and taxes in Japan', photo: PHOTOS.tokyoCity, desc: 'Cash, cards, train cards, the new airport tax refund, the ¥3,000 departure tax and hotel taxes, explained for Indian travellers.' },

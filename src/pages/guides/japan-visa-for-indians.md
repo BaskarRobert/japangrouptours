@@ -2,7 +2,7 @@
 layout: ../../layouts/Guide.astro
 slug: japan-visa-for-indians
 title: Japan visa for Indians
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Indian passport holders need a visa to visit Japan as tourists. People living in India can get a short tourist visa as an electronic **Japan eVISA** instead of a sticker in the passport. You still apply through the visa centre and hand in your passport.
@@ -23,7 +23,7 @@ For sightseeing, visiting friends or a holiday, you need a **temporary visitor (
 
 ## How much it costs
 
-From 1 July 2026, the visa fee for Indian passport holders is **₹500**, for single or multiple entry. The visa centre adds its own service charge. The embassy does not ask for payment by phone or email, so treat such messages as fraud.
+From 1 July 2026, the visa fee for Indian passport holders is **₹500**, for single or multiple entry. The visa centre adds its own service charge, listed as ₹800 per application in Delhi when we checked in December 2026. The embassy does not ask for payment by phone or email, so treat such messages as fraud.
 
 ## Documents usually needed
 
@@ -43,6 +43,7 @@ Students, employees and business owners may be asked for extra papers, like a le
 - **Apply 4 to 6 weeks before you travel**, and closer to the 3-month mark for cherry blossom season in late March and April.
 - **Book refundable hotels** until your visa is approved.
 - **Add booked day tours to your itinerary.** It makes the day-by-day plan easier to follow. A tour booking does not guarantee a visa, and our tour payments are not refunded if a visa is refused.
+- **Need a day-by-day plan?** Start from our [7-night plan](/guides/japan-7-day-plan/) and change it to match your own bookings.
 - **Keep copies** of every document on your phone and in print.
 
 ## Frequently asked questions

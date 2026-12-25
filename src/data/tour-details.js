@@ -79,7 +79,7 @@ export const DETAILS = {
     access: 'Mostly flat paths with a few slopes. Suitable for elders who can walk 20 minutes at a time. Tell us about wheelchairs so we can check the vehicle.',
     bestTime: 'November to February has the clearest views of Mt Fuji. Late March to mid April adds cherry blossom.',
     faq: [
-      ['How much does a Mt Fuji day tour from Tokyo cost?', 'The shared tour is ₹7,499 per adult and ₹5,499 per child (3 to 11). A private tour for up to 3 guests is ₹85,999 per vehicle, which includes the guide, driver, tolls and parking. Lunch and the optional Lake Ashi cruise are paid on the day.'],
+      ['How much does a Mt Fuji day tour from Tokyo cost?', 'The guide price for the shared tour is ₹7,499 per adult and ₹5,499 per child (3 to 11). A private tour for up to 3 guests is ₹85,999 per vehicle, which includes the guide, driver, tolls and parking. Lunch and the optional Lake Ashi cruise are paid on the day.'],
       ['Is it better to take a shared or private Mt Fuji tour?', 'Shared is the cheapest way to go at ₹7,499 per adult. A private tour costs more (about ₹17,000 to ₹25,000 per person for 4 to 6 guests) but gives you hotel pick-up, your own car and your own pace, which helps a lot with elders and small children.'],
     ],
   },
@@ -113,7 +113,7 @@ export const DETAILS = {
     access: 'Pavements are flat and smooth. Stations and Tokyo Tower have lifts. Good for elders and pushchairs.',
     bestTime: 'Any time of year. Late March to early April for cherry blossom, November for autumn colours.',
     faq: [
-      ['How much is a Tokyo city tour for Indian travellers?', 'The shared Tokyo city tour is ₹5,999 per adult and ₹4,499 per child. A private tour by car for up to 3 guests is ₹74,999 per vehicle. Lunch and the optional Tokyo Tower ticket are extra.'],
+      ['How much is a Tokyo city tour for Indian travellers?', 'The guide price for the shared Tokyo city tour is ₹5,999 per adult and ₹4,499 per child. A private tour by car for up to 3 guests is ₹74,999 per vehicle. Lunch and the optional Tokyo Tower ticket are extra.'],
       ['Can we do the Tokyo tour with elderly parents?', 'Yes. The route is flat and well paved. For elders, a private tour is easier because the car waits near each stop and you can rest whenever you like.'],
     ],
   },
@@ -147,7 +147,7 @@ export const DETAILS = {
     access: 'Slopes and steps at Fushimi Inari and Kiyomizu-dera. A private tour can drop elders close to each entrance.',
     bestTime: 'Late March to early April for cherry blossom and mid to late November for autumn leaves. Go early in the day to avoid crowds.',
     faq: [
-      ['How much does a Kyoto day tour cost?', 'The shared Kyoto tour is ₹6,499 per adult and ₹4,799 per child. A private tour by car for up to 3 guests is ₹69,999 per vehicle. Kiyomizu-dera entry (¥500) and lunch are paid on the day.'],
+      ['How much does a Kyoto day tour cost?', 'The guide price for the shared Kyoto tour is ₹6,499 per adult and ₹4,799 per child. A private tour by car for up to 3 guests is ₹69,999 per vehicle. Kiyomizu-dera entry (¥500) and lunch are paid on the day.'],
       ['Can I do this Kyoto tour from Osaka?', 'Yes. Kyoto Station is 15 minutes from Osaka by Shinkansen or 30 minutes by JR Special Rapid. A private tour can pick you up from your Osaka hotel.'],
     ],
   },
@@ -182,7 +182,7 @@ export const DETAILS = {
     access: 'Mostly flat. The castle grounds have a long walk from the car park. Nara Park paths are gravel in places.',
     bestTime: 'Spring and autumn are the most pleasant. In summer, start early: Nara Park has little shade.',
     faq: [
-      ['How much is an Osaka and Nara day tour?', 'The shared tour is ₹6,999 per adult and ₹5,199 per child. A private tour for up to 3 guests is ₹77,999 per vehicle. Tōdai-ji entry (¥800), deer crackers and lunch are paid on the day.'],
+      ['How much is an Osaka and Nara day tour?', 'The guide price for the shared tour is ₹6,999 per adult and ₹5,199 per child. A private tour for up to 3 guests is ₹77,999 per vehicle. Tōdai-ji entry (¥800), deer crackers and lunch are paid on the day.'],
       ['How much time do we get in Nara?', 'About four and a half hours, from 11:30 to about 16:00. That covers lunch, Nara Park and the deer, and Tōdai-ji, before the one-hour drive back to Dotonbori.'],
     ],
   },

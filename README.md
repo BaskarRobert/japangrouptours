@@ -19,6 +19,7 @@ npm run build    # outputs to dist/ (needs Node 20.3 or newer)
 | `/destinations/` and `/destinations/<city>/` | `src/pages/destinations/`, data in `CITIES` |
 | `/guides/` and `/guides/<guide>/` | `src/pages/guides/*.md` (add a new `.md` file and an entry in `GUIDES`) |
 | `/about/`, `/contact/` | `src/pages/about/`, `src/pages/contact/` |
+| `/reels/` | `src/pages/reels/`, link-in-bio page with the WhatsApp words used in the reels (not in Google) |
 | `/terms/`, `/privacy/` | `src/pages/terms/`, `src/pages/privacy/` |
 
 Every page has its own title, description, canonical URL and structured data. `sitemap-index.xml` is generated on build and `robots.txt` points to it.

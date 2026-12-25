@@ -21,7 +21,7 @@ export function GET({ site }) {
 
   const body = `# Japan Group Tours (japangrouptours.in)
 
-> Guided day tours in Japan for Indian travellers: Tokyo, Mt Fuji and Hakone, Kyoto, Osaka and Nara. Every tour can be booked as a shared tour (per person), a private tour (per vehicle, or per group on walking tours, up to 9 guests) or for your own group (10 to 45 guests). Prices are in Indian rupees. Vegetarian and Jain meal help, Hindi and Tamil support, booking on WhatsApp with no online payment needed to enquire.
+> Guided day tours in Japan for Indian travellers: Tokyo, Mt Fuji and Hakone, Kamakura, Kyoto, Osaka and Nara. Every tour can be booked as a shared tour (per person), a private tour (per vehicle, or per group on walking tours, up to 9 guests) or for your own group (10 to 45 guests). Prices are in Indian rupees. For travellers who book their own flights and hotels: we do not sell full holiday packages. Vegetarian and Jain meal help, Hindi and Tamil support, booking on WhatsApp with no online payment needed to enquire.
 
 Prices are guide prices, updated ${RATE_DATE}. The final price is confirmed on WhatsApp before payment.
 

@@ -12,7 +12,7 @@ const phone = '+' + WHATSAPP_NUMBER.replace(/^(91)(\d{5})(\d{5})$/, '$1 $2 $3').
         <div class="contact-card">
           <span class="icon" style="color:var(--green);background:#E3F5E8" set:html={WA_ICON} />
           <h2>WhatsApp</h2>
-          <p>Best for availability, prices and bookings. Our number is <strong class="nowrap">{phone}</strong>.</p>
+          <p>Best for availability, prices and bookings. Our number is <strong class="nowrap">{phone}</strong>. It is a Japan number, but a WhatsApp message from India only uses your internet data.</p>
           <a class="wa-btn" href={waLink('Hi, I want to book Japan day tours. My dates are: ')} target="_blank" rel="noopener"><span class="ico" set:html={WA_ICON} />Chat on WhatsApp</a>
         </div>
         <div class="contact-card">

@@ -33,7 +33,7 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'Article', headline:
           {tours.map((t) => (
             <a href={`/tours/${t.slug}/`}>
               <img src={img(t.photo, 400)} style={focus(t.photo)} alt="" width="72" height="56" loading="lazy" />
-              <span><strong>{t.name}</strong><small>From ₹{t.price} per person</small></span>
+              <span><strong>{t.name}</strong><small>Guide price ₹{t.price} per person</small></span>
             </a>
           ))}
         </div>

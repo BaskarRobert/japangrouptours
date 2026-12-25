@@ -20,7 +20,7 @@ const privateBase = d.privateBase ?? (d.walking ? ['Your guide meets you at your
 const from = fromPrices(d, price);
 const abs = (u) => new URL(u, Astro.site).href;
 const url = abs(`/tours/${t.slug}/`);
-const wa = `Hi, I want to book the ${t.name} (₹${t.price} per person). Please share available dates.`;
+const wa = `Hi, I want to book the ${t.name} (guide price ₹${t.price} per person). Please share available dates.`;
 const range = ([a, b]) => `${a} to ${b} guests`;
 const yen = (n) => '¥' + n.toLocaleString('en-IN');
 const dayCost = ([, lo, hi]) => (lo === 0 ? 'Free' : lo === hi ? yen(lo) : `${yen(lo)} to ${yen(hi)}`);
@@ -34,10 +34,10 @@ const famPrivate = d.private.find((p) => 4 >= p.guests[0] && 4 <= p.guests[1]).t
 // Plain-language summary used at the top of the page, in the meta description and for AI answers.
 const fromLc = 'f' + t.from.slice(1);
 const tourName = /tour/i.test(t.name) ? t.name : `${t.name} tour`;
-const answer = `The ${tourName} is ${d.durationAdj} guided day trip ${fromLc}, planned for Indian travellers. A shared tour costs ${inr(price)} per adult and ${inr(d.childPrice)} per child. A private tour costs ${inr(d.private[0].total)} per ${unit} for up to ${d.private[0].guests[1]} guests, and your own group of 10 to 45 pays from ${inr(from.group)} per person.`;
+const answer = `The ${tourName} is ${d.durationAdj} guided day trip ${fromLc}, planned for Indian travellers. The guide price for a shared tour is ${inr(price)} per adult and ${inr(d.childPrice)} per child. A private tour is about ${inr(d.private[0].total)} per ${unit} for up to ${d.private[0].guests[1]} guests, and your own group of 10 to 45 pays from about ${inr(from.group)} per person. We confirm the final price on WhatsApp before you pay.`;
 
 const faq = [...d.faq, ...t.faq];
-const offer = (name, p, extra = {}) => ({ '@type': 'Offer', name, price: String(p), priceCurrency: 'INR', availability: 'https://schema.org/InStock', url, validFrom: '2026-12-01', ...extra });
+const offer = (name, p, extra = {}) => ({ '@type': 'Offer', name, price: String(p), priceCurrency: 'INR', url, ...extra });
 const offers = [
   offer('Shared tour, adult', price),
   offer('Shared tour, child (3 to 11)', d.childPrice),
@@ -70,7 +70,7 @@ const groupOpts = Array.from({ length: 36 }, (_, i) => i + 10);
 const sections = [['overview', 'Overview'], ['itinerary', 'Itinerary'], ['prices', 'Prices'], ['included', "What's included"], ['meeting', 'Meeting point'], ['know', 'Good to know'], ['faq', 'FAQ']];
 const pricing = { shared: { adult: price, child: d.childPrice }, private: d.private, group: d.group };
 ---
-<Base title={d.seoTitle.length > 45 ? d.seoTitle : `${d.seoTitle} | Japan Group Tours`} description={`${d.durationAdj[0].toUpperCase() + d.durationAdj.slice(1)} ${tourName} ${fromLc}. Shared ${inr(price)} per person, private from ${inr(d.private[0].total)} per ${carWord}, groups from ${inr(from.group)}. Veg food help on request.`} image={ogImg(t.photo)} preload={{ href: img(t.photo, 1600), srcset: srcset(t.photo), sizes: '(max-width: 640px) 100vw, 760px' }} jsonld={jsonld} waText={wa} bodyClass="has-bookbar">
+<Base title={d.seoTitle.length > 45 ? d.seoTitle : `${d.seoTitle} | Japan Group Tours`} description={`${d.durationAdj[0].toUpperCase() + d.durationAdj.slice(1)} ${tourName} ${fromLc}. Guide prices: shared ${inr(price)} per person, private from ${inr(d.private[0].total)} per ${carWord}, groups from ${inr(from.group)}. Veg food help on request.`} image={ogImg(t.photo)} preload={{ href: img(t.photo, 1600), srcset: srcset(t.photo), sizes: '(max-width: 640px) 100vw, 760px' }} jsonld={jsonld} waText={wa} bodyClass="has-bookbar">
   <main>
     <PageHead crumbs={[['Tours', '/tours/'], [t.city, `/destinations/${t.citySlug}/`]]} title={d.h1} lead={t.summary}>
       <ul class="facts">
@@ -113,7 +113,7 @@ const pricing = { shared: { adult: price, child: d.childPrice }, private: d.priv
 
         <section id="prices" class="anchor">
           <h2>Prices: shared, private or your own group</h2>
-          <p>Pick the way that suits your party. All prices are in Indian rupees and are confirmed on WhatsApp before you pay.</p>
+          <p>Pick the way that suits your party. These are guide prices in Indian rupees. The operator's final price can be higher or lower, and we confirm it on WhatsApp before you pay.</p>
           <div class="price-cards">
             <div class="pcard">
               <div class="pcard-head"><p class="pcard-tag">{BOOKING_TYPES.shared.label}</p>
@@ -240,7 +240,7 @@ const pricing = { shared: { adult: price, child: d.childPrice }, private: d.priv
           </div>
         </section>
 
-        <p class="note">Prices and times on this page are a guide. They can change with traffic, weather and season. We confirm the exact plan, meeting point, inclusions and final price on WhatsApp before you pay. Prices updated {RATE_DATE}.</p>
+        <p class="note">Prices and times on this page are a guide. They can change with traffic, weather and season. We confirm the exact plan, meeting point, inclusions and final price on WhatsApp before you pay. Guide prices updated {RATE_DATE}.</p>
       </article>
 
       <aside class="book-card" id="quote" aria-label="Get a price for this tour" data-quote data-unit={unit} data-pricing={JSON.stringify(pricing)} data-name={tourName} data-wa={WHATSAPP_NUMBER}>
@@ -249,7 +249,7 @@ const pricing = { shared: { adult: price, child: d.childPrice }, private: d.priv
           <label><input type="radio" name="bk-type" value="private" /><span>Private</span></label>
           <label><input type="radio" name="bk-type" value="group" /><span>Group</span></label>
         </div>
-        <div class="from" data-q-from>Price from</div>
+        <div class="from" data-q-from>Guide price from</div>
         <div class="amount" data-q-amount>{inr(price)}</div>
         <div class="pp" data-q-basis>per adult, shared tour</div>
         <div class="quote-fields">
@@ -286,7 +286,7 @@ const pricing = { shared: { adult: price, child: d.childPrice }, private: d.priv
     </div>
 
     <div class="bookbar">
-      <div><small>From</small><strong>{inr(price)}</strong><small>per person</small></div>
+      <div><small>From</small><strong>{inr(price)}</strong><small>guide price</small></div>
       <a class="bookbar-btn" href="#quote">Check price</a>
     </div>
 
