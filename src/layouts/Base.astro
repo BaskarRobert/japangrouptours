@@ -2,10 +2,10 @@
 import '../styles/site.css';
 import Logo from '../components/Logo.astro';
 import '../styles/fonts.css';
-import { waLink, WA_ICON, TOURS, CITIES, GUIDES, EMAIL } from '../data/site.js';
+import { WHATSAPP_NUMBER, waLink, WA_ICON, TOURS, CITIES, GUIDES, EMAIL } from '../data/site.js';
 const {
   title = 'Japan Group Tours for Indian Travellers | Japangrouptours.in',
-  description = 'Shared day tours in Tokyo, Mt Fuji, Kyoto, Osaka and Nara for Indian travellers. Prices in rupees, veg and Jain food help, and booking on WhatsApp.',
+  description = 'Planning your own Japan trip from India? Add guided day tours in Tokyo, Mt Fuji, Kamakura, Kyoto and Osaka. Prices in rupees, veg food help, WhatsApp booking.',
   image = '/og/hero-fuji.jpg',
   jsonld = null,
   waText = 'Hi, I want to know about your Japan day tours.',
@@ -18,7 +18,7 @@ const ogImage = new URL(image, Astro.site);
 const path = Astro.url.pathname;
 const year = new Date().getFullYear();
 const nav = [['Tours', '/tours/'], ['Destinations', '/destinations/'], ['Travel guide', '/guides/'], ['About', '/about/'], ['Contact', '/contact/']];
-const org = { '@context': 'https://schema.org', '@type': 'Organization', name: 'Japan Group Tours', url: 'https://japangrouptours.in/', logo: 'https://japangrouptours.in/logo/emblem-512.png', areaServed: 'IN', email: EMAIL, description: 'Shared, private and group day tours in Japan for Indian travellers, booked over WhatsApp.' };
+const org = { '@context': 'https://schema.org', '@type': 'Organization', name: 'Japan Group Tours', url: 'https://japangrouptours.in/', logo: 'https://japangrouptours.in/logo/emblem-512.png', areaServed: 'IN', email: EMAIL, contactPoint: { '@type': 'ContactPoint', contactType: 'reservations', telephone: `+${WHATSAPP_NUMBER}`, email: EMAIL, areaServed: 'IN' }, description: 'Shared, private and group day tours in Japan for Indian travellers, booked over WhatsApp.' };
 ---
 <!doctype html>
 <html lang="en-IN">
@@ -97,14 +97,14 @@ const org = { '@context': 'https://schema.org', '@type': 'Organization', name: '
     <div class="container footer-grid">
       <div class="footer-brand">
         <Logo light />
-        <p>Day tours in Tokyo, Mt Fuji, Kyoto, Osaka and Nara, booked over WhatsApp. Tours are run by local operators in Japan.</p>
+        <p>Day tours in Tokyo, Mt Fuji, Kamakura, Kyoto, Osaka and Nara, booked over WhatsApp. Tours are run by local operators in Japan.</p>
         <a class="footer-mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
       </div>
       <div class="footer-cols">
         <div><p class="footer-h">Tours</p><a href="/tours/">All {TOURS.length} tours</a>{TOURS.slice(0, 6).map((t) => <a href={`/tours/${t.slug}/`}>{t.name}</a>)}</div>
         <div><p class="footer-h">Destinations</p>{CITIES.map((c) => <a href={`/destinations/${c.slug}/`}>{c.name}</a>)}</div>
         <div><p class="footer-h">Travel guide</p><a href="/guides/">All guides</a>{GUIDES.map((g) => <a href={`/guides/${g.slug}/`}>{g.title}</a>)}</div>
-        <div><p class="footer-h">Company</p><a href="/about/">About us</a><a href="/contact/">Contact</a><a href="/#faq">Questions</a><a href="/terms/">Booking terms</a><a href="/privacy/">Privacy</a></div>
+        <div><p class="footer-h">Company</p><a href="/about/">About us</a><a href="/contact/">Contact</a><a href="/reels/">Seen our reels?</a><a href="/#faq">Questions</a><a href="/terms/">Booking terms</a><a href="/privacy/">Privacy</a></div>
       </div>
     </div>
     <div class="container footer-bottom">

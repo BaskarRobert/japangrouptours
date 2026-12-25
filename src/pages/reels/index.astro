@@ -1,0 +1,34 @@
+---
+// Link in bio page for the reels. Each card opens WhatsApp with the reel's keyword first,
+// so the keyword is easy to spot in the chat list.
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { TOURS, waLink, WA_ICON } from '../../data/site.js';
+const price = (slug) => TOURS.find((t) => t.slug === slug).price;
+const CARDS = [
+  ['FUJI', 'Mt Fuji day tour', `Chureito Pagoda, Oshino Hakkai and Lake Kawaguchiko from Tokyo. Guide price ₹${price('mt-fuji-kawaguchiko-day-tour')} per person.`, '/tours/mt-fuji-kawaguchiko-day-tour/', 'See the Fuji tour', 'I want to visit Mt Fuji.'],
+  ['VEG', 'Veg and Jain food in Japan', 'What to eat, what hides fish stock, and Japanese phrases to show at the counter.', '/guides/vegetarian-food-in-japan/', 'Read the veg food guide', 'I need vegetarian or Jain food in Japan.'],
+  ['COST', 'What a Japan trip costs', 'A 7-night budget per person in rupees, with flights, hotels, food and trains.', '/guides/japan-trip-cost-from-india/', 'See the budget', 'I want to know what my Japan trip will cost.'],
+  ['TOKYO', 'Tokyo city tour', `Asakusa, Tokyo Tower and Shibuya in one day. Guide price ₹${price('tokyo-city-tour')} per person.`, '/tours/tokyo-city-tour/', 'See the Tokyo tour', 'I want to see Tokyo with a guide.'],
+  ['KAMAKURA', 'Kamakura and Enoshima', `The Great Buddha, temples and the sea, a day from Tokyo. Guide price ₹${price('kamakura-enoshima-day-tour')} per person.`, '/tours/kamakura-enoshima-day-tour/', 'See the Kamakura tour', 'I want to visit Kamakura.'],
+  ['JAPAN', 'Plan your first trip', 'A 7-night plan with Tokyo, Mt Fuji, Kamakura, Kyoto and Osaka, and what to book first.', '/guides/japan-7-day-plan/', 'See the 7-night plan', 'I am planning my first Japan trip.'],
+];
+---
+<Base title="Seen Our Reels? Start Here | Japan Group Tours" description="Find the Japan tour or guide from our reel, or message us on WhatsApp with your travel dates." noindex>
+  <main>
+    <PageHead crumbs={[]} title="Seen our reels? Start here" lead="Pick the word from the reel. Read more here, or send it to us on WhatsApp with your travel dates." />
+    <section class="container page-end">
+      <div class="contact-grid reel-grid">
+        {CARDS.map(([word, title, text, href, link, msg]) => (
+          <div class="contact-card" id={word.toLowerCase()}>
+            <span class="reel-word">{word}</span>
+            <h2>{title}</h2>
+            <p>{text}</p>
+            <a class="link" href={href}>{link}</a>
+            <a class="wa-btn" href={waLink(`${word}\nHi, I saw your reel. ${msg} My travel dates are: `)} target="_blank" rel="noopener"><span class="ico" set:html={WA_ICON} />Send {word} on WhatsApp</a>
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+</Base>

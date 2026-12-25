@@ -737,3 +737,21 @@ html.menu-open .wa-float { display: none; }
   .contact-tips { padding: 24px 20px; }
   .footer-brand p { max-width: none; }
 }
+
+/* Home hero sentence, six city circles, reels page */
+.hero-lead { max-width: 640px; margin: 18px auto 0; font-size: 18px; line-height: 1.55; color: var(--muted); }
+.reel-word { display: inline-block; align-self: flex-start; background: var(--soft); color: var(--blue); font: 700 14px Inter, sans-serif; letter-spacing: .06em; padding: 7px 14px; border-radius: 999px; }
+.reel-grid .contact-card { scroll-margin-top: 90px; }
+.reel-grid .wa-btn { margin-top: 16px; }
+#destinations .cities { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+@media (max-width: 960px) { #destinations .cities { grid-template-columns: repeat(6, 120px); overflow-x: auto; padding: 6px 4px 12px; } }
+@media (max-width: 640px) {
+  .hero-lead { font-size: 16px; margin-top: 14px; }
+  #destinations .cities { grid-template-columns: repeat(6, 108px); }
+}
+/* Guide tables with up to 3 columns fit a phone without sideways scrolling */
+.prose a[href^="/tours/"] { overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .prose th, .prose td { padding-left: 8px; padding-right: 8px; }
+  .prose tr:not(:has(> :nth-child(4))) > * { min-width: 0; }
+}

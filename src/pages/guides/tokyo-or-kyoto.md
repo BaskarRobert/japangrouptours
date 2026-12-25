@@ -2,7 +2,7 @@
 layout: ../../layouts/Guide.astro
 slug: tokyo-or-kyoto
 title: Tokyo or Kyoto?
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Most first trips to Japan include both Tokyo and Kyoto, and for good reason. They feel like two different countries. If you only have a few days, here is how to choose.
@@ -23,7 +23,7 @@ Kyoto is the home of traditional Japan: over a thousand temples and shrines, woo
 | Best for | Shopping, food, city life | Temples, culture, photos |
 | Days needed | 3 to 4 | 2 to 3 |
 | Veg food | Easy, many Indian restaurants | Good, plus temple food |
-| Nearby day trips | Mt Fuji, Hakone, Nikko | Nara, Osaka |
+| Nearby day trips | Mt Fuji, Kamakura, Nikko | Nara, Osaka |
 
 ## How to split your days
 
@@ -35,4 +35,4 @@ The bullet train (Shinkansen) takes about 2 hours 15 minutes between Tokyo and K
 
 ## Our suggestion
 
-If it is your first time and you can only pick one, choose **Tokyo** for variety and the Mt Fuji trip. If you love history and quiet places, choose **Kyoto**. If you can, do both.
+If it is your first time and you can only pick one, choose **Tokyo** for variety and the Mt Fuji trip. If you love history and quiet places, choose **Kyoto**. If you can, do both. Our [7-night plan](/guides/japan-7-day-plan/) shows how.

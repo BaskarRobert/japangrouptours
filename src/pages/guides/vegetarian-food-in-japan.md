@@ -2,7 +2,7 @@
 layout: ../../layouts/Guide.astro
 slug: vegetarian-food-in-japan
 title: Vegetarian food in Japan
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Japanese food uses a lot of fish and meat, and many dishes that look vegetarian use **dashi**, a stock made from fish flakes. With a little planning, though, vegetarian and Jain travellers eat very well in Japan.
@@ -33,14 +33,21 @@ Jain food is harder because onion, garlic and root vegetables are common. Carry 
 
 ## Words that help
 
-| You want to say | In Japanese |
-| --- | --- |
-| I am vegetarian | Watashi wa bejitarian desu |
-| No meat, please | Niku nashi de onegaishimasu |
-| No fish, please | Sakana nashi de onegaishimasu |
-| No fish stock (dashi), please | Dashi nashi de onegaishimasu |
+| You want to say | Show this | Say this |
+| --- | --- | --- |
+| I do not eat meat or fish | 肉と魚は食べません | Niku to sakana wa tabemasen |
+| Does this contain meat or fish? | これに肉や魚は入っていますか | Kore ni niku ya sakana wa haitte imasu ka |
+| No fish stock, please | 魚のだしなしでお願いします | Sakana no dashi nashi de onegaishimasu |
+| No egg, please | 卵なしでお願いします | Tamago nashi de onegaishimasu |
+| No onion or garlic, please | 玉ねぎとにんにくなしでお願いします | Tamanegi to ninniku nashi de onegaishimasu |
+| I do not eat beef | 牛肉は食べません | Gyūniku wa tabemasen |
+| I do not eat pork | 豚肉は食べません | Butaniku wa tabemasen |
 
-Showing these on your phone works well. Japanese staff are very helpful when they understand what you need.
+Take a screenshot and show the Japanese text to the staff. Say what you do not eat instead of only "vegetarian", because the word can be understood to allow fish or fish stock.
+
+## If you eat meat but not beef or pork
+
+Chicken and seafood dishes are easy to find, but check the sauce and broth. Ramen broth is often made from pork, curry sauce can contain beef or pork, and gyoza dumplings usually have pork.
 
 ## Useful apps
 

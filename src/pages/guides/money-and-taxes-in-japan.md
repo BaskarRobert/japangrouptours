@@ -3,7 +3,7 @@ layout: ../../layouts/Guide.astro
 slug: money-and-taxes-in-japan
 title: Money and taxes in Japan
 seoTitle: "Money in Japan for Indian Travellers: Cards, Cash, Taxes"
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 Several travel taxes and the tax-free shopping rules in Japan changed in 2026. Here is what to budget for, and how to carry your money.
@@ -62,4 +62,8 @@ Carry enough for your first day, then use an ATM in Japan or your card. Compare 
 
 ### Does UPI work in Japan?
 
-Do not depend on it. Carry a card and some cash even if a shop shows a UPI sign.
+Do not depend on it. India's NPCI and Japan's NTT DATA signed an agreement in October 2025 to bring UPI to shops in Japan. We could not confirm which shops accept it as of December 2026, so carry a card and some cash.
+
+### How much does the whole trip cost?
+
+See [Japan trip cost from India](/guides/japan-trip-cost-from-india/) for a budget in rupees.

@@ -9,10 +9,12 @@ import { CANCELLATION, inr } from '../data/tour-details.js';
 
 const lowest = Math.min(...TOURS.map((t) => t.priceNum));
 const FAQ = [
+  ['Do you sell full Japan packages with flights and hotels?', 'No. We arrange guided day tours. You book your own flights and hotels, then join a shared tour, a private tour or a tour for your own group on the days you choose. Our 7-night plan shows how the days can fit together.'],
   ['How do I book a tour?', 'Choose a tour, tap Enquire on WhatsApp and send the message with your date and group size. We check seats with the tour operator and reply with the final price. Your seat is booked only after you agree and we confirm it.'],
   ['Do I pay on this website?', 'No. The website does not take payments. We confirm the final price and how to pay on WhatsApp before you pay anything.'],
-  ['How much does a day tour in Japan cost?', `Shared tours start from ${inr(lowest)} per adult. Each tour page has separate prices for shared, private and group tours, and lists what you pay on the day in yen, such as lunch and entry tickets.`],
+  ['How much does a day tour in Japan cost?', `Shared tours start from about ${inr(lowest)} per adult. The prices on this site are guide prices, and we confirm the final one on WhatsApp before you pay. Each tour page has separate prices for shared, private and group tours, and lists what you pay on the day in yen, such as lunch and entry tickets.`],
   ['Can you arrange vegetarian or Jain food?', 'Tell us your diet when you enquire, including onion, garlic, egg and fish stock. We suggest places near the lunch stop and check what is possible before you confirm. Most tours do not include lunch, so you choose where to eat.'],
+  ['Are the tours suitable for parents and small children?', 'Many are. Each tour page says how much walking and how many steps there are. A private tour is easier with elders or small children, because it goes at your pace and tours by car pick you up at your hotel.'],
   ['Can I cancel and get a refund?', `No. ${CANCELLATION.guest}`],
   ['Do I need a visa before I book?', 'You can enquire before you have a visa. Indian passport holders need one to enter Japan, so apply early. Tour payments are not refunded if a visa is refused, so it is safer to confirm your booking after you have it.'],
 ];
@@ -30,13 +32,14 @@ const heroSizes = '(max-width: 640px) 100vw, 760px';
   <main>
     <!-- Hero -->
     <section class="hero container">
-      <p class="badge">✦ Shared day tours</p>
+      <p class="badge">✦ Guided day tours</p>
       <h1>
         Japan Group Tours<br />
         <span class="blue">for <span class="underline">Indian
           <svg viewBox="0 0 220 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C 60 4, 150 2, 216 12" stroke="#E62E2D" stroke-width="5" fill="none" stroke-linecap="round" /></svg>
         </span> Travellers</span>
       </h1>
+      <p class="hero-lead">Planning your own Japan trip? Book your flights and hotels, then add a guide for the days you want one. Prices in rupees, veg food help and booking on WhatsApp.</p>
 
       <div class="hero-photos">
         <img class="side" src={img(PHOTOS.heroLeft, 600)} alt="Orange torii gates at Fushimi Inari shrine, Kyoto" width="300" height="400" loading="lazy" />
@@ -140,11 +143,11 @@ const heroSizes = '(max-width: 640px) 100vw, 760px';
     <!-- Japan travel guide -->
     <section id="guide" class="container section">
       <div class="section-head">
-        <h2>Japan travel guide</h2>
+        <h2>Plan your first Japan trip</h2>
         <a class="view-all" href="/guides/">View all guides <span aria-hidden="true">→</span></a>
       </div>
       <div class="guides">
-        {GUIDES.slice(0, 3).map((g) => <GuideCard guide={g} />)}
+        {GUIDES.slice(0, 6).map((g) => <GuideCard guide={g} />)}
       </div>
     </section>
   </main>
