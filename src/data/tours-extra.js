@@ -203,7 +203,7 @@ export const EXTRA_TOURS = [
     highlights: ['Chureito Pagoda viewpoint', 'Oishi Park flower gardens on Lake Kawaguchiko', 'Oshino Hakkai spring ponds', 'Shared transport from Shinjuku and back'],
     itinerary: [['07:30', 'Shinjuku Station', 'Meet your group. The drive takes about 2 hours.'], ['09:45', 'Chureito Pagoda', 'Climb about 400 steps for the famous view of the pagoda with Mt Fuji behind.'], ['11:30', 'Oshino Hakkai', 'Clear spring-fed ponds and thatched houses. Lunch break here.'], ['14:00', 'Oishi Park', 'Lakeside gardens with lavender in summer and the best lake view of Fuji.'], ['15:30', 'Leave for Tokyo', 'Short stop at a shop for Fuji souvenirs.'], ['17:30', 'Return to Shinjuku Station', 'Allow extra time for traffic.']],
     included: 'The price covers transport from Shinjuku and back, and your guide. Lunch is paid by you. All the stops are free to visit.',
-    faq: [['Can we visit Mt Fuji on our own instead?', 'Yes. The highway bus from Shinjuku to Kawaguchiko takes about 1 hour 45 minutes and costs about ¥2,200 each way (checked December 2026). You then use local buses or taxis between the sights. A tour suits you better if you want Chureito Pagoda, Oshino Hakkai and the lake in one day, or if you travel with elders or small children.'], ['How many steps to Chureito Pagoda?', 'About 400 steps, or a gentler slope path. Elders can wait at the bottom while the group climbs, or take the slope slowly.']],
+    faq: [['Can we visit Mt Fuji on our own instead?', 'Yes. The highway bus from Shinjuku to Kawaguchiko takes about 1 hour 45 minutes and costs about ¥2,200 each way (checked December 2026). You then use local buses or taxis between the sights. A tour suits you better if you want Chureito Pagoda, Oshino Hakkai and the lake in one day, or if you travel with elders or small children.'], ['How many steps to Chureito Pagoda?', 'About 400 steps, or a gentler slope path. Elders can wait at the bottom while the group climbs, or take the slope slowly.'], ['Is Chureito Pagoda crowded in cherry blossom season?', 'Yes. In late March and early April the wait for the viewpoint can reach three hours at weekends. Choose a weekday if you can. The guide may change the order of stops or skip the climb if the queue is too long.']],
     d: {
       h1: 'Mt Fuji & Lake Kawaguchiko Day Tour from Tokyo', seoTitle: 'Mt Fuji Day Tour: Chureito Pagoda & Kawaguchiko',
       duration: '10 hours', durationAdj: 'a 10-hour', distance: 'About 220 km round trip by road', groupSize: SHARED, languages: LANG,
@@ -308,7 +308,7 @@ export const EXTRA_TOURS = [
   },
   {
     slug: 'gion-evening-walk', name: 'Gion Evening Walk', city: 'Kyoto', citySlug: 'kyoto', from: 'From Kyoto',
-    photo: 'gion-lane', photoAlt: 'A quiet lane of wooden houses in Gion', photo2: 'day-kyoto', photo2Alt: 'Yasaka Pagoda above a street of wooden houses in Kyoto',
+    photo: 'gion-lane', photoAlt: 'A quiet lane of wooden houses in Gion', photo2: 'yasaka-shrine', photo2Alt: 'Yasaka shrine lit by lanterns at night',
     hours: 3, price: '3,999',
     summary: "Walk Kyoto's old geisha district at dusk with a guide: Pontochō alley, the willow-lined Shirakawa canal, the teahouses of Hanamikoji and Yasaka shrine's lanterns.",
     meeting: 'Gion-Shijō Station (exit 7)', start: '17:30', end: '20:30', endPoint: 'Yasaka shrine, Gion',
@@ -331,7 +331,7 @@ export const EXTRA_TOURS = [
   },
   {
     slug: 'kyoto-nara-day-tour', name: 'Kyoto & Nara in One Day', city: 'Kyoto', alsoCity: 'Nara', citySlug: 'kyoto', from: 'From Kyoto or Osaka',
-    photo: 'day-nara', photoAlt: 'A deer in Nara Park', photo2: 'hero-torii', photo2Alt: 'Red torii gates at Fushimi Inari',
+    photo: 'todaiji', photoAlt: 'The Great Buddha Hall of Tōdai-ji in Nara', photo2: 'kiyomizu-autumn', photo2Alt: 'The pagoda of Kiyomizu-dera among red maple leaves',
     hours: 10, price: '7,499',
     summary: "Two ancient capitals in one day: the red gates of Fushimi Inari, Kiyomizu-dera's wooden stage, then the deer of Nara Park and the Great Buddha at Tōdai-ji.",
     meeting: 'Kyoto Station', start: '08:30', end: '18:30', endPoint: 'Kyoto Station, or Umeda for Osaka guests',
@@ -355,7 +355,7 @@ export const EXTRA_TOURS = [
   // ---------------- Osaka ----------------
   {
     slug: 'osaka-city-tour', name: 'Osaka City Tour', city: 'Osaka', citySlug: 'osaka', from: 'From Osaka',
-    photo: 'day-osaka', photoAlt: 'Osaka Castle with cherry blossom', photo2: 'shinsekai', photo2Alt: 'Shinsekai street and Tsūtenkaku tower',
+    photo: 'umeda-sky', photoAlt: 'The twin towers of the Umeda Sky Building', photo2: 'shinsekai', photo2Alt: 'Shinsekai street and Tsūtenkaku tower',
     hours: 8, price: '5,499',
     summary: "Osaka in a day: the castle and its moats, the Umeda Sky Building's floating garden, the retro Shinsekai district and the neon canal of Dotonbori.",
     meeting: 'Osaka Station', start: '09:30', end: '17:30', endPoint: 'Namba, by Dotonbori',
@@ -451,7 +451,7 @@ export const EXTRA_TOURS = [
   // ---------------- Nara ----------------
   {
     slug: 'nara-half-day-tour', name: 'Nara Half Day', city: 'Nara', citySlug: 'nara', from: 'From Osaka or Kyoto',
-    photo: 'kasuga-lanterns', photoAlt: 'Rows of bronze lanterns at Kasuga Taisha', photo2: 'day-nara', photo2Alt: 'A deer in Nara Park',
+    photo: 'kasuga-lanterns', photoAlt: 'Rows of bronze lanterns at Kasuga Taisha', photo2: 'nara-buddha', photo2Alt: 'The Great Buddha inside Tōdai-ji',
     hours: 5, price: '4,999',
     summary: "A relaxed half day in Nara: meet the bowing deer of Nara Park, see the Great Buddha inside Tōdai-ji and walk the lantern-lined paths of Kasuga Taisha.",
     meeting: 'Kintetsu Nara Station', start: '09:30', end: '14:30',

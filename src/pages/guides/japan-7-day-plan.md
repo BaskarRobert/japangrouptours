@@ -43,7 +43,7 @@ Plan lunch before you leave the hotel on days 3 and 4, because choices are fewer
 
 - Plan one main thing each day and keep day 4 free.
 - Choose the slope instead of the steps at Chureito Pagoda (about 400 steps).
-- Send big bags between hotels with a luggage delivery service, so you only carry a day bag on the train.
+- Send big bags between hotels with a luggage delivery service, so you only carry a day bag on the train. See [trains and luggage](/guides/trains-and-luggage-in-japan/) for prices.
 - Look at a private tour for Mt Fuji. The car picks you up at the hotel and you stop when you like.
 
 ## If you have fewer or more days
