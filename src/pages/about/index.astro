@@ -15,7 +15,7 @@ const help = [
   ['We help you pick the right tour', 'Tell us your dates and who is coming. We suggest tours that fit your family, and tell you clearly when a day has too much walking for parents or small children.', '<circle cx="12" cy="12" r="9" /><path d="m15.5 8.5-2 5-5 2 2-5z" />'],
   ['We arrange the booking', 'We check seats, agree the details with the tour operator in Japan and send you one final price in rupees.', '<rect x="4" y="5" width="16" height="16" rx="3" /><path d="M4 10h16M8 3v4M16 3v4m-7 8.5 2 2 4-4" />'],
   ['We plan around your food', 'Vegetarian, Jain, no egg, no onion or garlic: tell us once. We suggest places near your lunch stop and check what is possible before you confirm.', '<path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15M5 19c2-4 5-7 9-9" />'],
-  ['We answer in one WhatsApp chat', 'Your questions, price and confirmation stay in one place. You can also ask for help in Hindi or Tamil.', '<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z" /><path d="M9 11h6M9 14h4" />'],
+  ['We answer in one WhatsApp chat', 'Your questions, price and confirmation stay in one place. Write to us in English or Tamil.', '<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z" /><path d="M9 11h6M9 14h4" />'],
 ];
 const steps = [
   ['Send us your dates', 'Message us on WhatsApp with your dates, group size and the tours you like. Asking is free.'],
@@ -39,6 +39,20 @@ const steps = [
 
     <section class="container" aria-label="At a glance">
       <dl class="ab-facts">{facts.map(([n, label]) => <div><dt>{label}</dt><dd>{n}</dd></div>)}</dl>
+    </section>
+
+    <section class="container ab-section">
+      <div class="ab-host">
+        <div>
+          <h2 class="section-title">Hi, I am Baskar Robert</h2>
+          <p>When you message Japan Group Tours on WhatsApp, you talk to me. I live in Tokyo and speak Japanese, so I can help with your questions about the tours, trains and food from right here in Japan. Ask me in English or Tamil.</p>
+        </div>
+        <dl>
+          <div><dt>Lives in</dt><dd>Tokyo, Japan</dd></div>
+          <div><dt>In Japan for</dt><dd>About 2 years</dd></div>
+          <div><dt>Speaks</dt><dd>English, Tamil, Japanese</dd></div>
+        </dl>
+      </div>
     </section>
 
     <section class="container ab-section">
