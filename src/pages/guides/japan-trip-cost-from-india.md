@@ -3,7 +3,7 @@ layout: ../../layouts/Guide.astro
 slug: japan-trip-cost-from-india
 title: Japan trip cost from India
 seoTitle: "Japan Trip Cost from India: 7 Nights in Rupees"
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
 For 7 nights, plan for about **₹1.05 to ₹1.4 lakh per person** on a careful budget, or **₹1.45 to ₹2.2 lakh** for more comfort. This is for two people sharing a room and includes economy flights. Shopping and travel insurance are extra.
@@ -36,6 +36,22 @@ If you fly home from Tokyo, add about ₹8,000 for the train back.
 - **Day tours:** guide prices on this site. We confirm the final price before you pay.
 
 As a check, Japan's tourism agency found that holiday visitors from India spent about **¥2,77,000 each in 2025, or about ₹1.6 lakh**, without international flights. They stayed 10 nights on average, and that includes shopping ([survey, in Japanese](https://www.mlit.go.jp/kankocho/content/002020010.pdf)).
+
+## Group package or your own trip?
+
+A package from India covers the whole trip with a tour manager. Planning it yourself usually costs less and leaves you free to choose. We sell day tours, not packages, so this is for you to compare.
+
+| | Group package from India | Your own trip with day tours |
+| --- | --- | --- |
+| Price per person | From about ₹2.17 lakh without flights, or ₹2.62 lakh with flights from Mumbai | About ₹1.05 to ₹2.2 lakh with flights |
+| Length | 7 days | 7 nights |
+| Usually includes | Hotels, coach, tour manager, entry tickets, planned meals | What you choose and book |
+| Your day | Fixed plan with the group | Free, with a guide only on the days you want |
+| Good for | Travellers who want everything arranged | Families who want their own pace |
+
+The package prices are the lowest we saw from one large Indian tour company in December 2026, before tax. Dates matter: the same company's 7-day tour cost about 18% more in early April than in late February.
+
+**Ask about tax.** Package prices often leave out 5% GST. Sellers also collect 2% TCS on overseas packages [since April 2026](https://www.businesstoday.in/personal-finance/tax/story/tcs-reduced-to-2-on-travel-education-remittances-what-changes-for-students-travellers-523852-2026-04-03). TCS is not an extra cost in the end, because you can set it against your income tax or claim it back.
 
 ## Where you can save
 

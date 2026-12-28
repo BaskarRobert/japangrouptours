@@ -2,7 +2,7 @@
 layout: ../../layouts/Guide.astro
 slug: vegetarian-food-in-japan
 title: Vegetarian food in Japan
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
 Japanese food uses a lot of fish and meat, and many dishes that look vegetarian use **dashi**, a stock made from fish flakes. With a little planning, though, vegetarian and Jain travellers eat very well in Japan.
@@ -30,6 +30,17 @@ Japanese food uses a lot of fish and meat, and many dishes that look vegetarian 
 ## Jain travellers
 
 Jain food is harder because onion, garlic and root vegetables are common. Carry some packed ready-to-eat food from India (no meat products, which Japan does not allow in), and look for Indian restaurants that cook Jain meals on request. We can suggest places near each tour stop.
+
+## Lunch on a day tour
+
+Some coach tours in Japan now offer an Indian vegetarian thali for lunch, mostly around Mt Fuji, Nikko, Kyoto and Nara. The usual plate is curries, rice, naan and yogurt. You must ask for it when you book, because it often cannot be arranged on the day.
+
+A vegetarian thali is not always vegan or Jain. Before you pay, ask:
+
+- Does it contain **egg, onion, garlic or root vegetables**?
+- Is there **fish stock** in any dish?
+- Does the kitchen use **the same pans and spoons** for meat?
+- If the tour has a **buffet**, which dishes are vegetarian?
 
 ## Words that help
 

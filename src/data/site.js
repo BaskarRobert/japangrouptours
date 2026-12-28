@@ -148,7 +148,7 @@ export const CITIES = [
       { name: 'Asakusa and Sensō-ji', photo: 'sensoji-gate', alt: 'Gate at Sensō-ji temple in Asakusa', text: 'The oldest temple in Tokyo, with a street of snack and gift shops.', fee: 'Free', time: '1 to 1.5 hours' },
       { name: 'Shibuya Crossing', photo: 'shibuya-crossing', alt: 'People on the Shibuya scramble crossing at night', text: 'The famous crossing, best after dark when the signs light up.', fee: 'Free', time: 'About 1 hour' },
       { name: 'Meiji Shrine', photo: 'meiji-gate', alt: 'The wooden torii gate at Meiji Shrine', text: 'A forest walk to a calm shrine, right beside busy Harajuku.', fee: 'Free', time: 'About 1 hour' },
-      { name: 'Tokyo Tower', photo: 'day-tokyo', alt: 'Tokyo Tower at sunset', text: 'The red tower and its city view. Photos from outside are free.', fee: '¥1,500 to go up', time: '1 to 1.5 hours' },
+      { name: 'Tokyo Tower', photo: 'day-tokyo', alt: 'Tokyo Tower at sunset', text: 'The red tower and its city view. From January 2027 you may see scaffolding.', fee: '¥1,500 to go up', time: '1 to 1.5 hours' },
       { name: 'teamLab Planets', photo: 'teamlab-lamps', alt: 'Glowing lights in a teamLab digital art room', text: 'Digital art you walk through barefoot. Book your time slot early.', fee: 'From ¥3,800', time: 'About 2 hours' },
       { name: 'Odaiba and Rainbow Bridge', photo: 'rainbow-bridge', alt: 'Rainbow Bridge and Tokyo Bay at night', text: 'A seaside park with city views across the bay.', fee: 'Free', time: 'About 2 hours' },
     ],

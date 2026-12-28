@@ -3,7 +3,7 @@ layout: ../../layouts/Guide.astro
 slug: japan-7-day-plan
 title: "Your first Japan trip: a 7-night plan"
 seoTitle: "7-Night Japan Itinerary from India for First-Timers"
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
 This plan covers Tokyo, Mt Fuji, Kamakura, Kyoto and Osaka without rushing. You book your own flights and hotels, use trains between cities, and take a guide only on the days where one helps.
@@ -31,9 +31,22 @@ Stay 4 nights in Tokyo, 2 in Kyoto and 1 in Osaka. If you do not like changing h
 2. **Flights:** into Tokyo and out of Osaka. Check the change and cancellation rules, because your visa comes later.
 3. **Hotels with free cancellation,** near a train station.
 4. **Visa:** apply up to 3 months before you travel. See the [visa guide](/guides/japan-visa-for-indians/).
-5. **Day tours:** enquire early to check seats. Confirm after your visa arrives, because our tour payments are not refunded after confirmation.
+5. **Day tours:** enquire early to check seats, and use the checklist below. Confirm after your visa arrives, because our tour payments are not refunded after confirmation.
 6. **Bullet train seats and timed tickets,** such as teamLab, a few weeks before.
 7. **Visit Japan Web:** fill in your immigration and customs details online before you fly, and keep the QR code on your phone.
+
+## Before you pay for any day tour
+
+Ask these questions, whoever you book with:
+
+- Which station **exit** do we meet at, and where does the tour **end**? Some tours finish in a different place or even a different city.
+- Is **lunch** included, and can they cook for your diet?
+- How far do we **walk**, and are there stairs?
+- Are **entry tickets** in the price?
+- Can we bring a **suitcase**?
+- What happens if a sight is **closed** or we must **cancel**?
+
+Our tour pages answer most of these. Ask us the rest on WhatsApp.
 
 ## If you are vegetarian or Jain
 
@@ -50,6 +63,7 @@ Plan lunch before you leave the hotel on days 3 and 4, because choices are fewer
 
 - **5 nights:** 3 in Tokyo with a Mt Fuji day, then 2 in Kyoto
 - **10 nights:** add [Nikko](/tours/nikko-day-tour/), [Hiroshima and Miyajima](/tours/hiroshima-miyajima-day-tour/) and a free day in Tokyo
+- **12 nights or more:** add the old villages of Shirakawa-go and Takayama in the mountains, or fly north to Sapporo. We do not run tours there yet, so you would plan those days yourself
 
 ## What it costs
 
