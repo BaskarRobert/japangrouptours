@@ -33,8 +33,8 @@ export const BOOKING_TYPES = {
 
 // Shown in the comparison table on every tour page and on /tours/.
 export const COMPARE_ROWS = [
-  ['How you pay', 'Per person', 'Per vehicle (up to 9 guests)', 'Per person (10 to 45 guests)'],
-  ['Who you travel with', 'Other travellers, up to 24 per group', 'Only your party', 'Only your group'],
+  ['How you pay', 'Per person', 'Per vehicle, or per group on walks (up to 9 guests)', 'Per person (10 to 45 guests)'],
+  ['Who you travel with', 'Other travellers, up to 24 per group or 12 on walks', 'Only your party', 'Only your group'],
   ['Pick-up', 'Fixed meeting point at a main station', 'Your hotel in the city', 'Your hotel or one meeting point'],
   ['Route and timing', 'Fixed itinerary', 'Change stops and timing on the day', 'Planned with you in advance'],
   ['Guide', 'English guide, Hindi or Tamil help on WhatsApp', 'Your own English guide (Hindi guide on request)', 'Your own guide (Hindi guide on request)'],
