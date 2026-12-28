@@ -1,0 +1,368 @@
+---
+// Home page: best time to visit, with a calendar where visitors choose their dates and see the usual climate for them.
+// Dates and wording live in src/data/best-time.js, daily climate in src/data/climate-daily.js.
+import { PLACES } from '../data/best-time.js';
+import { WHATSAPP_NUMBER, WA_ICON, GUIDES, img, srcset, focus } from '../data/site.js';
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const SHORT = { 'japan-7-day-plan': 'Our 7-night plan', 'japan-trip-cost-from-india': 'Trip cost from India', 'japan-visa-for-indians': 'Japan visa for Indians', 'vegetarian-food-in-japan': 'Vegetarian and Jain food', 'tokyo-or-kyoto': 'Tokyo or Kyoto?' };
+const guides = GUIDES.filter((g) => SHORT[g.slug]);
+const photos = Object.fromEntries([...new Set(PLACES.flatMap((p) => p.photos))].map((id) => [id, { src: img(id, 800), srcset: srcset(id) }]));
+---
+<section id="guide" class="container section bt" data-best-time data-photos={JSON.stringify(photos)} data-phone={WHATSAPP_NUMBER}>
+  <div class="bt-top">
+    <div>
+      <h2>When should you visit Japan?</h2>
+      <p>Choose your dates and see the usual weather for them.</p>
+    </div>
+    <div class="bt-tabs" role="group" aria-label="City">
+      {PLACES.map((p, i) => <button type="button" data-place={i} aria-pressed={String(i === 0)}>{p.name}</button>)}
+    </div>
+  </div>
+  <noscript><p>The calendar needs JavaScript. You can read the same advice in our <a href="/guides/best-time-to-visit-japan/">guide to when to visit Japan</a>.</p></noscript>
+
+  <div class="bt-stage">
+    <div class="bt-photo" data-el="photo">
+      <p class="bt-now" data-el="now"></p>
+      <div class="bt-cap" aria-live="polite">
+        <p class="bt-when" data-el="when"></p>
+        <div class="bt-temp"><b data-el="high"></b><span><span data-el="day"></span><br /><span data-el="night"></span></span></div>
+        <h3 data-el="head"></h3>
+        <ul class="bt-facts">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z" /></svg><span data-el="rain"></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7" /></svg><span data-el="sun"></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h14v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM9 9V6a3 3 0 0 1 6 0v3" /></svg><span data-el="pack"></span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="bt-cal">
+      <div class="bt-nav">
+        <button type="button" data-step="-1" aria-label="Previous month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg></button>
+        <h3 data-el="month"></h3>
+        <button type="button" data-step="1" aria-label="Next month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></button>
+      </div>
+      <div class="bt-range" role="group" aria-label="Your travel dates">
+        <button type="button" data-end="from"><span>First day</span><b data-el="from"></b></button>
+        <em data-el="nights"></em>
+        <button type="button" data-end="to"><span>Last day</span><b data-el="to"></b></button>
+      </div>
+      <div class="bt-days" data-el="days" role="group" aria-label="Choose your first day, then your last day"></div>
+      <p class="bt-key" data-el="key"></p>
+      <div class="bt-pick">
+        <strong data-el="pick" aria-live="polite"></strong>
+        <p data-el="why"></p>
+        <button type="button" class="bt-reset" data-reset hidden></button>
+        <a class="wa-btn" data-el="wa" href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener"><span class="ico" set:html={WA_ICON} />Ask about these dates</a>
+      </div>
+    </div>
+
+    <div class="bt-year">
+      <p class="bt-label"><span><b data-el="label"></b> day and night temperature in °C</span><span>Blue columns show rain</span></p>
+      <div class="bt-chart">
+        <svg data-el="chart" aria-hidden="true"></svg>
+        <div class="bt-months" role="group" aria-label="Month">
+          {MONTHS.map((m, i) => <button type="button" data-month={i} aria-pressed="false" aria-label={m}><span class="l">{m.slice(0, 3)}</span><span class="s">{m[0]}</span></button>)}
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="bt-src">Usual weather, not a forecast: averages for 1991 to 2020, based on <a href="https://www.data.jma.go.jp/stats/data/en/normal/normal.html" target="_blank" rel="noopener">Japan Meteorological Agency</a> data. Weather now from <a href="https://api.met.no/" target="_blank" rel="noopener">MET Norway</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). Blossom and leaf dates move a little every year. Read our <a href="/guides/best-time-to-visit-japan/">guide to when to visit Japan</a>.</p>
+
+  <div class="bt-more">
+    <div class="section-head">
+      <h3>Plan your first Japan trip</h3>
+      <a class="view-all" href="/guides/">View all guides <span aria-hidden="true">→</span></a>
+    </div>
+    <ul class="bt-guides">
+      {guides.map((g) => <li><a href={`/guides/${g.slug}/`}><img src={img(g.photo, 400)} alt="" style={focus(g.photo)} width="64" height="64" loading="lazy" />{SHORT[g.slug]}</a></li>)}
+    </ul>
+  </div>
+</section>
+
+<script>
+  import { PLACES, PERIODS, MAIN, SEASONS, HOLIDAYS, PICKS, PACK } from '../data/best-time.js';
+  import { DAILY } from '../data/climate-daily.js';
+
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const COLOR: Record<string, string> = { best: '#2E9A5E', good: '#6E9CF5', hot: '#E9AE3A', busy: '#E2694A' };
+  const LABEL: Record<string, string> = { best: 'Best time', good: 'Good, quieter', hot: 'Hot or rainy', busy: 'Very busy' };
+  const HOLIDAY: Record<number, string> = { 0: 'New Year', 3: 'Golden Week', 4: 'Golden Week', 7: 'Obon', 11: 'New Year' };
+  const PHOTO_POS: Record<string, string> = { 'chureito-pagoda': '78% 50%', 'hero-tokyo': '50% 35%', 'oishi-park': '50% 40%' };
+  const deg = (n: number) => `${String(Math.round(n)).replace('-', '\u2212')}°`;
+
+  // Dates are whole day numbers (days since 1970), so ranges are simple to compare and count.
+  type Range = [number, number];
+  const day = (y: number, m: number, d: number) => Date.UTC(y, m, d) / 864e5;
+  const parts = (n: number) => { const t = new Date(n * 864e5); return { y: t.getUTCFullYear(), m: t.getUTCMonth(), d: t.getUTCDate() }; };
+  const short = (n: number) => new Date(n * 864e5).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const nice = ([a, b]: Range) => {
+    const x = parts(a), y = parts(b);
+    if (a === b) return `${x.d} ${MONTHS[x.m]}`;
+    return `${x.d}${x.m === y.m ? '' : ` ${MONTHS[x.m]}`} to ${y.d} ${MONTHS[y.m]}`;
+  };
+// Days of a range that fall between two yearly dates, such as 29 April to 5 May.
+  const overlap = ([a, b]: Range, from: number[], to: number[]) => {
+    let days = 0;
+    for (let y = parts(a).y; y <= parts(b).y; y++) days += Math.max(0, Math.min(b, day(y, to[0] - 1, to[1])) - Math.max(a, day(y, from[0] - 1, from[1])) + 1);
+    return days;
+  };
+  const kindOf = (n: number) => { const { m, d } = parts(n); return String((PERIODS[m].find((r) => d >= Number(r[0]) && d <= Number(r[1])) ?? PERIODS[m].at(-1)!)[2]); }; // 29 February uses the last period.
+
+  // Usual weather for a range: averages of the daily normals.
+  const LENGTHS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  const normalIndex = (n: number) => { const { m, d } = parts(n); return LENGTHS.slice(0, m).reduce((a, b) => a + b, 0) + Math.min(d, LENGTHS[m]) - 1; };
+  const climateFor = (place: number, [a, b]: Range) => {
+    const sum = { high: 0, low: 0, rain: 0, sun: 0 };
+    for (let n = a; n <= b; n++) {
+      const i = normalIndex(n);
+      for (const k of ['high', 'low', 'rain', 'sun'] as const) sum[k] += DAILY[place][k][i] / 10;
+    }
+    const days = b - a + 1;
+    return { high: sum.high / days, low: sum.low / days, rain: sum.rain, sun: sum.sun / days, days };
+  };
+
+  const root = document.querySelector<HTMLElement>('[data-best-time]');
+  if (root) {
+    const el = <T extends Element = HTMLElement>(name: string) => root.querySelector<T>(`[data-el="${name}"]`)!;
+    const photos: Record<string, { src: string; srcset?: string }> = JSON.parse(root.dataset.photos ?? '{}');
+    const chart = el<SVGSVGElement>('chart');
+    const reset = root.querySelector<HTMLButtonElement>('[data-reset]')!;
+    const now = new Date();
+    const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5;
+    let place = 0;
+    // Months are counted as year * 12 + month. The calendar runs from this month to the same month next year.
+    const firstMonth = now.getFullYear() * 12 + now.getMonth();
+    const lastMonth = firstMonth + 12;
+    const monthOf = (n: number) => { const { y, m } = parts(n); return y * 12 + m; };
+    let view = firstMonth; // The month on the calendar.
+    let mine: Range | null = null; // The visitor's own dates. Empty: show our pick for the month.
+    let choosing: 'from' | 'to' | null = null; // Which end the next tap on the calendar sets.
+    let visible = false; // Photos and live weather load only once the section is near the screen.
+
+    // Our recommended week for a month. If it has already started, use the seven nights from today.
+    const pickFor = (v: number) => {
+      const m = v % 12;
+      const picks = (PLACES[place] as { picks?: Record<number, (string | number)[]> }).picks;
+      const [d, why] = picks?.[m] ?? PICKS[m];
+      const from = day(Math.floor(v / 12), m, Number(d));
+      if (from < today) return { range: [today, today + 7] as Range, why: '', fromToday: true };
+      return { range: [from, from + 7] as Range, why: String(why), fromToday: false };
+    };
+    const range = (): Range => mine ?? pickFor(view).range;
+    const photoId = () => { const [a, b] = range(); return PLACES[place].photos[parts(Math.floor((a + b) / 2)).m]; };
+
+    const showPhoto = () => {
+      const id = photoId();
+      const box = el('photo');
+      let pic = box.querySelector<HTMLImageElement>(`img[data-id="${id}"]`);
+      if (!pic) {
+        pic = new Image();
+        pic.dataset.id = id;
+        pic.alt = '';
+        pic.style.objectPosition = PHOTO_POS[id] ?? '50% 50%';
+        pic.sizes = '(max-width: 960px) 100vw, 660px';
+        if (photos[id].srcset) pic.srcset = photos[id].srcset!;
+        pic.src = photos[id].src;
+        box.prepend(pic);
+      }
+      const current = pic;
+      const show = () => {
+        if (photoId() !== id) return;
+        box.querySelectorAll('img').forEach((i) => i.classList.toggle('on', i === current));
+      };
+      current.decode().then(show, show);
+    };
+
+    // Live weather, kept for an hour per city so we do not ask the service again and again.
+    const weather = new Map<number, { at: number; html: string }>();
+    const sky = (code: string) => {
+      if (code.includes('snow')) return 'snow';
+      if (code.includes('sleet')) return 'sleet';
+      if (code.includes('rain')) return 'rain';
+      const hit = Object.entries({ clearsky: 'clear', fair: 'mostly clear', partlycloudy: 'partly cloudy', cloudy: 'cloudy', fog: 'foggy' }).find(([k]) => code.startsWith(k));
+      return hit?.[1] ?? '';
+    };
+    const showWeather = async () => {
+      const i = place;
+      const p = PLACES[i];
+      const label = el('now');
+      let w = weather.get(i);
+      if (!w || Date.now() - w.at > 3600000) {
+        label.textContent = '';
+        try {
+          const res = await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${p.lat}&lon=${p.lon}`);
+          if (!res.ok) return;
+          const { data } = (await res.json()).properties.timeseries[0];
+          const s = sky(data.next_1_hours?.summary.symbol_code ?? '');
+          w = { at: Date.now(), html: `Now ${p.at}: <b>${deg(data.instant.details.air_temperature)}C</b>${s && `, ${s}`}` };
+          weather.set(i, w);
+        } catch { return; } // No connection: leave the label out.
+      }
+      if (i === place) label.innerHTML = w.html;
+    };
+
+    const drawChart = () => {
+      const data = PLACES[place].climate;
+      const w = chart.clientWidth;
+      if (!w) return;
+      const small = w < 600;
+      const x = (i: number) => (w / 12) * (i + 0.5);
+      const y = (t: number) => 30 + ((36 - t) / 44) * 118;
+      // Smooth curve through the points (Catmull-Rom to Bezier).
+      const curve = (p: number[][]) => p.slice(0, -1).map((a, i) => {
+        const b = p[i + 1], before = p[i - 1] ?? a, after = p[i + 2] ?? b;
+        return ` C${a[0] + (b[0] - before[0]) / 6},${a[1] + (b[1] - before[1]) / 6} ${b[0] - (after[0] - a[0]) / 6},${b[1] - (after[1] - a[1]) / 6} ${b}`;
+      }).join('');
+      const line = (k: number) => [[0, y(data[0][k])], ...data.map((d, i) => [x(i), y(d[k])]), [w, y(data[11][k])]];
+      const top = line(0), bottom = line(1).reverse();
+      const stops = MAIN.map((k, i) => `<stop offset="${(i + 0.3) / 12}" stop-color="${COLOR[k]}"/><stop offset="${(i + 0.7) / 12}" stop-color="${COLOR[k]}"/>`).join('');
+      const bar = small ? 10 : 18;
+      const rain = data.map((d, i) => { const h = (d[2] / 270) * 44; return `<rect x="${x(i) - bar / 2}" y="${176 - h}" width="${bar}" height="${h}" rx="4" fill="#C3D6FB"/>`; }).join('');
+      const text = data.map((d, i) => `<text x="${x(i)}" y="${y(d[0]) - 9}" font-weight="${i === view % 12 ? 700 : 600}" font-size="${small ? 13 : 15}" fill="#0E1630">${deg(d[0])}</text>`
+        + (small ? '' : `<text x="${x(i)}" y="${y(d[1]) + 18}" font-size="13" fill="#3B4560" stroke="#fff" stroke-width="3" paint-order="stroke">${deg(d[1])}</text>`)).join('');
+      chart.setAttribute('viewBox', `0 0 ${w} 210`);
+      chart.innerHTML = `<defs><linearGradient id="bt-fill" gradientUnits="userSpaceOnUse" x1="0" x2="${w}" y1="0" y2="0">${stops}</linearGradient></defs>${rain}<path d="M${top[0]}${curve(top)} L${bottom[0]}${curve(bottom)}Z" fill="url(#bt-fill)" opacity=".82"/><g text-anchor="middle" font-family="Inter, sans-serif">${text}</g>`;
+    };
+
+    const seasonsIn = (r: Range) => SEASONS.filter((s) => (s[3] as number[]).includes(place))
+      .map((s) => ({ name: String(s[0]), days: overlap(r, s[1] as number[], s[2] as number[]) })).filter((s) => s.days);
+
+    // Short headline from the numbers, such as "Cherry blossom and cool days".
+    const headline = (r: Range, high: number, low: number) => {
+      const feel = high < 12 ? 'cold' : high < 18 ? 'cool' : high < 23 ? 'mild' : high < 28 ? 'warm' : 'hot';
+      const season = seasonsIn(r).find((s) => s.days * 3 >= r[1] - r[0] + 1)?.name;
+      const lead = season && { blossom: 'Cherry blossom', leaves: 'Autumn leaves', rainy: 'Rainy season' }[season];
+      if (lead) return `${lead} and ${feel} days`;
+      const night = low < 5 ? 'cold' : low < 13 ? 'cool' : low < 20 ? 'mild' : 'warm';
+      const Feel = feel[0].toUpperCase() + feel.slice(1);
+      return feel === night ? `${Feel} days and nights` : `${Feel} days and ${night} nights`;
+    };
+
+    // One or two sentences on the visitor's own dates.
+    const advice = (r: Range) => {
+      const out: string[] = [];
+      const holiday = HOLIDAYS.find((h) => overlap(r, h[1] as number[], h[2] as number[]));
+      if (holiday) out.push(`${holiday[0]} falls in this period, so trains and hotels get very busy.`);
+      const names = seasonsIn(r).map((s) => s.name);
+      if (names.includes('blossom')) out.push('Cherry blossom is likely around then.');
+      if (names.includes('leaves')) out.push('Autumn leaves are usually colourful then.');
+      if (names.includes('rainy')) out.push('Part of this is the rainy season, so carry an umbrella.');
+      if (!out.length) {
+        const kinds: Record<string, number> = {};
+        for (let n = r[0]; n <= r[1]; n++) kinds[kindOf(n)] = (kinds[kindOf(n)] ?? 0) + 1;
+        const main = Object.entries(kinds).sort((a, b) => b[1] - a[1])[0][0];
+        out.push({ best: 'One of the best times to visit.', good: 'A good time to visit, with fewer crowds.' }[main] ?? 'Usually hot or wet, so plan some indoor stops.');
+      }
+      return out.slice(0, 2).join(' ');
+    };
+
+    const draw = () => {
+      const p = PLACES[place];
+      const month = view % 12;
+      const year = Math.floor(view / 12);
+      const pick = pickFor(view);
+      const r = range();
+      const [from, to] = r;
+      const c = climateFor(place, r);
+      const count = new Date(year, month + 1, 0).getDate();
+      const lead = (new Date(year, month, 1).getDay() + 6) % 7;
+
+      root.querySelectorAll<HTMLElement>('[data-place]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.place) === place)));
+      root.querySelectorAll<HTMLElement>('[data-month]').forEach((b) => {
+        const i = Number(b.dataset.month);
+        b.setAttribute('aria-pressed', String(i === month));
+        b.setAttribute('aria-label', `${MONTHS[i]}, ${deg(p.climate[i][0])} by day, ${deg(p.climate[i][1])} at night`);
+      });
+      root.querySelector<HTMLButtonElement>('[data-step="-1"]')!.disabled = view === firstMonth;
+      root.querySelector<HTMLButtonElement>('[data-step="1"]')!.disabled = view === lastMonth;
+
+      const perDay = c.rain / c.days;
+      const mm = Math.round(c.rain);
+      el('when').textContent = nice(r);
+      el('high').textContent = deg(c.high);
+      el('day').textContent = `by day ${p.at}`;
+      el('night').textContent = `${deg(c.low)} at night`;
+      el('head').textContent = headline(r, c.high, c.low);
+      el('rain').textContent = `${perDay < 2.7 ? 'Little rain' : perDay < 5 ? 'Some rain' : 'A lot of rain'}, ${mm} mm${c.days > 1 ? ` in ${c.days} days` : ''}`;
+      el('sun').textContent = `${Math.round(c.sun)} hours of sun a day`;
+      el('pack').textContent = PACK[parts(Math.floor((from + to) / 2)).m];
+      el('label').textContent = `${p.name === 'Mt Fuji' ? 'Lake Kawaguchi, Mt Fuji' : p.name}:`;
+
+      el('month').textContent = `${MONTHS[month]} ${year}`;
+      const kind = mine || pick.fromToday ? 'mine' : kindOf(from + 1);
+      let html = ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d) => `<span aria-hidden="true">${d}</span>`).join('') + '<i></i>'.repeat(lead);
+      for (let d = 1; d <= count; d++) {
+        const n = day(year, month, d);
+        const on = n >= from && n <= to;
+        const cls = on ? `in ${kind}${n === from ? ' first' : ''}${n === to ? ' last' : ''}` : '';
+        const isToday = n === today;
+        const k = kindOf(n);
+        html += `<button type="button" data-day="${n}" class="${cls}${isToday ? ' today' : ''}" style="--c:${COLOR[k]}" aria-pressed="${on}" aria-label="${d} ${MONTHS[month]}, ${isToday ? 'today, ' : ''}${LABEL[k].toLowerCase()}"${isToday ? ' aria-current="date"' : ''}${n < today ? ' disabled' : ''}>${d}</button>`;
+      }
+      const focused = (document.activeElement as HTMLElement | null)?.dataset?.day;
+      el('days').innerHTML = html;
+      if (focused) root.querySelector<HTMLElement>(`[data-day="${focused}"]`)?.focus({ preventScroll: true });
+      el('key').innerHTML = [...new Set(Array.from({ length: count }, (_, i) => day(year, month, i + 1)).filter((n) => n >= today).map(kindOf))]
+        .map((k) => `<span style="--c:${COLOR[k]}">${LABEL[k]}${k === 'busy' ? ` (${HOLIDAY[month]})` : ''}</span>`).join('');
+
+      el('from').textContent = short(from);
+      el('to').textContent = choosing === 'to' && from === to ? 'Choose a date' : short(to);
+      el('nights').textContent = from === to ? '' : `${to - from} ${to - from === 1 ? 'night' : 'nights'}`;
+      root.querySelectorAll<HTMLElement>('[data-end]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.end === choosing)));
+      el('pick').textContent = `${mine ? 'Your dates' : pick.fromToday ? 'From today' : 'Our pick'}: ${nice(r)}`;
+      el('why').textContent = choosing ? `Now tap your ${choosing === 'to' ? 'last' : 'first'} day on the calendar.` : mine || pick.fromToday ? advice(r) : pick.why;
+      reset.hidden = !mine;
+      reset.textContent = pick.fromToday ? 'Show the 7 nights from today' : `Show our pick: ${nice(pick.range)}`;
+      const full = (n: number) => { const t = parts(n); return `${t.d} ${MONTHS[t.m]} ${t.y}`; };
+      const when = from === to ? `on ${full(from)}` : `from ${full(from)} to ${full(to)}`;
+      el<HTMLAnchorElement>('wa').href = `https://wa.me/${root.dataset.phone}?text=${encodeURIComponent(`Hi, we are planning to visit Japan ${when}. Which day tours are available ${p.tours}?`)}`;
+      drawChart();
+      if (visible) { showPhoto(); showWeather(); }
+    };
+
+    root.addEventListener('click', (e) => {
+      const b = (e.target as Element).closest<HTMLElement>('[data-place], [data-month], [data-step], [data-day], [data-end], [data-reset]');
+      if (!b) return;
+      const { place: pl, month: mo, step, day: dy, end } = b.dataset;
+      if (pl) place = Number(pl);
+      else if (dy) {
+        const n = Number(dy);
+        if (choosing === 'to' && mine && n >= mine[0]) { mine = [mine[0], n]; choosing = null; }
+        else if (choosing === 'from' && mine && n < mine[1]) { mine = [n, mine[1]]; choosing = null; }
+        else { mine = [n, n]; choosing = 'to'; }
+      } else if (end === 'from' || end === 'to') {
+        mine = range();
+        choosing = end;
+        view = Math.min(lastMonth, monthOf(mine[end === 'from' ? 0 : 1]));
+      } else if (step) view = Math.min(lastMonth, Math.max(firstMonth, view + Number(step))); // Browsing keeps the visitor's dates.
+      else {
+        if (mo) view = firstMonth + ((Number(mo) - (firstMonth % 12) + 12) % 12); // The next time that month comes round.
+        if (!mo || !choosing) { mine = null; choosing = null; } // A new month shows our pick, unless the last day is still to come.
+      }
+      draw();
+    });
+
+    // While the last day is still open, shade the days up to the one under the pointer.
+    const peek = (e: Event) => {
+      const over = e.type === 'pointerleave' ? null : (e.target as Element).closest<HTMLElement>('[data-day]');
+      const until = choosing === 'to' && mine && over ? Number(over.dataset.day) : 0;
+      el('days').querySelectorAll<HTMLElement>('[data-day]').forEach((b) => {
+        const n = Number(b.dataset.day);
+        b.classList.toggle('peek', !!mine && n > mine[0] && n <= until);
+      });
+    };
+    el('days').addEventListener('pointerover', peek);
+    el('days').addEventListener('pointerleave', peek);
+
+    draw();
+    new ResizeObserver(drawChart).observe(chart.parentElement!);
+    new IntersectionObserver((entries, io) => {
+      if (!entries.some((x) => x.isIntersecting)) return;
+      io.disconnect();
+      visible = true;
+      showPhoto();
+      showWeather();
+    }, { rootMargin: '400px' }).observe(root);
+  }
+</script>

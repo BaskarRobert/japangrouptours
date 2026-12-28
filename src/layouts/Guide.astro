@@ -2,7 +2,6 @@
 import Base from './Base.astro';
 import PageHead from '../components/PageHead.astro';
 import GuideCard from '../components/GuideCard.astro';
-import CtaBand from '../components/CtaBand.astro';
 import { GUIDES, TOURS, img, ogImg, srcset, focus } from '../data/site.js';
 const { frontmatter, headings = [] } = Astro.props;
 const g = GUIDES.find((x) => x.slug === frontmatter.slug);
@@ -42,7 +41,6 @@ const jsonld = { '@context': 'https://schema.org', '@type': 'Article', headline:
     <section class="container section page-end">
       <h2 class="section-title">More guides</h2>
       <div class="guides" style="padding-bottom:0">{related.map((r) => <GuideCard guide={r} />)}</div>
-      <CtaBand />
     </section>
   </main>
 </Base>

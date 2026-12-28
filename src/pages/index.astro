@@ -1,10 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import TourRow from '../components/TourRow.astro';
-import GuideCard from '../components/GuideCard.astro';
 import TourTools from '../components/TourTools.astro';
 import SearchBar from '../components/SearchBar.astro';
-import { TOURS, CITIES, GUIDES, PHOTOS, img, srcset } from '../data/site.js';
+import BestTime from '../components/BestTime.astro';
+import { TOURS, CITIES, PHOTOS, img, srcset } from '../data/site.js';
 import { CANCELLATION, inr } from '../data/tour-details.js';
 
 const lowest = Math.min(...TOURS.map((t) => t.priceNum));
@@ -75,7 +75,7 @@ const heroSizes = '(max-width: 640px) 100vw, 760px';
     <!-- Made for Indian travellers -->
     <section id="why" class="container section">
       <div class="why">
-        <img class="why-photo" src={img(PHOTOS.whyMain, 1100)} alt="Indian traveller smiling under the torii gates at Fushimi Inari, Kyoto" width="560" height="400" loading="lazy" />
+        <img class="why-photo" src={img(PHOTOS.whyMain, 1100)} alt="Stone path under the red torii gates at Fushimi Inari, Kyoto" width="560" height="400" loading="lazy" />
         <div class="why-body">
           <h2>Made for Indian travellers</h2>
           <ul class="why-list">
@@ -140,16 +140,8 @@ const heroSizes = '(max-width: 640px) 100vw, 760px';
       </div>
     </section>
 
-    <!-- Japan travel guide -->
-    <section id="guide" class="container section">
-      <div class="section-head">
-        <h2>Plan your first Japan trip</h2>
-        <a class="view-all" href="/guides/">View all guides <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="guides">
-        {GUIDES.slice(0, 6).map((g) => <GuideCard guide={g} />)}
-      </div>
-    </section>
+    <!-- Best time to visit, climate and guides -->
+    <BestTime />
   </main>
 
 </Base>

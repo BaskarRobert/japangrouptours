@@ -2,7 +2,6 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import TourRow from '../../components/TourRow.astro';
-import CtaBand from '../../components/CtaBand.astro';
 import { TOURS, INCLUDED, NOT_INCLUDED, EMAIL, WHATSAPP_NUMBER, img, ogImg, srcset, focus, waLink, WA_ICON } from '../../data/site.js';
 import { BOOKING_TYPES, COMPARE_ROWS, CANCELLATION, RATE_DATE, inr, yenToInr, fromPrices } from '../../data/tour-details.js';
 export function getStaticPaths() {
@@ -294,7 +293,6 @@ const pricing = { shared: { adult: price, child: d.childPrice }, private: d.priv
       <h2 class="section-title">More day tours</h2>
       <ul class="tour-list">{others.map((o) => <TourRow tour={o} />)}</ul>
       <p class="more-link"><a href="/tours/">See all {TOURS.length} tours</a></p>
-      <CtaBand />
     </section>
   </main>
 </Base>

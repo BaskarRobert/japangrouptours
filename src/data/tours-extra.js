@@ -263,7 +263,7 @@ export const EXTRA_TOURS = [
   },
   {
     slug: 'fushimi-inari-morning-walk', name: 'Fushimi Inari Early Morning Walk', city: 'Kyoto', citySlug: 'kyoto', from: 'From Kyoto',
-    photo: 'hero-torii', photoAlt: 'Tunnel of red torii gates at Fushimi Inari', photo2: 'hero-kyoto', photo2Alt: 'A traveller among the red torii gates',
+    photo: 'hero-torii', photoAlt: 'Tunnel of red torii gates at Fushimi Inari', photo2: 'torii-path', photo2Alt: 'Stone path under the red torii gates',
     hours: 3.5, price: '3,999',
     summary: 'Beat the crowds at Fushimi Inari: start at 7 am, walk up through thousands of red torii gates to the Yotsutsuji viewpoint over Kyoto, and learn what the gates mean.',
     meeting: 'Inari Station (JR Nara line)', start: '07:00', end: '10:30',
