@@ -3,13 +3,12 @@ import Base from '../../layouts/Base.astro';
 import { CITIES, TOURS, EMAIL, WHATSAPP_NUMBER, waLink, WA_ICON, img, srcset, focus } from '../../data/site.js';
 const phone = '+' + WHATSAPP_NUMBER.replace(/^(91)(\d{5})(\d{5})$/, '$1 $2 $3').replace(/^(81)(\d{2})(\d{4})(\d{4})$/, '$1 $2 $3 $4');
 const steps = ['When', 'Where', 'Who'];
-const days = ['1', '2', '3', '4', '5', '6 or more'];
 // [key, label, hint, start, min]
 const people = [['adults', 'Adults', 'Age 12 and above', 2, 1], ['children', 'Children', 'Age 3 to 11', 0, 0], ['infants', 'Infants', 'Under 3', 0, 0]];
 const foods = ['Vegetarian', 'Jain', 'No egg', 'No beef or pork'];
 const hello = 'Hi Baskar, I would like to ask about a day tour in Japan.';
 ---
-<Base title="Contact Baskar | Japan Group Tours for Indian Travellers" description="Ask about guided day tours in Japan on WhatsApp or email. Send your travel date, tour days and group size, and get seats and a price in rupees." bodyClass="flush slim">
+<Base title="Contact Baskar | Japan Group Tours for Indian Travellers" description="Ask about guided day tours in Japan on WhatsApp or email. Send your travel date and group size, and get seats and a price in rupees." bodyClass="flush slim">
   <main>
     <section class="night contact-hero">
       <img src={img('rainbow-bridge', 1600)} srcset={srcset('rainbow-bridge')} sizes="(max-width: 1000px) 300vw, 100vw" width="1600" height="1000" alt="" fetchpriority="high" />
@@ -28,7 +27,7 @@ const hello = 'Hi Baskar, I would like to ask about a day tour in Japan.';
             {steps.map((s, i) => <li><button type="button" data-goto={i} aria-current={i === 0 ? 'step' : undefined}><span>{i + 1}</span>{s}</button></li>)}
           </ol>
 
-          <div class="ask-step ask-when" data-panel>
+          <div class="ask-step" data-panel>
             <div data-screen="0">
               <h2 tabindex="-1">Your travel date</h2>
               <p class="ask-hint" data-date-text aria-live="polite">Pick your first day in Japan</p>
@@ -42,22 +41,14 @@ const hello = 'Hi Baskar, I would like to ask about a day tour in Japan.';
                 <div class="bk-days" data-days></div>
               </div>
             </div>
-            <div>
-              <fieldset class="ask-days" data-screen="1">
-                <legend tabindex="-1">Days of tours</legend>
-                {days.map((d) => <label class="chip-in"><input type="radio" name="days" value={d} /><span>{d === '6 or more' ? '6+' : d}</span></label>)}
-                <label class="chip-in wide"><input type="radio" name="days" value="Not sure yet" /><span>Not sure yet</span></label>
-              </fieldset>
-              <div class="ask-loose" data-screen="0">
-                <p>No exact date?</p>
-                <button type="button" data-any-month aria-pressed="false"></button>
-                <button type="button" data-undecided aria-pressed="false">Not decided yet</button>
-              </div>
+            <div class="ask-loose" data-screen="0">
+              <button type="button" data-any-month aria-pressed="false"></button>
+              <button type="button" data-undecided aria-pressed="false">Not decided yet</button>
             </div>
           </div>
 
           <div class="ask-step" data-panel>
-            <div data-screen="2">
+            <div data-screen="1">
             <h2 tabindex="-1">Where would you like to go?</h2>
             <p class="ask-hint">Choose one or more. Not sure? Just continue.</p>
             <div class="ask-cities">
@@ -66,7 +57,7 @@ const hello = 'Hi Baskar, I would like to ask about a day tour in Japan.';
               ))}
             </div>
             </div>
-            <div class="ask-tours" data-screen="3">
+            <div class="ask-tours" data-screen="2">
             <h2 class="phone-only" tabindex="-1">Any tours you like?</h2>
             <p class="ask-hint phone-only">Choose as many as you want, or skip this.</p>
             {CITIES.map((c) => (
@@ -79,7 +70,7 @@ const hello = 'Hi Baskar, I would like to ask about a day tour in Japan.';
           </div>
 
           <div class="ask-step" data-panel>
-            <div data-screen="4">
+            <div data-screen="3">
             <h2 tabindex="-1">Who is coming?</h2>
             <div class="ask-people">
               {people.map(([key, label, hint, start, min]) => (
@@ -98,7 +89,7 @@ const hello = 'Hi Baskar, I would like to ask about a day tour in Japan.';
               {foods.map((f) => <label class="chip-in"><input type="checkbox" name="food" value={f} /><span>{f}</span></label>)}
             </fieldset>
             </div>
-            <div data-screen="5">
+            <div data-screen="4">
             <h2 class="phone-only" tabindex="-1">Last step: your details</h2>
             <p class="ask-hint phone-only">You can leave these empty.</p>
             <div class="ask-two">
@@ -132,13 +123,13 @@ const hello = 'Hi Baskar, I would like to ask about a day tour in Japan.';
     // Steps. Computers show three panels. Phones show one question at a time, so each panel is split into screens.
     const phone = window.matchMedia('(max-width: 640px)');
     const screens = all('[data-screen]');
-    const panelOf = [0, 0, 1, 1, 2, 2]; // the panel of each screen
+    const panelOf = [0, 1, 1, 2, 2]; // the panel of each screen
     const panels = all('[data-panel]'), tabs = all('[data-goto]');
     let step = 0; // a screen number, also on computers
-    const skip = (n: number) => n === 3 && !form.querySelector('[name="city"]:checked'); // no city, so no tours to show
+    const skip = (n: number) => n === 2 && !form.querySelector('[name="city"]:checked'); // no city, so no tours to show
     const move = (by: number) => {
       let to = step + by;
-      if (phone.matches) { if (skip(to)) to += by; } else to = (panelOf[step] + by) * 2;
+      if (phone.matches) { if (skip(to)) to += by; } else to = panelOf.indexOf(panelOf[step] + by);
       go(to);
     };
     const go = (to: number, focus = true) => {
@@ -159,7 +150,7 @@ const hello = 'Hi Baskar, I would like to ask about a day tour in Japan.';
         else if (form.getBoundingClientRect().top < 0) form.scrollIntoView({ block: 'start' });
       }
     };
-    tabs.forEach((t, i) => t.addEventListener('click', () => go(i * 2)));
+    tabs.forEach((t, i) => t.addEventListener('click', () => go(panelOf.indexOf(i))));
     phone.addEventListener('change', () => go(step, false));
     $('[data-back]').addEventListener('click', () => move(-1));
     $('[data-continue]').addEventListener('click', () => move(1));
@@ -241,7 +232,6 @@ const hello = 'Hi Baskar, I would like to ask about a day tour in Japan.';
       const lines = [
         ['Name', text('name')],
         ['Travel date', whenText() || 'Not decided yet'],
-        ['Days of tours', text('days') || 'Not sure yet'],
         ['Places', cities.join(', ') || 'Please suggest'],
         ['Tours', tours.join(', ')],
         ['Guests', [n('adults', 'adult', 'adults'), n('children', 'child (3 to 11)', 'children (3 to 11)'), n('infants', 'infant', 'infants')].filter(Boolean).join(', ')],
