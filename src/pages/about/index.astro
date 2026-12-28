@@ -1,98 +1,35 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PageHead from '../../components/PageHead.astro';
-import { TOURS, CITIES, WA_ICON, waLink, img, srcset, focus } from '../../data/site.js';
-import { inr } from '../../data/tour-details.js';
-const lowest = Math.min(...TOURS.map((t) => t.priceNum));
-const facts = [
-  [String(TOURS.length), 'guided day tours'],
-  [String(CITIES.length), 'destinations across Japan'],
-  [inr(lowest), 'lowest guide price per adult'],
-  ['3 ways', 'to go: shared, private or group'],
-];
-// [title, text, icon path]
-const help = [
-  ['We help you pick the right tour', 'Tell us your dates and who is coming. We suggest tours that fit your family, and tell you clearly when a day has too much walking for parents or small children.', '<circle cx="12" cy="12" r="9" /><path d="m15.5 8.5-2 5-5 2 2-5z" />'],
-  ['We arrange the booking', 'We check seats, agree the details with the tour operator in Japan and send you one final price in rupees.', '<rect x="4" y="5" width="16" height="16" rx="3" /><path d="M4 10h16M8 3v4M16 3v4m-7 8.5 2 2 4-4" />'],
-  ['We plan around your food', 'Vegetarian, Jain, no egg, no onion or garlic: tell us once. We suggest places near your lunch stop and check what is possible before you confirm.', '<path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15M5 19c2-4 5-7 9-9" />'],
-  ['We answer in one WhatsApp chat', 'Your questions, price and confirmation stay in one place. Write to us in English or Tamil.', '<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z" /><path d="M9 11h6M9 14h4" />'],
-];
-const steps = [
-  ['Send us your dates', 'Message us on WhatsApp with your dates, group size and the tours you like. Asking is free.'],
-  ['Get your plan and price', 'We check seats and send you the full details in writing. Take your time and ask anything.'],
-  ['Confirm and enjoy your day', 'Once you agree, we send your booking confirmation with the meeting point and start time.'],
+import { WA_ICON, waLink, img, srcset } from '../../data/site.js';
+// [photo, title, text, photo focus]
+const cards = [
+  ['chureito-pagoda', 'The right day out', 'Tell me your dates and who is coming. I suggest the tours that fit.', '78% 50%'],
+  ['tofu', 'Food you can eat', 'Vegetarian or Jain? I check what is possible before you confirm.', '60% 50%'],
+  ['shinkansen', 'One clear price', 'Everything in writing, in rupees, before you pay.', '35% 50%'],
 ];
 ---
-<Base title="About Us | Japan Group Tours for Indian Travellers" description="Japan Group Tours arranges guided day tours in Japan for Indian families, couples and groups, with prices in rupees, veg food help and one WhatsApp chat.">
-  <main class="about-page">
-    <PageHead crumb="About" title="Guided days in Japan, arranged for Indian travellers" lead="You plan your trip your way. We take care of the days when a guide makes Japan easier: Mt Fuji, Kyoto, Tokyo, Nara and more.">
-      <div class="ab-cta">
-        <a class="wa-btn" href={waLink('Hi, I am planning a trip to Japan and would like help choosing a day tour. My dates are: ')} target="_blank" rel="noopener"><span class="ico" set:html={WA_ICON} />Chat on WhatsApp</a>
-        <a class="ab-link" href="/tours/">See all {TOURS.length} tours</a>
+<Base title="About Baskar | Japan Group Tours for Indian Travellers" description="Baskar Robert lives in Tokyo, has 5 years of experience in tourism and event planning, and helps Indian travellers book guided day tours in Japan." bodyClass="flush">
+  <main>
+    <section class="night about-hero">
+      <img src={img('sensoji-pagoda', 1600)} srcset={srcset('sensoji-pagoda')} sizes="(max-width: 900px) 160vw, 80vw" width="1600" height="1068" alt="The pagoda of Sensō-ji temple in Tokyo, lit up at night" fetchpriority="high" />
+      <div class="container">
+        <h1>I’m Baskar.<br />I live in Tokyo.</h1>
+        <p>With 5 years of experience in tourism and event planning, I help Indian travellers book guided day tours in Japan.</p>
+        <a class="night-btn" href={waLink('Hi Baskar, I am planning a trip to Japan and would like help choosing a day tour. My dates are: ')} target="_blank" rel="noopener"><span set:html={WA_ICON} />Message me on WhatsApp</a>
       </div>
-      <div class="ab-photos">
-        <img src={img('chureito-pagoda', 900)} srcset={srcset('chureito-pagoda')} sizes="(max-width: 960px) 100vw, 560px" style={focus('chureito-pagoda')} alt="Chureito Pagoda with Mt Fuji behind it" width="560" height="280" fetchpriority="high" />
-        <img src={img('kiyomizu', 480)} alt="The red halls of Kiyomizu-dera in Kyoto" width="272" height="160" />
-        <img src={img('sensoji-gate', 480)} alt="The gate of Sensō-ji temple in Tokyo" width="272" height="160" />
-      </div>
-    </PageHead>
-
-    <section class="container" aria-label="At a glance">
-      <dl class="ab-facts">{facts.map(([n, label]) => <div><dt>{label}</dt><dd>{n}</dd></div>)}</dl>
     </section>
-
-    <section class="container ab-section">
-      <div class="ab-host">
+    <section class="container about-say">
+      <h2>About me</h2>
+      <p>I’m Baskar Robert. I have <b>5 years of professional experience in tourism and event planning.</b> I have been in Japan for about 2 years, and I speak English, Tamil and Japanese.</p>
+    </section>
+    <section class="about-cards" aria-label="How I help">
+      {cards.map(([photo, title, text, pos]) => (
         <div>
-          <h2 class="section-title">Hi, I am Baskar Robert</h2>
-          <p>When you message Japan Group Tours on WhatsApp, you talk to me. I live in Tokyo and speak Japanese, so I can help with your questions about the tours, trains and food from right here in Japan. Ask me in English or Tamil.</p>
+          <img src={img(photo, 840)} srcset={srcset(photo)} sizes="(max-width: 900px) 100vw, 810px" style={`object-position: ${pos}`} width="840" height="560" alt="" loading="lazy" decoding="async" />
+          <h2>{title}</h2>
+          <p>{text}</p>
         </div>
-        <dl>
-          <div><dt>Lives in</dt><dd>Tokyo, Japan</dd></div>
-          <div><dt>In Japan for</dt><dd>About 2 years</dd></div>
-          <div><dt>Speaks</dt><dd>English, Tamil, Japanese</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <section class="container ab-section">
-      <h2 class="section-title">What we do for you</h2>
-      <ul class="ab-help">
-        {help.map(([title, text, icon]) => (
-          <li>
-            <span class="ab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icon} /></span>
-            <div><h3>{title}</h3><p>{text}</p></div>
-          </li>
-        ))}
-      </ul>
-    </section>
-
-    <section class="container ab-section">
-      <div class="ab-who">
-        <div>
-          <h2 class="section-title">You always know who you travel with</h2>
-          <p>Your day is led by an English-speaking guide from a tour operator based in Japan. We book them for you, and you keep talking to us on the same WhatsApp chat.</p>
-          <p>Before you pay, you have every detail in writing. If something is not clear, ask us and we explain it.</p>
-          <a class="ab-link" href="/terms/">Read the booking terms</a>
-        </div>
-        <div class="ab-list">
-          <h3>In writing before you pay</h3>
-          <ul class="ticks">
-            <li>The name of the operator running your tour</li>
-            <li>The final price in rupees</li>
-            <li>What is included, and what you pay on the day</li>
-            <li>Your meeting station and start time</li>
-            <li>The cancellation rule</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="container ab-section page-end">
-      <h2 class="section-title">How booking works</h2>
-      <ol class="ab-steps">
-        {steps.map(([title, text], i) => <li><span aria-hidden="true">{i + 1}</span><h3>{title}</h3><p>{text}</p></li>)}
-      </ol>
+      ))}
     </section>
   </main>
 </Base>

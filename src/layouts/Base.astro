@@ -10,11 +10,12 @@ const {
   jsonld = null,
   waText = 'Hi, I want to know about your Japan day tours.',
   preload = null, // { href, srcset, sizes } for the page's main photo, so it starts downloading first
-  bodyClass = undefined,
+  bodyClass = undefined, // 'flush': no gap above the footer. 'slim': footer without the message panel
   noindex = false,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
+const slim = bodyClass?.split(' ').includes('slim');
 const path = Astro.url.pathname;
 const year = new Date().getFullYear();
 const nav = [['Tours', '/tours/'], ['Destinations', '/destinations/'], ['Travel guide', '/guides/'], ['About', '/about/'], ['Contact', '/contact/']];
@@ -96,8 +97,8 @@ const org = { '@context': 'https://schema.org', '@type': 'Organization', name: '
     <div id="main" tabindex="-1"><slot /></div>
   <!-- Footer -->
   <footer class="footer">
-    <div class="footer-scene"><img src={img(PHOTOS.tokyo, 1672)} srcset={srcset(PHOTOS.tokyo)} sizes="(max-width: 640px) 100vw, 60vw" width="1672" height="941" alt="" loading="lazy" decoding="async" /></div>
-    <div class="container footer-cta">
+    {!slim && <div class="footer-scene"><img src={img(PHOTOS.tokyo, 1672)} srcset={srcset(PHOTOS.tokyo)} sizes="(max-width: 640px) 100vw, 60vw" width="1672" height="941" alt="" loading="lazy" decoding="async" /></div>}
+    {!slim && <div class="container footer-cta">
       <h2>Your day in Japan starts with one message</h2>
       <p>Send us your dates and group size. We reply with availability.</p>
       <dl>
@@ -105,7 +106,7 @@ const org = { '@context': 'https://schema.org', '@type': 'Organization', name: '
         <div><dt>Email</dt><dd><a href={`mailto:${EMAIL}`}>{EMAIL}</a></dd></div>
       </dl>
       <a class="wa-btn" href={waLink(waText)} target="_blank" rel="noopener"><span class="ico" set:html={WA_ICON} />Chat on WhatsApp</a>
-    </div>
+    </div>}
     <div class="footer-bar">
       <div class="container">
         <Logo light />
