@@ -2,10 +2,10 @@
 const { light = false } = Astro.props;
 ---
 <a href="/" class:list={['logo', { light }]} aria-label="Japangrouptours.in home">
-  <img src="/logo/emblem-160.png" alt="" width="54" height="54" />
+  <img src="/logo/emblem.webp" alt="" width="54" height="54" />
   <span class="words">
     <span class="name">Japan Group Tours<span class="tld">.in</span></span>
-    <span class="tag">Curated tours for Indian travelers</span>
+    <span class="tag">Curated tours for Indian travellers</span>
   </span>
 </a>
 
@@ -23,5 +23,11 @@ const { light = false } = Astro.props;
     .logo img { width: 42px; height: 42px; flex-basis: 42px; }
     .name { font-size: 15px; }
     .tag { font-size: 6.8px; }
+  }
+  @media (max-width: 360px) {
+    .logo { gap: 6px; }
+    .logo img { width: 34px; height: 34px; flex-basis: 34px; }
+    .name { font-size: 13px; }
+    .tag { font-size: 6px; }
   }
 </style>

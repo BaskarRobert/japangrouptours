@@ -1,8 +1,8 @@
 ---
-import { img } from '../data/site.js';
+import { img, focus } from '../data/site.js';
 const { guide: g } = Astro.props;
 ---
 <a class="guide" href={`/guides/${g.slug}/`}>
-  <span class="guide-img"><img src={img(g.photo, 700)} alt="" width="380" height="200" loading="lazy" /></span>
+  <span class="guide-img"><img src={img(g.photo, 700)} alt="" style={focus(g.photo)} width="380" height="200" loading="lazy" /></span>
   <h3>{g.title} <span class="arrow" aria-hidden="true">→</span></h3>
 </a>
