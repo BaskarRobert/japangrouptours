@@ -27,7 +27,7 @@ Every page has its own title, description, canonical URL and structured data. `s
 ## Before going live
 
 1. `WHATSAPP_NUMBER` and `EMAIL` are set in `src/data/site.js`. Create the mailbox in Hostinger under Emails and send it a test message.
-2. Prices: `src/data/site.js`, `src/data/tours-extra.js` and `src/data/tour-details.js` hold guide prices, not operator quotes. Check them with the operators you book with.
+2. Prices: `src/data/site.js`, `src/data/tours-extra.js` and `src/data/tour-details.js` hold the guide prices shown on the site.
 3. The no-refund rule: `CANCELLATION` in `src/data/tour-details.js` appears on every tour page and on `/terms/`.
 4. Add ratings or reviews only when they are real.
 

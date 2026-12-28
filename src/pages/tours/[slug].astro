@@ -115,7 +115,7 @@ const pricing = { shared: { adult: price, child: d.childPrice }, private: d.priv
 
         <section id="prices" class="anchor">
           <h2>Prices: shared, private or your own group</h2>
-          <p>Pick the way that suits your party. These are guide prices in Indian rupees. The operator's final price can be higher or lower, and we confirm it on WhatsApp before you pay.</p>
+          <p>Pick the way that suits your party. These are guide prices in Indian rupees. The final price can be higher or lower, and we confirm it on WhatsApp before you pay.</p>
           <div class="price-cards">
             <div class="pcard">
               <div class="pcard-head"><p class="pcard-tag">{BOOKING_TYPES.shared.label}</p>
@@ -369,7 +369,7 @@ const pricing = { shared: { adult: price, child: d.childPrice }, private: d.priv
         sum = g * t.pp!;
         line = `${g} guests × ${inr(t.pp!)} (${t.vehicle})`;
         who = `${g} guests`;
-        amount.textContent = inr(P.group[P.group.length - 1].pp!); basis.textContent = 'per person, your own group'; label = 'own group tour';
+        amount.textContent = inr(P.group[P.group.length - 1].pp!); basis.textContent = 'per person, your own group'; label = 'group tour';
       }
       total.textContent = inr(sum);
       note.textContent = line;

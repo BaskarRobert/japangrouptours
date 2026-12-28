@@ -5,8 +5,7 @@
 // - Shared: per person, joining other travellers. Child = age 3 to 11. Under 3 travel free on a lap.
 // - Private: per vehicle, for your party only. Includes guide, driver, fuel, tolls and parking.
 // - Own group: per person for 10 to 45 guests, with a private coach and guide just for your group.
-// Prices are guide prices in rupees worked out from Japanese yen rates seen in Dec 2026
-// (about ¥1 = ₹0.57). Replace them with your real operator costs and margin.
+// Prices are guide prices in rupees.
 
 export const YEN_TO_INR = 0.571; // 18 Dec 2026 market rate, used only for the "approx ₹" hints
 export const RATE_DATE = 'Dec 2026';
@@ -58,16 +57,16 @@ export const DETAILS = {
     distance: 'About 250 km round trip by road',
     groupSize: 'Up to 24 guests on the shared tour',
     languages: 'English guide · Hindi and Tamil help on WhatsApp',
-    childPrice: 5499,
+    childPrice: 6049,
     private: [
-      { guests: [1, 3], vehicle: 'Toyota Alphard or similar', total: 85999 },
-      { guests: [4, 6], vehicle: 'Alphard or Hiace (6 seats)', total: 99999 },
-      { guests: [7, 9], vehicle: 'Toyota Hiace van', total: 114999 },
+      { guests: [1, 3], vehicle: 'Toyota Alphard or similar', total: 94999 },
+      { guests: [4, 6], vehicle: 'Alphard or Hiace (6 seats)', total: 109999 },
+      { guests: [7, 9], vehicle: 'Toyota Hiace van', total: 126999 },
     ],
     group: [
-      { guests: [10, 19], vehicle: 'Microbus', pp: 10999 },
-      { guests: [20, 29], vehicle: 'Medium coach', pp: 8499 },
-      { guests: [30, 45], vehicle: 'Large coach', pp: 6999 },
+      { guests: [10, 19], vehicle: 'Microbus', pp: 12099 },
+      { guests: [20, 29], vehicle: 'Medium coach', pp: 9349 },
+      { guests: [30, 45], vehicle: 'Large coach', pp: 7699 },
     ],
     payOnDay: [
       ['Lunch at Oshino Hakkai or Hakone', 1500, 2500, 'Rice sets and snacks. Noodle soups usually contain fish stock, so tell us your diet'],
@@ -79,10 +78,10 @@ export const DETAILS = {
     access: 'Mostly flat paths with a few slopes. Suitable for elders who can walk 20 minutes at a time. Tell us about wheelchairs so we can check the vehicle.',
     bestTime: 'November to February has the clearest views of Mt Fuji. Late March to mid April adds cherry blossom.',
     faq: [
-      ['How much does a Mt Fuji day tour from Tokyo cost?', 'The guide price for the shared tour is ₹7,499 per adult and ₹5,499 per child (3 to 11). A private tour for up to 3 guests is ₹85,999 per vehicle, which includes the guide, driver, tolls and parking. Lunch and the optional Lake Ashi cruise are paid on the day.'],
+      ['How much does a Mt Fuji day tour from Tokyo cost?', 'The guide price for the shared tour is ₹8,249 per adult and ₹6,049 per child (3 to 11). A private tour for up to 3 guests is ₹94,999 per vehicle, which includes the guide, driver, tolls and parking. Lunch and the optional Lake Ashi cruise are paid on the day.'],
       ['Does this tour go to the Mt Fuji 5th Station?', 'No. This tour stays around the lakes, where you can see the whole mountain. On a private tour you can ask for the 5th Station, but the road can close for snow or ice, mostly from December to early April.'],
       ['What if Mt Fuji is hidden by clouds?', 'The tour still runs, and we cannot refund a cloudy day. November to February has the clearest skies. Check the forecast a few days ahead and keep Mt Fuji on a flexible day of your trip before you confirm.'],
-      ['Is it better to take a shared or private Mt Fuji tour?', 'Shared is the cheapest way to go at ₹7,499 per adult. A private tour costs more (about ₹17,000 to ₹25,000 per person for 4 to 6 guests) but gives you hotel pick-up, your own car and your own pace, which helps a lot with elders and small children.'],
+      ['Is it better to take a shared or private Mt Fuji tour?', 'Shared is the cheapest way to go at ₹8,249 per adult. A private tour costs more (about ₹18,000 to ₹28,000 per person for 4 to 6 guests) but gives you hotel pick-up, your own car and your own pace, which helps a lot with elders and small children.'],
     ],
   },
   'tokyo-city-tour': {
@@ -94,16 +93,16 @@ export const DETAILS = {
     distance: 'Across central Tokyo by road',
     groupSize: 'Up to 24 guests on the shared tour',
     languages: 'English guide · Hindi and Tamil help on WhatsApp',
-    childPrice: 4499,
+    childPrice: 4949,
     private: [
-      { guests: [1, 3], vehicle: 'Toyota Alphard or similar', total: 74999 },
-      { guests: [4, 6], vehicle: 'Alphard or Hiace (6 seats)', total: 84999 },
-      { guests: [7, 9], vehicle: 'Toyota Hiace van', total: 97999 },
+      { guests: [1, 3], vehicle: 'Toyota Alphard or similar', total: 82999 },
+      { guests: [4, 6], vehicle: 'Alphard or Hiace (6 seats)', total: 93999 },
+      { guests: [7, 9], vehicle: 'Toyota Hiace van', total: 107999 },
     ],
     group: [
-      { guests: [10, 19], vehicle: 'Microbus', pp: 8999 },
-      { guests: [20, 29], vehicle: 'Medium coach', pp: 6999 },
-      { guests: [30, 45], vehicle: 'Large coach', pp: 5499 },
+      { guests: [10, 19], vehicle: 'Microbus', pp: 9899 },
+      { guests: [20, 29], vehicle: 'Medium coach', pp: 7699 },
+      { guests: [30, 45], vehicle: 'Large coach', pp: 6049 },
     ],
     payOnDay: [
       ['Lunch in Asakusa', 1200, 2000, 'Veg and Jain friendly places on request'],
@@ -115,7 +114,7 @@ export const DETAILS = {
     access: 'Pavements are flat and smooth. Stations and Tokyo Tower have lifts. Good for elders and pushchairs.',
     bestTime: 'Any time of year. Late March to early April for cherry blossom, November for autumn colours.',
     faq: [
-      ['How much is a Tokyo city tour for Indian travellers?', 'The guide price for the shared Tokyo city tour is ₹5,999 per adult and ₹4,499 per child. A private tour by car for up to 3 guests is ₹74,999 per vehicle. Lunch and the optional Tokyo Tower ticket are extra.'],
+      ['How much is a Tokyo city tour for Indian travellers?', 'The guide price for the shared Tokyo city tour is ₹6,599 per adult and ₹4,949 per child. A private tour by car for up to 3 guests is ₹82,999 per vehicle. Lunch and the optional Tokyo Tower ticket are extra.'],
       ['Is Tokyo Tower covered for repair work in 2027?', 'It may be, in part. Tokyo Tower has steel painting work planned from January 2027, with no end date announced yet. You may see scaffolding and nets on the outside. We have not seen any notice that the viewing deck will close. If tower photos matter to you, ask us before you book.'],
       ['Can we do the Tokyo tour with elderly parents?', 'Yes. The route is flat and well paved. For elders, a private tour is easier because the car waits near each stop and you can rest whenever you like.'],
     ],
@@ -129,16 +128,16 @@ export const DETAILS = {
     distance: 'Around eastern and southern Kyoto',
     groupSize: 'Up to 24 guests on the shared tour',
     languages: 'English guide · Hindi and Tamil help on WhatsApp',
-    childPrice: 4799,
+    childPrice: 5299,
     private: [
-      { guests: [1, 3], vehicle: 'Toyota Alphard or similar', total: 69999 },
-      { guests: [4, 6], vehicle: 'Alphard or Hiace (6 seats)', total: 79999 },
-      { guests: [7, 9], vehicle: 'Toyota Hiace van', total: 92999 },
+      { guests: [1, 3], vehicle: 'Toyota Alphard or similar', total: 76999 },
+      { guests: [4, 6], vehicle: 'Alphard or Hiace (6 seats)', total: 87999 },
+      { guests: [7, 9], vehicle: 'Toyota Hiace van', total: 101999 },
     ],
     group: [
-      { guests: [10, 19], vehicle: 'Microbus', pp: 8499 },
-      { guests: [20, 29], vehicle: 'Medium coach', pp: 6499 },
-      { guests: [30, 45], vehicle: 'Large coach', pp: 5299 },
+      { guests: [10, 19], vehicle: 'Microbus', pp: 9349 },
+      { guests: [20, 29], vehicle: 'Medium coach', pp: 7149 },
+      { guests: [30, 45], vehicle: 'Large coach', pp: 5849 },
     ],
     payOnDay: [
       ['Kiyomizu-dera entry', 500, 500, 'Adult. Children ¥200'],
@@ -150,7 +149,7 @@ export const DETAILS = {
     access: 'Slopes and steps at Fushimi Inari and Kiyomizu-dera. A private tour can drop elders close to each entrance.',
     bestTime: 'Late March to early April for cherry blossom and mid to late November for autumn leaves. Go early in the day to avoid crowds.',
     faq: [
-      ['How much does a Kyoto day tour cost?', 'The guide price for the shared Kyoto tour is ₹6,499 per adult and ₹4,799 per child. A private tour by car for up to 3 guests is ₹69,999 per vehicle. Kiyomizu-dera entry (¥500) and lunch are paid on the day.'],
+      ['How much does a Kyoto day tour cost?', 'The guide price for the shared Kyoto tour is ₹7,149 per adult and ₹5,299 per child. A private tour by car for up to 3 guests is ₹76,999 per vehicle. Kiyomizu-dera entry (¥500) and lunch are paid on the day.'],
       ['Can I do this Kyoto tour from Osaka?', 'Yes. Kyoto Station is 15 minutes from Osaka by Shinkansen or 30 minutes by JR Special Rapid. A private tour can pick you up from your Osaka hotel.'],
     ],
   },
@@ -163,16 +162,16 @@ export const DETAILS = {
     distance: 'About 80 km round trip by road',
     groupSize: 'Up to 24 guests on the shared tour',
     languages: 'English guide · Hindi and Tamil help on WhatsApp',
-    childPrice: 5199,
+    childPrice: 5699,
     private: [
-      { guests: [1, 3], vehicle: 'Toyota Alphard or similar', total: 77999 },
-      { guests: [4, 6], vehicle: 'Alphard or Hiace (6 seats)', total: 87999 },
-      { guests: [7, 9], vehicle: 'Toyota Hiace van', total: 99999 },
+      { guests: [1, 3], vehicle: 'Toyota Alphard or similar', total: 85999 },
+      { guests: [4, 6], vehicle: 'Alphard or Hiace (6 seats)', total: 96999 },
+      { guests: [7, 9], vehicle: 'Toyota Hiace van', total: 109999 },
     ],
     group: [
-      { guests: [10, 19], vehicle: 'Microbus', pp: 9499 },
-      { guests: [20, 29], vehicle: 'Medium coach', pp: 7499 },
-      { guests: [30, 45], vehicle: 'Large coach', pp: 5999 },
+      { guests: [10, 19], vehicle: 'Microbus', pp: 10449 },
+      { guests: [20, 29], vehicle: 'Medium coach', pp: 8249 },
+      { guests: [30, 45], vehicle: 'Large coach', pp: 6599 },
     ],
     payOnDay: [
       ['Tōdai-ji Great Buddha Hall', 800, 800, 'Adult. Children 6 to 12 ¥400'],
@@ -185,7 +184,7 @@ export const DETAILS = {
     access: 'Mostly flat. The castle grounds have a long walk from the car park. Nara Park paths are gravel in places.',
     bestTime: 'Spring and autumn are the most pleasant. In summer, start early: Nara Park has little shade.',
     faq: [
-      ['How much is an Osaka and Nara day tour?', 'The guide price for the shared tour is ₹6,999 per adult and ₹5,199 per child. A private tour for up to 3 guests is ₹77,999 per vehicle. Tōdai-ji entry (¥800), deer crackers and lunch are paid on the day.'],
+      ['How much is an Osaka and Nara day tour?', 'The guide price for the shared tour is ₹7,699 per adult and ₹5,699 per child. A private tour for up to 3 guests is ₹85,999 per vehicle. Tōdai-ji entry (¥800), deer crackers and lunch are paid on the day.'],
       ['How much time do we get in Nara?', 'About four and a half hours, from 11:30 to about 16:00. That covers lunch, Nara Park and the deer, and Tōdai-ji, before the one-hour drive back to Dotonbori.'],
     ],
   },
