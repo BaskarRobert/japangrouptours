@@ -64,10 +64,12 @@ const jsonld = {
     { '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
   ],
 };
-const adultOpts = Array.from({ length: 20 }, (_, i) => i + 1);
-const kidOpts = Array.from({ length: 11 }, (_, i) => i);
-const privOpts = Array.from({ length: 9 }, (_, i) => i + 1);
-const groupOpts = Array.from({ length: 36 }, (_, i) => i + 10);
+// Guest rows in the booking box: [key, label, hint, start value, lowest, highest]
+const guestRows = {
+  shared: [['adults', 'Adults', 'Age 12 and above', 2, 1, 20], ['children', 'Children', 'Age 3 to 11', 0, 0, 10], ['infants', 'Infants', 'Under 3, free', 0, 0, 5]],
+  private: [['priv', 'Guests', 'Up to 9 people', 4, 1, 9]],
+  group: [['group', 'Group size', '10 to 45 guests', 20, 10, 45]],
+};
 const sections = [['overview', 'Overview'], ['itinerary', 'Itinerary'], ['prices', 'Prices'], ['included', "What's included"], ['meeting', 'Meeting point'], ['know', 'Good to know'], ['faq', 'FAQ']];
 const pricing = { shared: { adult: price, child: d.childPrice }, private: d.private, group: d.group };
 ---
@@ -253,33 +255,49 @@ const pricing = { shared: { adult: price, child: d.childPrice }, private: d.priv
           <label><input type="radio" name="bk-type" value="private" /><span>Private</span></label>
           <label><input type="radio" name="bk-type" value="group" /><span>Group</span></label>
         </div>
-        <div class="from" data-q-from>Guide price from</div>
-        <div class="amount" data-q-amount>{inr(price)}</div>
-        <div class="pp" data-q-basis>per adult, shared tour</div>
-        <div class="quote-fields">
-          <label>Travel date<input type="date" data-q-date /></label>
-          <div class="qf-row" data-panel="shared">
-            <label>Adults <small>12+</small>
-              <select data-q-adults>{adultOpts.map((n) => <option value={n} selected={n === 2}>{n}</option>)}</select>
-            </label>
-            <label>Children <small>3 to 11</small>
-              <select data-q-children>{kidOpts.map((n) => <option value={n}>{n}</option>)}</select>
-            </label>
-            <label>Infants <small>under 3</small>
-              <select data-q-infants>{kidOpts.slice(0, 6).map((n) => <option value={n}>{n}</option>)}</select>
-            </label>
+        <p class="from">Guide price from</p>
+        <p class="bk-price"><span class="amount" data-q-amount>{inr(price)}</span> <span class="pp" data-q-basis>per adult</span></p>
+
+        <div class="bk-fields">
+          <div class="bk-date" data-q-datebox>
+            <button type="button" class="bk-datebtn" data-q-open aria-haspopup="dialog" aria-expanded="false" aria-controls="bk-cal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg>
+              <span class="bk-text"><small>Travel date</small><strong data-q-datetext>Choose a date</strong></span>
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+            <div class="bk-cal" id="bk-cal" role="dialog" aria-label="Choose your travel date" data-q-cal hidden>
+              <div class="bk-calhead">
+                <button type="button" data-q-prev aria-label="Previous month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg></button>
+                <strong data-q-month aria-live="polite"></strong>
+                <button type="button" data-q-next aria-label="Next month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></button>
+              </div>
+              <div class="bk-week" aria-hidden="true">{['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((x) => <span>{x}</span>)}</div>
+              <div class="bk-days" data-q-days></div>
+              <button type="button" class="bk-flex" data-q-any>My dates are flexible</button>
+            </div>
           </div>
-          <label data-panel="private" hidden>Guests (including children)
-            <select data-q-priv>{privOpts.map((n) => <option value={n} selected={n === 4}>{n} {n === 1 ? 'guest' : 'guests'}</option>)}</select>
-          </label>
-          <label data-panel="group" hidden>Group size
-            <select data-q-group>{groupOpts.map((n) => <option value={n} selected={n === 20}>{n} guests</option>)}</select>
-          </label>
+          {Object.entries(guestRows).map(([kind, rows]) => (
+            <div class="bk-panel" data-panel={kind} hidden={kind !== 'shared'}>
+              {rows.map(([key, label, hint, start, min, max]) => (
+                <div class="bk-row" data-step={key} data-min={min} data-max={max}>
+                  <span class="bk-text"><strong id={`bk-${key}`}>{label}</strong><small>{hint}</small></span>
+                  <span class="bk-stepper" role="group" aria-labelledby={`bk-${key}`}>
+                    <button type="button" data-less aria-label={`Fewer: ${label}`} disabled={start === min}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12" /></svg></button>
+                    <input type="text" inputmode="numeric" maxlength="2" autocomplete="off" value={start} aria-labelledby={`bk-${key}`} />
+                    <button type="button" data-more aria-label={`More: ${label}`}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12M12 6v12" /></svg></button>
+                  </span>
+                </div>
+              ))}
+            </div>
+          ))}
         </div>
-        <div class="estimate">Estimated total <output data-q-total>{inr(price * 2)}</output></div>
-        <p class="age-note" data-q-note>2 adults × {inr(price)}</p>
+
+        <div class="bk-total" aria-live="polite">
+          <p><span>Estimated total</span><output data-q-total>{inr(price * 2)}</output></p>
+          <small data-q-note>2 adults × {inr(price)}</small>
+        </div>
         <a class="wa-btn" data-q-wa href={waLink(wa)} target="_blank" rel="noopener"><span class="ico" set:html={WA_ICON} />Get price on WhatsApp</a>
-        <a class="alt" href={`mailto:${EMAIL}?subject=${encodeURIComponent(t.name + ' enquiry')}`}>or email {EMAIL}</a>
+        <a class="alt" href={`mailto:${EMAIL}?subject=${encodeURIComponent(t.name + ' enquiry')}`}>Or email {EMAIL}</a>
         <ul>
           <li>No payment needed to ask</li>
           <li>Final price confirmed before you pay</li>
@@ -312,12 +330,13 @@ const pricing = { shared: { adult: price, child: d.childPrice }, private: d.priv
     const name = box.dataset.name ?? '';
     const phone = box.dataset.wa ?? '';
     const $ = <T extends Element>(s: string) => box.querySelector<T>(s)!;
-    const date = $<HTMLInputElement>('[data-q-date]');
-    const adults = $<HTMLSelectElement>('[data-q-adults]');
-    const children = $<HTMLSelectElement>('[data-q-children]');
-    const infants = $<HTMLSelectElement>('[data-q-infants]');
-    const priv = $<HTMLSelectElement>('[data-q-priv]');
-    const group = $<HTMLSelectElement>('[data-q-group]');
+    const dateBox = $<HTMLElement>('[data-q-datebox]');
+    const dateBtn = $<HTMLButtonElement>('[data-q-open]');
+    const dateText = $<HTMLElement>('[data-q-datetext]');
+    const cal = $<HTMLElement>('[data-q-cal]');
+    const calDays = $<HTMLElement>('[data-q-days]');
+    const calMonth = $<HTMLElement>('[data-q-month]');
+    const calPrev = $<HTMLButtonElement>('[data-q-prev]');
     const total = $<HTMLOutputElement>('[data-q-total]');
     const note = $<HTMLElement>('[data-q-note]');
     const amount = $<HTMLElement>('[data-q-amount]');
@@ -330,55 +349,135 @@ const pricing = { shared: { adult: price, child: d.childPrice }, private: d.priv
     const tierFor = (list: Tier[], n: number) => list.find((t) => n >= t.guests[0] && n <= t.guests[1]) ?? list[list.length - 1];
     const type = () => radios.find((r) => r.checked)?.value ?? 'shared';
 
-    const japanToday = () => new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
-    date.min = japanToday();
+    // Guest counts: minus and plus buttons, or type a number.
+    const rows = Object.fromEntries([...box.querySelectorAll<HTMLElement>('[data-step]')].map((row) => {
+      const input = row.querySelector('input')!;
+      const less = row.querySelector<HTMLButtonElement>('[data-less]')!, more = row.querySelector<HTMLButtonElement>('[data-more]')!;
+      const min = Number(row.dataset.min), max = Number(row.dataset.max);
+      const r = {
+        min, max, value: Number(input.defaultValue),
+        set(v: number) {
+          r.value = Math.min(max, Math.max(min, v));
+          input.value = String(r.value);
+          less.disabled = r.value === min;
+          more.disabled = r.value === max;
+        },
+      };
+      less.addEventListener('click', () => { r.set(r.value - 1); update(); });
+      more.addEventListener('click', () => { r.set(r.value + 1); update(); });
+      input.addEventListener('focus', () => input.select());
+      input.addEventListener('change', () => { r.set(/^\d+$/.test(input.value.trim()) ? Number(input.value) : r.value); update(); });
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') input.blur();
+        if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); r.set(r.value + (e.key === 'ArrowUp' ? 1 : -1)); update(); }
+      });
+      r.set(r.value);
+      return [row.dataset.step, r];
+    }));
+
+    // Travel date, kept as YYYY-MM-DD. Empty means flexible.
+    const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10); // today in Japan
+    let date = '';
+    let flexible = false;
     const q = new URLSearchParams(location.search);
     const qd = q.get('date');
-    if (qd && /^\d{4}-\d{2}-\d{2}$/.test(qd) && qd >= date.min) date.value = qd;
+    if (qd && /^\d{4}-\d{2}-\d{2}$/.test(qd) && qd >= today && !Number.isNaN(Date.parse(qd))) date = qd;
     const n = (k: string, max: number) => { const v = Number(q.get(k)); return Number.isInteger(v) && v >= 0 && v <= max ? v : 0; };
     const qa = n('adults', 45), qc = n('children', 45), qi = n('infants', 45);
     const size = qa + qc + qi;
     if (size > 0) {
-      if (qa >= 1 && qa <= 20 && qc <= 10 && qi <= 5) { adults.value = String(qa); children.value = String(qc); infants.value = String(qi); }
-      if (size <= 9) priv.value = String(size);
-      if (size >= 10) group.value = String(Math.min(size, 45));
+      if (qa >= 1 && qa <= 20 && qc <= 10 && qi <= 5) { rows.adults.set(qa); rows.children.set(qc); rows.infants.set(qi); }
+      if (size <= 9) rows.priv.set(size);
+      if (size >= 10) rows.group.set(size);
     }
     const qt = q.get('type');
     const startType = qt && ['shared', 'private', 'group'].includes(qt) ? qt : size >= 10 ? 'group' : 'shared';
     radios.forEach((r) => (r.checked = r.value === startType));
 
-    const fmt = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+    const say = (d: string, o: Intl.DateTimeFormatOptions) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { ...o, timeZone: 'UTC' });
+    const fmt = (d: string) => say(d, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).replace(',', '').replace('Sept', 'Sep');
+    let view = (date || today).slice(0, 7);
+    const shift = (m: string, by: number) => { const [y, mo] = m.split('-').map(Number); return new Date(Date.UTC(y, mo - 1 + by, 1)).toISOString().slice(0, 7); };
+    const drawCal = () => {
+      calMonth.textContent = say(view + '-01', { month: 'long', year: 'numeric' });
+      calPrev.disabled = view <= today.slice(0, 7);
+      const first = new Date(view + '-01T12:00:00Z');
+      const count = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate();
+      calDays.replaceChildren(...Array.from({ length: count }, (_, i) => {
+        const d = `${view}-${String(i + 1).padStart(2, '0')}`;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = String(i + 1);
+        b.dataset.date = d;
+        b.disabled = d < today;
+        b.setAttribute('aria-label', say(d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
+        b.setAttribute('aria-pressed', String(d === date));
+        if (d === today) b.classList.add('today');
+        if (i === 0) b.style.gridColumnStart = String(((first.getUTCDay() + 6) % 7) + 1);
+        return b;
+      }));
+    };
+    const toggleCal = (open: boolean, refocus = false) => {
+      cal.hidden = !open;
+      dateBox.classList.toggle('open', open);
+      dateBtn.setAttribute('aria-expanded', String(open));
+      if (open) {
+        view = (date || today).slice(0, 7);
+        drawCal();
+        calDays.querySelector<HTMLElement>('[aria-pressed="true"], button:not(:disabled)')?.focus({ preventScroll: true });
+        cal.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      } else if (refocus) dateBtn.focus({ preventScroll: true });
+    };
+    const setDate = (d: string) => { date = d; flexible = !d; toggleCal(false, true); update(); };
+    dateBtn.addEventListener('click', () => toggleCal(cal.hidden));
+    calPrev.addEventListener('click', () => { view = shift(view, -1); drawCal(); });
+    $<HTMLButtonElement>('[data-q-next]').addEventListener('click', () => { view = shift(view, 1); drawCal(); });
+    $<HTMLButtonElement>('[data-q-any]').addEventListener('click', () => setDate(''));
+    calDays.addEventListener('click', (e) => { const d = (e.target as HTMLElement).dataset.date; if (d) setDate(d); });
+    calDays.addEventListener('keydown', (e) => {
+      const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+      const from = (e.target as HTMLElement).dataset.date;
+      if (!step || !from) return;
+      e.preventDefault();
+      const to = new Date(Date.parse(from + 'T12:00:00Z') + step * 864e5).toISOString().slice(0, 10);
+      if (to < today) return;
+      if (to.slice(0, 7) !== view) { view = to.slice(0, 7); drawCal(); }
+      calDays.querySelector<HTMLElement>(`[data-date="${to}"]`)?.focus();
+    });
+    document.addEventListener('click', (e) => { if (!cal.hidden && !e.composedPath().includes(dateBox)) toggleCal(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !cal.hidden) toggleCal(false, true); });
+
     const update = () => {
       const kind = type();
       panels.forEach((p) => (p.hidden = p.dataset.panel !== kind));
       let sum = 0, line = '', who = '', label = '';
       if (kind === 'shared') {
-        const a = Number(adults.value), c = Number(children.value), i = Number(infants.value);
+        const a = rows.adults.value, c = rows.children.value, i = rows.infants.value;
         sum = a * P.shared.adult + c * P.shared.child;
         line = [`${a} ${a === 1 ? 'adult' : 'adults'} × ${inr(P.shared.adult)}`, c && `${c} ${c === 1 ? 'child' : 'children'} × ${inr(P.shared.child)}`, i && `${plural(i, 'infant', 'infants')} free`].filter(Boolean).join(' + ');
         who = [plural(a, 'adult', 'adults'), c && plural(c, 'child', 'children'), i && plural(i, 'infant', 'infants')].filter(Boolean).join(', ');
-        amount.textContent = inr(P.shared.adult); basis.textContent = 'per adult, shared tour'; label = 'shared tour';
+        amount.textContent = inr(P.shared.adult); basis.textContent = 'per adult'; label = 'shared tour';
       } else if (kind === 'private') {
-        const g = Number(priv.value), t = tierFor(P.private, g);
+        const g = rows.priv.value, t = tierFor(P.private, g);
         sum = t.total!;
         line = `${t.vehicle} for ${plural(g, 'guest', 'guests')}, ${inr(Math.round(sum / g))} per person`;
         who = plural(g, 'guest', 'guests');
-        amount.textContent = inr(P.private[0].total!); basis.textContent = `per ${box.dataset.unit ?? 'vehicle'}, private tour`; label = 'private tour';
+        amount.textContent = inr(P.private[0].total!); basis.textContent = `per ${box.dataset.unit ?? 'vehicle'}`; label = 'private tour';
       } else {
-        const g = Number(group.value), t = tierFor(P.group, g);
+        const g = rows.group.value, t = tierFor(P.group, g);
         sum = g * t.pp!;
         line = `${g} guests × ${inr(t.pp!)} (${t.vehicle})`;
         who = `${g} guests`;
-        amount.textContent = inr(P.group[P.group.length - 1].pp!); basis.textContent = 'per person, your own group'; label = 'group tour';
+        amount.textContent = inr(P.group[P.group.length - 1].pp!); basis.textContent = 'per person'; label = 'group tour';
       }
       total.textContent = inr(sum);
       note.textContent = line;
-      const msg = `Hi, I want to book the ${name} as a ${label} for ${who} on ${date.value ? fmt(date.value) : 'a flexible date'}. Estimated total ${inr(sum)}. Please confirm availability, the meeting point, inclusions and meal options.`;
+      dateText.textContent = date ? fmt(date) : flexible ? 'My dates are flexible' : 'Choose a date';
+      dateBox.classList.toggle('filled', !!date || flexible);
+      const msg = `Hi, I want to book the ${name} as a ${label} for ${who} on ${date ? fmt(date) : 'a flexible date'}. Estimated total ${inr(sum)}. Please confirm availability, the meeting point, inclusions and meal options.`;
       wa.href = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
     };
-    box.addEventListener('change', update);
-    date.addEventListener('input', update);
-    wa.addEventListener('click', (e) => { if (!date.reportValidity()) e.preventDefault(); });
+    radios.forEach((x) => x.addEventListener('change', update));
     // Price card buttons pick the tour type and jump to the calculator.
     document.querySelectorAll<HTMLButtonElement>('[data-pick]').forEach((b) => b.addEventListener('click', () => {
       radios.forEach((r) => (r.checked = r.value === b.dataset.pick));

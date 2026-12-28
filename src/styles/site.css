@@ -514,13 +514,6 @@ html.menu-open .wa-float { display: none; }
 .faq summary::after { content: ''; flex: 0 0 9px; height: 9px; margin: 0 4px; border-right: 2px solid var(--blue); border-bottom: 2px solid var(--blue); transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
 .faq details[open] summary::after { transform: translateY(2px) rotate(-135deg); }
 .faq details p { margin: 10px 0 0; font-size: 15.5px; }
-.quote-fields { display: grid; gap: 12px; margin-top: 18px; }
-.quote-fields label { display: grid; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--muted); }
-.quote-fields input, .quote-fields select { font: 500 16px Inter, sans-serif; color: var(--ink); padding: 11px 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; width: 100%; min-height: 46px; }
-.quote-fields input:focus-visible, .quote-fields select:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
-.estimate { display: flex; justify-content: space-between; align-items: baseline; margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); font-size: 14.5px; color: var(--muted); }
-.estimate output { font: 800 22px Poppins, sans-serif; color: var(--ink); }
-.age-note { margin: 8px 0 0; font-size: 13px !important; line-height: 1.5 !important; color: var(--muted) !important; }
 @media (max-width: 640px) {
   .tour-photos { grid-template: auto / minmax(0, 1fr); height: auto; }
   .tour-photos img { height: 240px; }
@@ -657,11 +650,6 @@ html.menu-open .wa-float { display: none; }
 .bk-types span { display: block; text-align: center; padding: 9px 4px; border-radius: 10px; font-size: 14px; font-weight: 600; color: #3B4560; transition: background .2s, color .2s, box-shadow .2s; }
 .bk-types input:checked + span { background: #fff; color: var(--blue); box-shadow: 0 2px 8px rgba(14,22,48,.12); }
 .bk-types input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 1px; }
-.qf-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.qf-row[hidden], .quote-fields [hidden] { display: none; }
-.quote-fields small { font-weight: 400; font-size: 11.5px; display: block; margin-top: -4px; }
-.qf-row label { align-content: start; }
-.book-card .age-note { min-height: 20px; }
 
 .bookbar { display: none; }
 @media (max-width: 960px) {
@@ -1040,3 +1028,61 @@ html.menu-open .wa-float { display: none; }
 .picks span { font-size: 14px; color: var(--muted); }
 @media (max-width: 960px) { .picks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .picks { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
+
+/* ---- Booking box on tour pages: price, travel date, guests, total ---- */
+.bk-types { margin-bottom: 20px; }
+.bk-types span { padding: 10px 4px; font-size: 15px; }
+.has-bookbar .book-card { padding: 24px; }
+.has-bookbar .book-card .from { margin: 0; line-height: 1.4; }
+.bk-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 8px; margin: 2px 0 0; }
+.book-card .bk-price .amount { color: var(--ink); font-size: 34px; line-height: 1.2; margin: 0; }
+.book-card .bk-price .pp { font-size: 15px; }
+.bk-fields { margin-top: 18px; border: 1px solid #D5DCEA; border-radius: 16px; }
+.bk-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; text-align: left; }
+.bk-text strong { font: 600 15.5px/1.35 Inter, sans-serif; color: var(--ink); }
+.bk-text small { font: 400 13px/1.35 Inter, sans-serif; color: var(--muted); }
+.bk-date { position: relative; }
+.bk-datebtn { display: grid; grid-template-columns: 22px minmax(0, 1fr) 18px; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 10px 16px; border: 0; border-radius: 15px 15px 0 0; background: none; cursor: pointer; }
+.bk-datebtn:hover { background: #F7F9FD; }
+.bk-datebtn svg { width: 22px; height: 22px; color: var(--blue); }
+.bk-datebtn .chev { width: 18px; height: 18px; color: var(--muted); transition: transform .2s; }
+.bk-date.open .chev { transform: rotate(180deg); }
+.bk-date:not(.filled) .bk-text strong { color: var(--blue); }
+.bk-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; padding: 10px 16px; border-top: 1px solid var(--line); }
+.bk-stepper { flex: none; display: grid; grid-template-columns: 40px 34px 40px; align-items: center; }
+.bk-stepper button { width: 40px; height: 40px; padding: 0; display: grid; place-items: center; border: 1.5px solid #C9D1DF; border-radius: 50%; background: #fff; color: var(--blue); cursor: pointer; }
+.bk-stepper button:hover:not(:disabled) { border-color: var(--blue); background: #F1F5FF; }
+.bk-stepper button:disabled { color: #B4BDCD; border-color: #E3E8F1; cursor: default; }
+.bk-stepper svg { width: 18px; height: 18px; }
+.bk-stepper input { width: 34px; height: 40px; padding: 0; border: 0; background: none; text-align: center; font: 600 16px/1 Inter, sans-serif; color: var(--ink); border-radius: 8px; }
+.bk-fields button:focus-visible, .bk-stepper input:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+.bk-cal { position: absolute; z-index: 6; left: -1px; right: -1px; top: calc(100% + 6px); padding: 14px; background: #fff; border: 1px solid #D5DCEA; border-radius: 16px; box-shadow: 0 24px 50px -16px rgba(14,22,48,.35); scroll-margin: 90px 0; }
+.bk-calhead { display: grid; grid-template-columns: 40px minmax(0, 1fr) 40px; align-items: center; text-align: center; }
+.bk-calhead strong { font: 700 17px/1.3 Poppins, sans-serif; letter-spacing: -0.01em; }
+.bk-calhead button { width: 40px; height: 40px; padding: 0; display: grid; place-items: center; border: 1px solid #D5DCEA; border-radius: 50%; background: #fff; color: var(--ink); cursor: pointer; }
+.bk-calhead button:hover:not(:disabled) { border-color: var(--blue); color: var(--blue); }
+.bk-calhead button:disabled { opacity: .35; cursor: default; }
+.bk-calhead svg { width: 18px; height: 18px; }
+.bk-week, .bk-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; }
+.bk-week { margin-top: 10px; font-size: 13px; color: var(--muted); }
+.bk-days { margin-top: 6px; row-gap: 2px; }
+.bk-days button { height: 40px; padding: 0; border: 0; border-radius: 12px; background: none; font: 600 15px/1 Inter, sans-serif; color: var(--ink); cursor: pointer; }
+.bk-days button:hover:not(:disabled) { background: #EDF2FC; }
+.bk-days button:disabled { color: #8A94AB; font-weight: 400; cursor: default; }
+.bk-days .today { color: var(--blue); box-shadow: inset 0 0 0 1.5px var(--blue); }
+.bk-days button[aria-pressed="true"], .bk-days button[aria-pressed="true"]:hover { background: var(--blue); color: #fff; }
+.bk-flex { width: 100%; min-height: 42px; margin-top: 10px; border: 0; border-radius: 12px; background: #F1F4FA; font: 600 15px/1 Inter, sans-serif; color: var(--ink); cursor: pointer; }
+.bk-flex:hover { background: #E6ECF8; }
+.bk-total { margin-top: 14px; padding: 14px 17px; border-radius: 16px; background: #EEF3FF; }
+.bk-total p { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 0; font-size: 15px; line-height: 1.4; font-weight: 600; color: var(--ink); }
+.bk-total output { font: 800 24px/1.3 Poppins, sans-serif; letter-spacing: -0.02em; }
+.bk-total small { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.5; color: #4A5573; }
+.has-bookbar .book-card .wa-btn { margin-top: 14px; min-height: 54px; }
+.has-bookbar .book-card ul { margin-top: 16px; padding-top: 16px; gap: 8px; }
+@media (max-width: 640px) {
+  .has-bookbar .book-card { padding: 20px; }
+  .bk-stepper { grid-template-columns: 44px 36px 44px; }
+  .bk-stepper button { width: 44px; height: 44px; }
+  .bk-stepper input { width: 36px; height: 44px; }
+  .bk-days button { height: 44px; }
+}
