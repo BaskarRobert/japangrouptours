@@ -1,44 +1,108 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { CITIES, TOURS, EMAIL, WHATSAPP_NUMBER, waLink, WA_ICON, img, srcset } from '../../data/site.js';
+import { CITIES, TOURS, EMAIL, WHATSAPP_NUMBER, waLink, WA_ICON, img, srcset, focus } from '../../data/site.js';
 const phone = '+' + WHATSAPP_NUMBER.replace(/^(91)(\d{5})(\d{5})$/, '$1 $2 $3').replace(/^(81)(\d{2})(\d{4})(\d{4})$/, '$1 $2 $3 $4');
-const groups = CITIES.map((c) => [c.name, TOURS.filter((t) => t.city === c.name)]);
-const people = [['adults', 'Adults', 2, 1], ['children', 'Children', 0, 0]];
+const steps = ['When', 'Where', 'Who'];
+const days = ['1', '2', '3', '4', '5', '6 or more'];
+// [key, label, hint, start, min]
+const people = [['adults', 'Adults', 'Age 12 and above', 2, 1], ['children', 'Children', 'Age 3 to 11', 0, 0], ['infants', 'Infants', 'Under 3', 0, 0]];
+const foods = ['Vegetarian', 'Jain', 'No egg', 'No beef or pork'];
 const hello = 'Hi Baskar, I would like to ask about a day tour in Japan.';
 ---
-<Base title="Contact Baskar | Japan Group Tours for Indian Travellers" description="Ask about guided day tours in Japan on WhatsApp or email. Send your month and group size, and get seats and a price in rupees." bodyClass="flush slim">
+<Base title="Contact Baskar | Japan Group Tours for Indian Travellers" description="Ask about guided day tours in Japan on WhatsApp or email. Send your travel date, tour days and group size, and get seats and a price in rupees." bodyClass="flush slim">
   <main>
     <section class="night contact-hero">
-      <img src={img('rainbow-bridge', 1600)} srcset={srcset('rainbow-bridge')} sizes="(max-width: 900px) 300vw, 100vw" width="1600" height="1000" alt="" fetchpriority="high" />
+      <img src={img('rainbow-bridge', 1600)} srcset={srcset('rainbow-bridge')} sizes="(max-width: 1000px) 300vw, 100vw" width="1600" height="1000" alt="" fetchpriority="high" />
       <div class="container">
-        <div>
+        <div class="contact-intro">
           <h1>When are you coming?</h1>
           <p>Tell me your plans. I check the seats and send you a price.</p>
           <dl>
             <div><dt>WhatsApp</dt><dd><a href={waLink(hello)} target="_blank" rel="noopener">{phone}</a></dd></div>
-            <div><dt>Email</dt><dd><a data-mail href={`mailto:${EMAIL}?subject=${encodeURIComponent('Japan day tour enquiry')}`}>{EMAIL}</a></dd></div>
+            <div><dt>Email</dt><dd><a href={`mailto:${EMAIL}`}>{EMAIL}</a></dd></div>
           </dl>
         </div>
-        <form class="ask" data-enquiry data-wa={WHATSAPP_NUMBER} data-email={EMAIL}>
-          <label>Tour
-            <select name="tour">
-              <option value="">Help me choose</option>
-              {groups.map(([name, list]) => <optgroup label={name}>{list.map((t) => <option value={t.name}>{t.name}</option>)}</optgroup>)}
-            </select>
-          </label>
-          <label>Travel month
-            <select name="month"><option value="">Not decided yet</option></select>
-          </label>
-          {people.map(([key, label, start, min]) => (
-            <div class="ask-count" data-step={key} data-min={min} role="group" aria-labelledby={`ask-${key}`}>
-              <span id={`ask-${key}`}>{label}</span>
-              <button type="button" data-less aria-label={`Fewer: ${label}`} disabled={start === min}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" /></svg></button>
-              <output aria-live="polite">{start}</output>
-              <button type="button" data-more aria-label={`More: ${label}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12" /></svg></button>
+
+        <form class="ask" data-ask data-wa={WHATSAPP_NUMBER} data-email={EMAIL} aria-label="Ask about a tour">
+          <ol class="ask-steps">
+            {steps.map((s, i) => <li><button type="button" data-goto={i} aria-current={i === 0 ? 'step' : undefined}><span>{i + 1}</span>{s}</button></li>)}
+          </ol>
+
+          <div class="ask-step ask-when" data-panel>
+            <div>
+              <h2 tabindex="-1">Your travel date</h2>
+              <p class="ask-hint" data-date-text aria-live="polite">Pick your first day in Japan</p>
+              <div class="ask-cal">
+                <div class="bk-calhead">
+                  <button type="button" data-prev aria-label="Previous month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg></button>
+                  <strong data-month aria-live="polite"></strong>
+                  <button type="button" data-next aria-label="Next month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></button>
+                </div>
+                <div class="bk-week" aria-hidden="true">{['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((x) => <span>{x}</span>)}</div>
+                <div class="bk-days" data-days></div>
+              </div>
             </div>
-          ))}
-          <a class="night-btn" data-send href={waLink(hello)} target="_blank" rel="noopener"><span set:html={WA_ICON} />Send on WhatsApp</a>
-          <p>Asking is free. Write in English or Tamil.</p>
+            <div>
+              <fieldset class="ask-days">
+                <legend>Days of tours</legend>
+                {days.map((d) => <label class="chip-in"><input type="radio" name="days" value={d} /><span>{d === '6 or more' ? '6+' : d}</span></label>)}
+                <label class="chip-in wide"><input type="radio" name="days" value="Not sure yet" /><span>Not sure yet</span></label>
+              </fieldset>
+              <div class="ask-loose">
+                <p>No exact date?</p>
+                <button type="button" data-any-month aria-pressed="false"></button>
+                <button type="button" data-undecided aria-pressed="false">Not decided yet</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ask-step" data-panel>
+            <h2 tabindex="-1">Where would you like to go?</h2>
+            <p class="ask-hint">Choose one or more. Not sure? Skip this and I will suggest.</p>
+            <div class="ask-cities">
+              {CITIES.map((c) => (
+                <label><input type="checkbox" name="city" value={c.name} /><span><img src={img(c.photo, 480)} style={focus(c.photo)} width="200" height="120" alt="" /><b>{c.name}</b></span></label>
+              ))}
+            </div>
+            {CITIES.map((c) => (
+              <fieldset class="ask-chips" data-tours={c.name} hidden>
+                <legend>Tours in {c.name}</legend>
+                {TOURS.filter((t) => t.city === c.name).map((t) => <label class="chip-in"><input type="checkbox" name="tour" value={t.name} /><span>{t.name}</span></label>)}
+              </fieldset>
+            ))}
+          </div>
+
+          <div class="ask-step" data-panel>
+            <h2 tabindex="-1">Who is coming?</h2>
+            <div class="ask-people">
+              {people.map(([key, label, hint, start, min]) => (
+                <div data-count={key} data-min={min}>
+                  <span class="bk-text"><strong id={`ask-${key}`}>{label}</strong><small>{hint}</small></span>
+                  <span class="bk-stepper" role="group" aria-labelledby={`ask-${key}`}>
+                    <button type="button" data-less aria-label={`Fewer: ${label}`} disabled={start === min}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12" /></svg></button>
+                    <output aria-live="polite">{start}</output>
+                    <button type="button" data-more aria-label={`More: ${label}`}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12M12 6v12" /></svg></button>
+                  </span>
+                </div>
+              ))}
+            </div>
+            <fieldset class="ask-chips">
+              <legend>Food needs</legend>
+              {foods.map((f) => <label class="chip-in"><input type="checkbox" name="food" value={f} /><span>{f}</span></label>)}
+            </fieldset>
+            <div class="ask-two">
+              <label class="ask-field">Your name<input type="text" name="name" autocomplete="name" maxlength="60" /></label>
+              <label class="ask-field">Hotel or area in Japan<input type="text" name="hotel" autocomplete="off" maxlength="80" placeholder="If you know it" /></label>
+            </div>
+            <label class="ask-field">Anything else?<textarea name="note" rows="2" maxlength="500" placeholder="For example, parents who cannot climb steps"></textarea></label>
+          </div>
+
+          <div class="ask-foot">
+            <button type="button" class="ask-back" data-back hidden>Back</button>
+            <button type="button" class="ask-next" data-continue>Continue</button>
+            <a class="night-btn" data-send href={waLink(hello)} target="_blank" rel="noopener" hidden><span set:html={WA_ICON} />Send on WhatsApp</a>
+          </div>
+          <p class="ask-end" data-end hidden>You can read the message before you send it. Or <a data-mail href={`mailto:${EMAIL}`}>send it by email</a>.</p>
         </form>
       </div>
     </section>
@@ -46,39 +110,126 @@ const hello = 'Hi Baskar, I would like to ask about a day tour in Japan.';
 </Base>
 
 <script>
-  // Builds the WhatsApp or email message from the choices. Nothing is sent or stored by the website.
-  const form = document.querySelector<HTMLFormElement>('[data-enquiry]');
+  // Three short steps that write one WhatsApp or email message. Nothing is sent or stored by the website.
+  const form = document.querySelector<HTMLFormElement>('[data-ask]');
   if (form) {
-    const send = form.querySelector<HTMLAnchorElement>('[data-send]')!;
-    const mail = document.querySelector<HTMLAnchorElement>('[data-mail]')!;
-    const month = form.querySelector<HTMLSelectElement>('[name="month"]')!;
-    const now = new Date();
-    for (let i = 0; i < 14; i++) {
-      const text = new Date(now.getFullYear(), now.getMonth() + i, 1).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
-      month.add(new Option(text, text));
-    }
-    const count: Record<string, number> = {};
+    const $ = <T extends HTMLElement>(s: string) => form.querySelector<T>(s)!;
+    const all = <T extends HTMLElement>(s: string) => [...form.querySelectorAll<T>(s)];
+    const send = $<HTMLAnchorElement>('[data-send]'), mail = $<HTMLAnchorElement>('[data-mail]');
+
+    // Steps
+    const panels = all('[data-panel]'), tabs = all('[data-goto]');
+    let step = 0;
+    const go = (to: number, focus = true) => {
+      step = to;
+      const last = to === panels.length - 1;
+      panels.forEach((p, i) => (p.hidden = i !== to));
+      tabs.forEach((t, i) => { t.toggleAttribute('data-done', i < to); if (i === to) t.setAttribute('aria-current', 'step'); else t.removeAttribute('aria-current'); });
+      $('[data-back]').hidden = to === 0;
+      $('[data-continue]').hidden = last;
+      send.hidden = !last;
+      $('[data-end]').hidden = !last;
+      if (focus) {
+        panels[to].querySelector<HTMLElement>('h2')!.focus({ preventScroll: true });
+        if (form.getBoundingClientRect().top < 0) form.scrollIntoView({ block: 'start' });
+      }
+    };
+    tabs.forEach((t, i) => t.addEventListener('click', () => go(i)));
+    $('[data-back]').addEventListener('click', () => go(step - 1));
+    $('[data-continue]').addEventListener('click', () => go(step + 1));
+    form.addEventListener('submit', (e) => e.preventDefault());
+
+    // Travel date: an exact day (YYYY-MM-DD), a month (YYYY-MM), 'open' or not chosen.
+    const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10); // today in Japan
+    const grid = $('[data-days]'), prev = $<HTMLButtonElement>('[data-prev]'), anyMonth = $('[data-any-month]'), undecided = $('[data-undecided]');
+    let when = '';
+    let view = today.slice(0, 7);
+    const say = (d: string, o: Intl.DateTimeFormatOptions) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { ...o, timeZone: 'UTC' });
+    const monthName = (m: string) => say(m + '-01', { month: 'long', year: 'numeric' });
+    const shift = (m: string, by: number) => { const [y, mo] = m.split('-').map(Number); return new Date(Date.UTC(y, mo - 1 + by, 1)).toISOString().slice(0, 7); };
+    const whenText = () => when === 'open' ? 'Not decided yet' : when.length === 7 ? `Any day in ${monthName(when)}` : when ? say(when, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).replace(',', '').replace('Sept', 'Sep') : '';
+    const draw = () => {
+      $('[data-month]').textContent = monthName(view);
+      prev.disabled = view <= today.slice(0, 7);
+      anyMonth.textContent = `Any day in ${say(view + '-01', { month: 'long' })}`;
+      anyMonth.setAttribute('aria-pressed', String(when === view));
+      undecided.setAttribute('aria-pressed', String(when === 'open'));
+      $('[data-date-text]').textContent = whenText() || 'Pick your first day in Japan';
+      $('[data-date-text]').classList.toggle('set', !!when);
+      const first = new Date(view + '-01T12:00:00Z');
+      const count = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate();
+      grid.replaceChildren(...Array.from({ length: count }, (_, i) => {
+        const d = `${view}-${String(i + 1).padStart(2, '0')}`;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = String(i + 1);
+        b.dataset.date = d;
+        b.disabled = d < today;
+        b.setAttribute('aria-label', say(d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
+        b.setAttribute('aria-pressed', String(d === when));
+        if (d === today) b.classList.add('today');
+        if (i === 0) b.style.gridColumnStart = String(((first.getUTCDay() + 6) % 7) + 1);
+        return b;
+      }));
+    };
+    const pick = (value: string) => { when = when === value ? '' : value; draw(); update(); };
+    prev.addEventListener('click', () => { view = shift(view, -1); draw(); });
+    $('[data-next]').addEventListener('click', () => { view = shift(view, 1); draw(); });
+    anyMonth.addEventListener('click', () => pick(view));
+    undecided.addEventListener('click', () => pick('open'));
+    const focusDay = (d: string) => grid.querySelector<HTMLElement>(`[data-date="${d}"]`)?.focus();
+    grid.addEventListener('click', (e) => { const d = (e.target as HTMLElement).dataset.date; if (d) { pick(d); focusDay(d); } });
+    grid.addEventListener('keydown', (e) => {
+      const by = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+      const from = (e.target as HTMLElement).dataset.date;
+      if (!by || !from) return;
+      e.preventDefault();
+      const to = new Date(Date.parse(from + 'T12:00:00Z') + by * 864e5).toISOString().slice(0, 10);
+      if (to < today) return;
+      if (to.slice(0, 7) !== view) { view = to.slice(0, 7); draw(); }
+      focusDay(to);
+    });
+
+    // Guests
+    const guests: Record<string, number> = {};
+    all('[data-count]').forEach((row) => {
+      const key = row.dataset.count!, min = Number(row.dataset.min), out = row.querySelector('output')!;
+      const less = row.querySelector<HTMLButtonElement>('[data-less]')!, more = row.querySelector<HTMLButtonElement>('[data-more]')!;
+      const set = (v: number) => { guests[key] = v; out.textContent = String(v); less.disabled = v <= min; more.disabled = v >= 45; };
+      set(Number(out.textContent));
+      less.addEventListener('click', () => { set(guests[key] - 1); update(); });
+      more.addEventListener('click', () => { set(guests[key] + 1); update(); });
+    });
+
     const update = () => {
       const data = new FormData(form);
-      const kids = count.children ? `, ${count.children} ${count.children === 1 ? 'child' : 'children'}` : '';
-      const text = [
-        data.get('tour') ? `Hi Baskar, I would like to ask about the ${data.get('tour')} tour.` : 'Hi Baskar, please help me choose a day tour in Japan.',
-        `Travel month: ${data.get('month') || 'not decided yet'}`,
-        `Guests: ${count.adults} ${count.adults === 1 ? 'adult' : 'adults'}${kids}`,
-      ].join('\n');
-      send.href = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text)}`;
-      mail.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('Japan day tour enquiry')}&body=${encodeURIComponent(text)}`;
+      const text = (k: string) => String(data.get(k) ?? '').trim();
+      const cities = data.getAll('city').map(String);
+      // Tours of a city that is no longer chosen are left out.
+      all('[data-tours]').forEach((f) => {
+        f.hidden = !cities.includes(f.dataset.tours!);
+        if (f.hidden) f.querySelectorAll('input').forEach((i) => (i.checked = false));
+      });
+      const tours = new FormData(form).getAll('tour');
+      const n = (key: string, one: string, many: string) => guests[key] ? `${guests[key]} ${guests[key] === 1 ? one : many}` : '';
+      const lines = [
+        ['Name', text('name')],
+        ['Travel date', whenText() || 'Not decided yet'],
+        ['Days of tours', text('days') || 'Not sure yet'],
+        ['Places', cities.join(', ') || 'Please suggest'],
+        ['Tours', tours.join(', ')],
+        ['Guests', [n('adults', 'adult', 'adults'), n('children', 'child (3 to 11)', 'children (3 to 11)'), n('infants', 'infant', 'infants')].filter(Boolean).join(', ')],
+        ['Food', data.getAll('food').join(', ')],
+        ['Hotel or area', text('hotel')],
+        ['Note', text('note')],
+      ].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`);
+      const message = ['Hi Baskar, I would like to ask about day tours in Japan.', '', ...lines].join('\n');
+      send.href = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(message)}`;
+      mail.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('Japan day tour enquiry')}&body=${encodeURIComponent(message.replace(/\n/g, '\r\n'))}`;
     };
-    form.querySelectorAll<HTMLElement>('[data-step]').forEach((row) => {
-      const key = row.dataset.step!, min = Number(row.dataset.min), out = row.querySelector('output')!;
-      const less = row.querySelector<HTMLButtonElement>('[data-less]')!, more = row.querySelector<HTMLButtonElement>('[data-more]')!;
-      const set = (v: number) => { count[key] = v; out.textContent = String(v); less.disabled = v <= min; more.disabled = v >= 45; };
-      set(Number(out.textContent));
-      less.addEventListener('click', () => { set(count[key] - 1); update(); });
-      more.addEventListener('click', () => { set(count[key] + 1); update(); });
-    });
     form.addEventListener('input', update);
-    form.addEventListener('submit', (e) => e.preventDefault());
+    draw();
     update();
+    go(0, false);
   }
 </script>
