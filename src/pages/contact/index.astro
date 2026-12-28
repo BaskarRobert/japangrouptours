@@ -29,7 +29,7 @@ const hello = 'Hi Baskar, I would like to ask about a day tour in Japan.';
           </ol>
 
           <div class="ask-step ask-when" data-panel>
-            <div>
+            <div data-screen="0">
               <h2 tabindex="-1">Your travel date</h2>
               <p class="ask-hint" data-date-text aria-live="polite">Pick your first day in Japan</p>
               <div class="ask-cal">
@@ -43,12 +43,12 @@ const hello = 'Hi Baskar, I would like to ask about a day tour in Japan.';
               </div>
             </div>
             <div>
-              <fieldset class="ask-days">
-                <legend>Days of tours</legend>
+              <fieldset class="ask-days" data-screen="1">
+                <legend tabindex="-1">Days of tours</legend>
                 {days.map((d) => <label class="chip-in"><input type="radio" name="days" value={d} /><span>{d === '6 or more' ? '6+' : d}</span></label>)}
                 <label class="chip-in wide"><input type="radio" name="days" value="Not sure yet" /><span>Not sure yet</span></label>
               </fieldset>
-              <div class="ask-loose">
+              <div class="ask-loose" data-screen="0">
                 <p>No exact date?</p>
                 <button type="button" data-any-month aria-pressed="false"></button>
                 <button type="button" data-undecided aria-pressed="false">Not decided yet</button>
@@ -57,22 +57,29 @@ const hello = 'Hi Baskar, I would like to ask about a day tour in Japan.';
           </div>
 
           <div class="ask-step" data-panel>
+            <div data-screen="2">
             <h2 tabindex="-1">Where would you like to go?</h2>
-            <p class="ask-hint">Choose one or more. Not sure? Skip this and I will suggest.</p>
+            <p class="ask-hint">Choose one or more. Not sure? Just continue.</p>
             <div class="ask-cities">
               {CITIES.map((c) => (
                 <label><input type="checkbox" name="city" value={c.name} /><span><img src={img(c.photo, 480)} style={focus(c.photo)} width="200" height="120" alt="" /><b>{c.name}</b></span></label>
               ))}
             </div>
+            </div>
+            <div class="ask-tours" data-screen="3">
+            <h2 class="phone-only" tabindex="-1">Any tours you like?</h2>
+            <p class="ask-hint phone-only">Choose as many as you want, or skip this.</p>
             {CITIES.map((c) => (
               <fieldset class="ask-chips" data-tours={c.name} hidden>
                 <legend>Tours in {c.name}</legend>
                 {TOURS.filter((t) => t.city === c.name).map((t) => <label class="chip-in"><input type="checkbox" name="tour" value={t.name} /><span>{t.name}</span></label>)}
               </fieldset>
             ))}
+            </div>
           </div>
 
           <div class="ask-step" data-panel>
+            <div data-screen="4">
             <h2 tabindex="-1">Who is coming?</h2>
             <div class="ask-people">
               {people.map(([key, label, hint, start, min]) => (
@@ -90,11 +97,16 @@ const hello = 'Hi Baskar, I would like to ask about a day tour in Japan.';
               <legend>Food needs</legend>
               {foods.map((f) => <label class="chip-in"><input type="checkbox" name="food" value={f} /><span>{f}</span></label>)}
             </fieldset>
+            </div>
+            <div data-screen="5">
+            <h2 class="phone-only" tabindex="-1">Last step: your details</h2>
+            <p class="ask-hint phone-only">You can leave these empty.</p>
             <div class="ask-two">
               <label class="ask-field">Your name<input type="text" name="name" autocomplete="name" maxlength="60" /></label>
               <label class="ask-field">Hotel or area in Japan<input type="text" name="hotel" autocomplete="off" maxlength="80" placeholder="If you know it" /></label>
             </div>
             <label class="ask-field">Anything else?<textarea name="note" rows="2" maxlength="500" placeholder="For example, parents who cannot climb steps"></textarea></label>
+            </div>
           </div>
 
           <div class="ask-foot">
@@ -117,26 +129,40 @@ const hello = 'Hi Baskar, I would like to ask about a day tour in Japan.';
     const all = <T extends HTMLElement>(s: string) => [...form.querySelectorAll<T>(s)];
     const send = $<HTMLAnchorElement>('[data-send]'), mail = $<HTMLAnchorElement>('[data-mail]');
 
-    // Steps
+    // Steps. Computers show three panels. Phones show one question at a time, so each panel is split into screens.
+    const phone = window.matchMedia('(max-width: 640px)');
+    const screens = all('[data-screen]');
+    const panelOf = [0, 0, 1, 1, 2, 2]; // the panel of each screen
     const panels = all('[data-panel]'), tabs = all('[data-goto]');
-    let step = 0;
+    let step = 0; // a screen number, also on computers
+    const skip = (n: number) => n === 3 && !form.querySelector('[name="city"]:checked'); // no city, so no tours to show
+    const move = (by: number) => {
+      let to = step + by;
+      if (phone.matches) { if (skip(to)) to += by; } else to = (panelOf[step] + by) * 2;
+      go(to);
+    };
     const go = (to: number, focus = true) => {
       step = to;
-      const last = to === panels.length - 1;
-      panels.forEach((p, i) => (p.hidden = i !== to));
-      tabs.forEach((t, i) => { t.toggleAttribute('data-done', i < to); if (i === to) t.setAttribute('aria-current', 'step'); else t.removeAttribute('aria-current'); });
-      $('[data-back]').hidden = to === 0;
+      const at = panelOf[to];
+      const last = phone.matches ? to === panelOf.length - 1 : at === panels.length - 1;
+      panels.forEach((p, i) => (p.hidden = i !== at));
+      screens.forEach((s) => s.classList.toggle('off', phone.matches && Number(s.dataset.screen) !== to));
+      form.closest('section')!.classList.toggle('started', to > 0);
+      tabs.forEach((t, i) => { t.toggleAttribute('data-done', i < at); if (i === at) t.setAttribute('aria-current', 'step'); else t.removeAttribute('aria-current'); });
+      $('[data-back]').hidden = phone.matches ? to === 0 : at === 0;
       $('[data-continue]').hidden = last;
       send.hidden = !last;
       $('[data-end]').hidden = !last;
       if (focus) {
-        panels[to].querySelector<HTMLElement>('h2')!.focus({ preventScroll: true });
-        if (form.getBoundingClientRect().top < 0) form.scrollIntoView({ block: 'start' });
+        [...panels[at].querySelectorAll<HTMLElement>('[tabindex="-1"]')].find((h) => h.offsetParent)?.focus({ preventScroll: true });
+        if (phone.matches) window.scrollTo(0, 0);
+        else if (form.getBoundingClientRect().top < 0) form.scrollIntoView({ block: 'start' });
       }
     };
-    tabs.forEach((t, i) => t.addEventListener('click', () => go(i)));
-    $('[data-back]').addEventListener('click', () => go(step - 1));
-    $('[data-continue]').addEventListener('click', () => go(step + 1));
+    tabs.forEach((t, i) => t.addEventListener('click', () => go(i * 2)));
+    phone.addEventListener('change', () => go(step, false));
+    $('[data-back]').addEventListener('click', () => move(-1));
+    $('[data-continue]').addEventListener('click', () => move(1));
     form.addEventListener('submit', (e) => e.preventDefault());
 
     // Travel date: an exact day (YYYY-MM-DD), a month (YYYY-MM), 'open' or not chosen.
