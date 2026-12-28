@@ -1,43 +1,131 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
-import { EMAIL, WHATSAPP_NUMBER, waLink, WA_ICON } from '../../data/site.js';
+import { CITIES, TOURS, EMAIL, WHATSAPP_NUMBER, waLink, WA_ICON } from '../../data/site.js';
 const phone = '+' + WHATSAPP_NUMBER.replace(/^(91)(\d{5})(\d{5})$/, '$1 $2 $3').replace(/^(81)(\d{2})(\d{4})(\d{4})$/, '$1 $2 $3 $4');
+const groups = CITIES.map((c) => [c.name, TOURS.filter((t) => t.city === c.name)]);
+const people = [['adults', 'Adults', 'Age 12 and above', 2, 1], ['children', 'Children', 'Under 12', 0, 0]];
+const foods = ['Vegetarian', 'Jain', 'No egg', 'No beef or pork'];
+const hello = 'Hi, I would like to ask about a day tour in Japan.';
+const faq = [
+  ['Does it cost anything to ask?', 'No. Asking for seats and prices is free, and your enquiry does not commit you to anything.'],
+  ['How do I pay?', 'Not on this website. We send you the final price and the way to pay on WhatsApp, and you pay only after you agree to the details.'],
+  ['Is it expensive to message a Japan number?', 'No. A WhatsApp message to our Japan number uses only your internet data, the same as a message to a friend in India.'],
+  ['Should I get my visa first?', 'You can ask us at any time. Confirm your booking after your visa arrives, because payments are not refunded after confirmation.'],
+];
 ---
-<Base title="Contact Us | Japan Group Tours for Indian Travellers" description="Contact Japan Group Tours on WhatsApp or email to book shared day tours in Japan.">
-  <main>
-    <PageHead crumbs={[]} title="Contact us" lead="The fastest way to reach us is WhatsApp. Tell us your travel dates, group size and the tours you like." />
-    <section class="container page-end">
-      <div class="contact-grid">
-        <div class="contact-card">
-          <span class="icon" style="color:var(--green);background:#E3F5E8" set:html={WA_ICON} />
-          <h2>WhatsApp</h2>
-          <p>Best for availability, prices and bookings. Our number is <strong class="nowrap">{phone}</strong>. It is a Japan number, but a WhatsApp message from India only uses your internet data.</p>
-          <a class="wa-btn" href={waLink('Hi, I want to book Japan day tours. My dates are: ')} target="_blank" rel="noopener"><span class="ico" set:html={WA_ICON} />Chat on WhatsApp</a>
+<Base title="Contact Us | Japan Group Tours for Indian Travellers" description="Ask about day tours in Japan on WhatsApp or email. Send your dates, group size and food needs, and get seats and a price in rupees.">
+  <main class="contact-page">
+    <PageHead crumb="Contact" title="Tell us about your trip" lead="Send your dates and group size. We check the seats and reply with your price. Asking is free." />
+
+    <section class="container ct-grid" aria-label="Contact">
+      <form class="ct-form" data-enquiry data-wa={WHATSAPP_NUMBER} data-email={EMAIL}>
+        <h2>Write your message in a minute</h2>
+        <div class="ct-two">
+          <label class="ct-field">Tour
+            <select name="tour">
+              <option value="">Help me choose</option>
+              {groups.map(([name, list]) => <optgroup label={name}>{list.map((t) => <option value={t.name}>{t.name}</option>)}</optgroup>)}
+            </select>
+          </label>
+          <label class="ct-field">Travel month
+            <select name="month"><option value="">Not decided yet</option></select>
+          </label>
         </div>
-        <div class="contact-card">
-          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg></span>
-          <h2>Email</h2>
-          <p>Best for group bookings, documents and longer questions.</p>
-          <a class="link" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+        <div class="ct-two">
+          {people.map(([key, label, hint, start, min]) => (
+            <div class="ct-count" data-step={key} data-min={min}>
+              <span class="bk-text"><strong id={`ct-${key}`}>{label}</strong><small>{hint}</small></span>
+              <span class="bk-stepper" role="group" aria-labelledby={`ct-${key}`}>
+                <button type="button" data-less aria-label={`Fewer: ${label}`} disabled={start === min}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12" /></svg></button>
+                <output aria-live="polite">{start}</output>
+                <button type="button" data-more aria-label={`More: ${label}`}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12M12 6v12" /></svg></button>
+              </span>
+            </div>
+          ))}
         </div>
-        <div class="contact-card">
-          <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg></span>
-          <h2>When we reply</h2>
-          <p>We reply as soon as we can. Japan is 3 hours 30 minutes ahead of India, so a message sent late in the evening may be answered the next morning.</p>
-          <a class="link" href="/#faq">Read common questions</a>
+        <fieldset class="ct-food">
+          <legend>Food needs</legend>
+          {foods.map((f) => <label><input type="checkbox" name="food" value={f} /><span>{f}</span></label>)}
+        </fieldset>
+        <label class="ct-field">Anything else we should know?
+          <textarea name="note" rows="3" maxlength="500" placeholder="For example: exact dates, hotel area, or parents who cannot climb steps"></textarea>
+        </label>
+        <div class="ct-send">
+          <a class="wa-btn" data-send href={waLink(hello)} target="_blank" rel="noopener"><span class="ico" set:html={WA_ICON} />Send on WhatsApp</a>
+          <a class="ct-mail" data-mail href={`mailto:${EMAIL}?subject=${encodeURIComponent('Japan day tour enquiry')}`}>Send by email</a>
         </div>
-      </div>
-      <div class="contact-tips">
-        <h2>What to put in your message</h2>
-        <ul class="ticks">
-          <li>The tour or city you want, and your travel date (or the week, if you are flexible)</li>
-          <li>How many adults and children, with the children's ages</li>
-          <li>Food needs: vegetarian, Jain, no egg, no onion or garlic</li>
-          <li>Your hotel area, if you want a private or group tour with pick-up</li>
-          <li>Anyone who finds long walks or steps difficult</li>
+        <p class="ct-hint">WhatsApp or your email app opens with the message ready. You can read it before you send it.</p>
+      </form>
+
+      <aside class="ct-side" aria-label="Contact details">
+        <h2>Contact us directly</h2>
+        <ul class="ct-lines">
+          <li><span class="ab-ico green" set:html={WA_ICON} /><div><small>WhatsApp</small><a href={waLink(hello)} target="_blank" rel="noopener">{phone}</a></div></li>
+          <li><span class="ab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg></span><div><small>Email</small><a href={`mailto:${EMAIL}`}>{EMAIL}</a></div></li>
         </ul>
-      </div>
+        <a class="wa-btn ct-open" href={waLink(hello)} target="_blank" rel="noopener"><span class="ico" set:html={WA_ICON} />Open WhatsApp chat</a>
+        <div class="ct-clock">
+          <dl>
+            <div><dt>India</dt><dd data-clock="Asia/Kolkata">12:00 pm</dd></div>
+            <div><dt>Japan</dt><dd data-clock="Asia/Tokyo">3:30 pm</dd></div>
+          </dl>
+          <p>Japan is 3 hours 30 minutes ahead of India. Message us at any hour. If it is late night in Japan, our answer may come the next morning.</p>
+        </div>
+        <h3>We can help you in</h3>
+        <p class="ct-lang"><span>English</span><span>Hindi</span><span>Tamil</span></p>
+      </aside>
+    </section>
+
+    <section class="container ab-section page-end">
+      <h2 class="section-title">Good to know before you write</h2>
+      <dl class="ct-faq">{faq.map(([q, a]) => <div><dt>{q}</dt><dd>{a}</dd></div>)}</dl>
     </section>
   </main>
 </Base>
+
+<script>
+  // Builds the WhatsApp or email message from the choices. Nothing is sent or stored by the website.
+  const form = document.querySelector<HTMLFormElement>('[data-enquiry]');
+  if (form) {
+    const send = form.querySelector<HTMLAnchorElement>('[data-send]')!;
+    const mail = form.querySelector<HTMLAnchorElement>('[data-mail]')!;
+    const month = form.querySelector<HTMLSelectElement>('[name="month"]')!;
+    const now = new Date();
+    for (let i = 0; i < 14; i++) {
+      const text = new Date(now.getFullYear(), now.getMonth() + i, 1).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+      month.add(new Option(text, text));
+    }
+    const count: Record<string, number> = {};
+    const update = () => {
+      const data = new FormData(form);
+      const food = data.getAll('food').join(', ');
+      const note = String(data.get('note') ?? '').trim();
+      const kids = count.children ? `, ${count.children} ${count.children === 1 ? 'child' : 'children'}` : '';
+      const text = [
+        data.get('tour') ? `Hi, I would like to ask about the ${data.get('tour')} tour.` : 'Hi, please help me choose a day tour in Japan.',
+        `Travel month: ${data.get('month') || 'not decided yet'}`,
+        `Guests: ${count.adults} ${count.adults === 1 ? 'adult' : 'adults'}${kids}`,
+        food && `Food: ${food}`,
+        note && `Note: ${note}`,
+      ].filter(Boolean).join('\n');
+      send.href = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text)}`;
+      mail.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('Japan day tour enquiry')}&body=${encodeURIComponent(text)}`;
+    };
+    form.querySelectorAll<HTMLElement>('[data-step]').forEach((row) => {
+      const key = row.dataset.step!, min = Number(row.dataset.min), out = row.querySelector('output')!;
+      const less = row.querySelector<HTMLButtonElement>('[data-less]')!, more = row.querySelector<HTMLButtonElement>('[data-more]')!;
+      const set = (v: number) => { count[key] = v; out.textContent = String(v); less.disabled = v <= min; more.disabled = v >= 45; };
+      set(Number(out.textContent));
+      less.addEventListener('click', () => { set(count[key] - 1); update(); });
+      more.addEventListener('click', () => { set(count[key] + 1); update(); });
+    });
+    form.addEventListener('input', update);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    update();
+  }
+  const clocks = document.querySelectorAll<HTMLElement>('[data-clock]');
+  const tick = () => clocks.forEach((c) => (c.textContent = new Date().toLocaleTimeString('en-IN', { timeZone: c.dataset.clock, hour: 'numeric', minute: '2-digit', hour12: true })));
+  tick();
+  setInterval(tick, 15000);
+</script>

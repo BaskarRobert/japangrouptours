@@ -63,7 +63,7 @@ Plan lunch before you leave the hotel on days 3 and 4, because choices are fewer
 
 - **5 nights:** 3 in Tokyo with a Mt Fuji day, then 2 in Kyoto
 - **10 nights:** add [Nikko](/tours/nikko-day-tour/), [Hiroshima and Miyajima](/tours/hiroshima-miyajima-day-tour/) and a free day in Tokyo
-- **12 nights or more:** add the old villages of Shirakawa-go and Takayama in the mountains, or fly north to Sapporo. We do not run tours there yet, so you would plan those days yourself
+- **12 nights or more:** add the old villages of Shirakawa-go and Takayama in the mountains, or fly north to Sapporo. We do not offer tours there yet, so you would plan those days yourself
 
 ## What it costs
 
