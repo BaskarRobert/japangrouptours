@@ -9,28 +9,34 @@ export function getStaticPaths() {
 const { c } = Astro.props;
 const tours = TOURS.filter((t) => t.city === c.name || t.alsoCity === c.name);
 const others = CITIES.filter((x) => x.slug !== c.slug);
+const hero = c.hero || c.banner;
 ---
-<Base waText={`Hi, I want to visit ${c.name}. My dates are: `} title={`${c.name} Day Tours for Indian Travellers | Japangrouptours.in`} description={`${c.intro.split('.')[0]}. Top sights in ${c.name} and guided day tours with guide prices in rupees.`} image={ogImg(c.banner)} preload={{ href: img(c.banner, 1400), srcset: srcset(c.banner), sizes: '(max-width: 1160px) 100vw, 1112px' }}>
+<Base waText={`Hi, I want to visit ${c.name}. My dates are: `} title={`${c.name} Day Tours for Indian Travellers | Japangrouptours.in`} description={`${c.intro.split('.')[0]}. Top sights in ${c.name} and guided day tours with guide prices in rupees.`} image={ogImg(c.banner)} preload={{ href: img(hero, 1400), srcset: srcset(hero), sizes: '(max-width: 1160px) 100vw, 1112px' }}>
   <main>
     <PageHead crumbs={[['Destinations', '/destinations/']]} title={`${c.name} day tours`} lead={c.intro}>
-      <div class="banner"><img src={img(c.banner, 1400)} srcset={srcset(c.banner)} sizes="(max-width: 1160px) 100vw, 1112px" style={focus(c.banner)} alt={c.name} width="1160" height="420" fetchpriority="high" /></div>
+      <div class="banner"><img src={img(hero, 1400)} srcset={srcset(hero)} sizes="(max-width: 1160px) 100vw, 1112px" style={focus(hero)} alt={c.name} width="1160" height="420" fetchpriority="high" /></div>
     </PageHead>
 
-    <div class="container detail">
-      <article>
-        <h2>Top things to see in {c.name}</h2>
-        <ul class="ticks">{c.sights.map((s) => <li>{s}</li>)}</ul>
-      </article>
-      <aside class="book-card">
-        <p class="from">Best for</p>
-        <p style="font:700 20px/1.35 Poppins,sans-serif;margin:6px 0 0">{c.bestFor}</p>
-        <ul>
-          <li>Shared, private and group tours</li>
-          <li>Prices in rupees</li>
-          <li>Booking on WhatsApp</li>
-        </ul>
-      </aside>
-    </div>
+    <section class="container" aria-label="Quick facts">
+      <dl class="dfacts">
+        {[['How long', c.facts.stay], ['Getting there', c.facts.reach], ['Best months', c.facts.months], ['Veg food', c.facts.veg]].map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+    </section>
+
+    <section class="container section">
+      <h2 class="section-title">What to see {c.slug === "mt-fuji" ? "around" : "in"} {c.name}</h2>
+      <ul class={`sights n${c.sights.length}`}>
+        {c.sights.map((s) => (
+          <li>
+            <img src={img(s.photo, 700)} style={focus(s.photo)} alt={s.alt} width="355" height="237" loading="lazy" decoding="async" />
+            <h3>{s.name}</h3>
+            <p>{s.text}</p>
+            <p class="sight-facts"><b>{s.fee}</b><span>{s.time}</span></p>
+          </li>
+        ))}
+      </ul>
+      <p class="fee-note">Entry fees are adult prices checked in December 2026. Times are a guide for a relaxed visit.</p>
+    </section>
 
     <section class="container section">
       <h2 class="section-title">Day tours {['nara', 'kamakura'].includes(c.slug) ? 'that visit' : 'in'} {c.name}</h2>

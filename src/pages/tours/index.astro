@@ -5,6 +5,12 @@ import TourRow from '../../components/TourRow.astro';
 import TourTools from '../../components/TourTools.astro';
 import { TOURS } from '../../data/site.js';
 import { BOOKING_TYPES, COMPARE_ROWS, inr, fromPrices } from '../../data/tour-details.js';
+const picks = [
+  ['Only half a day', 'Done in 3 to 5 hours.', ['asakusa-ueno-half-day-tour', 'fushimi-inari-morning-walk', 'nara-half-day-tour']],
+  ['First time in Japan', 'The famous sights.', ['tokyo-city-tour', 'mt-fuji-kawaguchiko-day-tour', 'kyoto-highlights-day-tour']],
+  ['With parents or children', 'Mostly flat, easy walking.', ['osaka-nara-day-tour', 'tokyo-teamlab-odaiba-tour', 'kawagoe-day-tour']],
+  ['Food you can eat', 'Vegetarian tastings included.', ['tokyo-vegetarian-food-tour', 'osaka-street-food-night-tour']],
+].map(([title, text, slugs]) => ({ title, text, tours: slugs.map((s) => TOURS.find((t) => t.slug === s)) }));
 const abs = (u) => new URL(u, Astro.site).href;
 const lowShared = Math.min(...TOURS.map((t) => t.priceNum));
 const lowPrivate = Math.min(...TOURS.filter((t) => !t.d.walking).map((t) => t.d.private[0].total));
@@ -29,6 +35,17 @@ const jsonld = {
       </ul>
       <TourTools showHead={false} />
       <ul class="tour-list">{TOURS.map((t) => <TourRow tour={t} />)}</ul>
+
+      <h2 class="section-title" style="margin-top:72px">Not sure which tour to pick?</h2>
+      <ul class="picks">
+        {picks.map((p) => (
+          <li>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+            <ul>{p.tours.map((t) => <li><a href={`/tours/${t.slug}/`}>{t.name}</a><span>₹{t.price}, {t.hours} hours</span></li>)}</ul>
+          </li>
+        ))}
+      </ul>
 
       <h2 class="section-title" style="margin-top:72px">Shared, private or group: how they compare</h2>
       <p class="lead" style="margin-bottom:20px">All {TOURS.length} tours can be booked in any of the three ways. Open a tour to see its full price table.</p>

@@ -80,6 +80,8 @@ export const DETAILS = {
     bestTime: 'November to February has the clearest views of Mt Fuji. Late March to mid April adds cherry blossom.',
     faq: [
       ['How much does a Mt Fuji day tour from Tokyo cost?', 'The guide price for the shared tour is ₹7,499 per adult and ₹5,499 per child (3 to 11). A private tour for up to 3 guests is ₹85,999 per vehicle, which includes the guide, driver, tolls and parking. Lunch and the optional Lake Ashi cruise are paid on the day.'],
+      ['Does this tour go to the Mt Fuji 5th Station?', 'No. This tour stays around the lakes, where you can see the whole mountain. On a private tour you can ask for the 5th Station, but the road can close for snow or ice, mostly from December to early April.'],
+      ['What if Mt Fuji is hidden by clouds?', 'The tour still runs, and we cannot refund a cloudy day. November to February has the clearest skies. Check the forecast a few days ahead and keep Mt Fuji on a flexible day of your trip before you confirm.'],
       ['Is it better to take a shared or private Mt Fuji tour?', 'Shared is the cheapest way to go at ₹7,499 per adult. A private tour costs more (about ₹17,000 to ₹25,000 per person for 4 to 6 guests) but gives you hotel pick-up, your own car and your own pace, which helps a lot with elders and small children.'],
     ],
   },
@@ -114,6 +116,7 @@ export const DETAILS = {
     bestTime: 'Any time of year. Late March to early April for cherry blossom, November for autumn colours.',
     faq: [
       ['How much is a Tokyo city tour for Indian travellers?', 'The guide price for the shared Tokyo city tour is ₹5,999 per adult and ₹4,499 per child. A private tour by car for up to 3 guests is ₹74,999 per vehicle. Lunch and the optional Tokyo Tower ticket are extra.'],
+      ['Is Tokyo Tower covered for repair work in 2027?', 'It may be, in part. Tokyo Tower has steel painting work planned from January 2027, with no end date announced yet. You may see scaffolding and nets on the outside. We have not seen any notice that the viewing deck will close. If tower photos matter to you, ask us before you book.'],
       ['Can we do the Tokyo tour with elderly parents?', 'Yes. The route is flat and well paved. For elders, a private tour is easier because the car waits near each stop and you can rest whenever you like.'],
     ],
   },

@@ -14,7 +14,7 @@ export const waLink = (text) =>
 // Photos. Local files live in public/images/. A name with a "-small" copy
 // (see SMALL below) is served small when the requested width fits.
 // STOCK photos come from Unsplash (free licence). Each has an 840px "-small" copy and a 1600px file.
-const STOCK = ['bamboo-grove', 'chureito-pagoda', 'dotonbori', 'enoshima', 'ginkakuji', 'gion-lane', 'himeji-castle', 'hiroshima-dome', 'kamakura-buddha', 'kasuga-lanterns', 'kawagoe-dusk', 'kawagoe-street', 'kegon-falls', 'kinkakuji', 'kobe-port', 'lake-ashi-ship', 'miyajima-torii', 'nijo-gate', 'oishi-park', 'owakudani', 'rainbow-bridge', 'rice-tray', 'sensoji-gate', 'sensoji-pagoda', 'shibuya-crossing', 'shibuya-neon', 'shinkyo-bridge', 'shinsekai', 'takoyaki', 'teamlab-lamps', 'tofu'];
+const STOCK = ['bamboo-grove', 'chureito-pagoda', 'dotonbori', 'enoshima', 'ginkakuji', 'gion-lane', 'himeji-castle', 'hiroshima-dome', 'kamakura-buddha', 'kasuga-lanterns', 'kawagoe-dusk', 'kawagoe-street', 'kegon-falls', 'kinkakuji', 'kobe-port', 'lake-ashi-ship', 'miyajima-torii', 'nijo-gate', 'oishi-park', 'owakudani', 'rainbow-bridge', 'rice-tray', 'sensoji-gate', 'sensoji-pagoda', 'shibuya-crossing', 'shibuya-neon', 'shinkyo-bridge', 'shinsekai', 'takoyaki', 'teamlab-lamps', 'tofu', 'hachimangu', 'hasedera-gate', 'kiyomizu', 'kiyomizu-autumn', 'meiji-gate', 'nara-buddha', 'oshino-hakkai', 'shinkansen', 'todaiji', 'umeda-sky', 'yasaka-shrine'];
 const SMALL = { 'torii-path': 840, 'hero-torii': 480, 'hero-tokyo': 480, 'hero-kyoto': 480, 'hero-fuji': 840, 'day-tokyo': 840, 'day-kyoto': 840, 'day-osaka': 840, 'day-nara': 840, 'day-hakone': 840, ...Object.fromEntries(STOCK.map((id) => [id, 840])) };
 export const img = (id, w = 800) => {
   return `/images/${id}${SMALL[id] && w <= SMALL[id] ? '-small' : ''}.webp`;
@@ -25,11 +25,11 @@ const FULL = { 'torii-path': 1086, 'hero-torii': 1086, 'hero-tokyo': 1086, 'hero
 export const srcset = (id) => SMALL[id] ? `/images/${id}-small.webp ${SMALL[id]}w, /images/${id}.webp ${FULL[id]}w` : undefined;
 
 // Which part of a photo to keep when it is cropped wide (faces and landmarks sit high in the portrait ones).
-const FOCUS = { 'kamakura-buddha': '50% 12%', 'hero-kyoto': '50% 28%', 'day-nara': '50% 18%', 'day-hakone': '50% 24%', view6: '50% 30%' };
+const FOCUS = { 'shibuya-neon': '50% 100%', 'kamakura-buddha': '50% 12%', 'hero-kyoto': '50% 28%', 'day-nara': '50% 18%', 'day-hakone': '50% 24%', view6: '50% 30%' };
 export const focus = (id) => (FOCUS[id] ? `object-position:${FOCUS[id]}` : undefined);
 
 // 1200 x 630 JPG used when a page is shared on WhatsApp, Facebook or X (files in public/og/).
-const OG = ['torii-path', 'hero-fuji', 'hero-kyoto', 'hero-torii', 'day-tokyo', 'day-kyoto', 'day-osaka', 'day-nara', 'day-hakone', 'bamboo-grove', 'chureito-pagoda', 'dotonbori', 'ginkakuji', 'gion-lane', 'himeji-castle', 'kamakura-buddha', 'kasuga-lanterns', 'kawagoe-street', 'kegon-falls', 'lake-ashi-ship', 'miyajima-torii', 'rice-tray', 'sensoji-gate', 'shibuya-neon', 'teamlab-lamps', 'tofu'];
+const OG = ['torii-path', 'hero-fuji', 'hero-kyoto', 'hero-torii', 'day-tokyo', 'day-kyoto', 'day-osaka', 'day-nara', 'day-hakone', 'bamboo-grove', 'chureito-pagoda', 'dotonbori', 'ginkakuji', 'gion-lane', 'himeji-castle', 'kamakura-buddha', 'kasuga-lanterns', 'kawagoe-street', 'kegon-falls', 'lake-ashi-ship', 'miyajima-torii', 'rice-tray', 'sensoji-gate', 'shibuya-neon', 'teamlab-lamps', 'tofu', 'shinkansen', 'todaiji', 'umeda-sky'];
 export const ogImg = (id) => (OG.includes(id) ? `/og/${id}.jpg` : '/og/hero-fuji.jpg');
 
 export const PHOTOS = {
@@ -86,7 +86,7 @@ export const TOURS = [
   },
   {
     slug: 'kyoto-highlights-day-tour', name: "Kyoto Highlights", city: 'Kyoto', citySlug: 'kyoto', from: 'From Kyoto',
-    photo: PHOTOS.kyoto, photoAlt: "Kyoto pagoda in spring", photo2: PHOTOS.torii, photo2Alt: "Vermilion shrine gates",
+    photo: PHOTOS.kyoto, photoAlt: "Kyoto pagoda in spring", photo2: 'kiyomizu', photo2Alt: "The red halls and pagoda of Kiyomizu-dera",
     hours: 9, price: '6,499',
     summary: "Walk through the vermilion gates of Fushimi Inari, climb the historic streets of Higashiyama and explore Gion on a shared day tour from Kyoto.",
     meeting: "Kyoto Station", start: '08:00', end: '17:00',
@@ -141,29 +141,70 @@ export const INCLUDED = ['Group guide for the day', 'Shared transport from the m
 export const NOT_INCLUDED = ['Meals and snacks (we suggest veg and Jain places)', 'Entry tickets and optional activities', 'Travel to the meeting point and hotel transfers', 'Personal shopping'];
 
 export const CITIES = [
-  { slug: 'tokyo', name: 'Tokyo', photo: PHOTOS.tokyoCity, banner: PHOTOS.tokyo,
+  { slug: 'tokyo', name: 'Tokyo', photo: PHOTOS.tokyoCity, banner: PHOTOS.tokyo, hero: 'shibuya-neon',
     intro: 'Tokyo is where most Indian travellers start their Japan trip. It mixes quiet temples and shrines with neon streets, great shopping and some of the easiest vegetarian food in Japan.',
-    sights: ['Sensō-ji temple, Asakusa', 'Shibuya Crossing', 'Meiji Shrine and Harajuku', 'Tokyo Skytree and Tokyo Tower', 'Imperial Palace gardens'],
+    facts: { stay: '3 to 4 nights', reach: 'Fly in to Haneda or Narita', months: 'Late March to April, November', veg: 'Easy, many Indian restaurants' },
+    sights: [
+      { name: 'Asakusa and Sensō-ji', photo: 'sensoji-gate', alt: 'Gate at Sensō-ji temple in Asakusa', text: 'The oldest temple in Tokyo, with a street of snack and gift shops.', fee: 'Free', time: '1 to 1.5 hours' },
+      { name: 'Shibuya Crossing', photo: 'shibuya-crossing', alt: 'People on the Shibuya scramble crossing at night', text: 'The famous crossing, best after dark when the signs light up.', fee: 'Free', time: 'About 1 hour' },
+      { name: 'Meiji Shrine', photo: 'meiji-gate', alt: 'The wooden torii gate at Meiji Shrine', text: 'A forest walk to a calm shrine, right beside busy Harajuku.', fee: 'Free', time: 'About 1 hour' },
+      { name: 'Tokyo Tower', photo: 'day-tokyo', alt: 'Tokyo Tower at sunset', text: 'The red tower and its city view. From January 2027 you may see scaffolding.', fee: '¥1,500 to go up', time: '1 to 1.5 hours' },
+      { name: 'teamLab Planets', photo: 'teamlab-lamps', alt: 'Glowing lights in a teamLab digital art room', text: 'Digital art you walk through barefoot. Book your time slot early.', fee: 'From ¥3,800', time: 'About 2 hours' },
+      { name: 'Odaiba and Rainbow Bridge', photo: 'rainbow-bridge', alt: 'Rainbow Bridge and Tokyo Bay at night', text: 'A seaside park with city views across the bay.', fee: 'Free', time: 'About 2 hours' },
+    ],
     bestFor: 'First-time visitors, shopping, food and city life' },
   { slug: 'mt-fuji', name: 'Mt Fuji', photo: PHOTOS.fujiCity, banner: PHOTOS.fuji,
     intro: "Mt Fuji is Japan's highest and most famous mountain. A day trip from Tokyo takes you to the lakes and viewpoints at its base, with Hakone's hot springs nearby.",
-    sights: ['Lake Kawaguchiko', 'Chureito Pagoda', 'Oshino Hakkai', 'Hakone and Lake Ashi'],
+    facts: { stay: 'Day trip or 1 night', reach: 'About 2 hours by road from Tokyo', months: 'November to February for clear views', veg: 'Few choices, plan ahead' },
+    sights: [
+      { name: 'Chureito Pagoda', photo: 'chureito-pagoda', alt: 'Chureito Pagoda with Mt Fuji behind', text: 'The classic pagoda and mountain view, up about 400 steps.', fee: 'Free', time: '1 to 1.5 hours' },
+      { name: 'Lake Kawaguchiko', photo: 'oishi-park', alt: 'Mt Fuji from Oishi Park on Lake Kawaguchiko', text: 'Lakeside gardens at Oishi Park, with lavender in summer.', fee: 'Free', time: '1 to 2 hours' },
+      { name: 'Oshino Hakkai', photo: 'oshino-hakkai', alt: 'Spring ponds and thatched houses at Oshino Hakkai with Mt Fuji', text: 'Clear spring ponds and thatched houses in a small village.', fee: 'Free', time: 'About 1 hour' },
+      { name: 'Lake Ashi cruise', photo: 'lake-ashi-ship', alt: 'A pirate ship cruise boat on Lake Ashi', text: 'Cross the lake in Hakone on a pirate ship.', fee: '¥1,700 one way', time: 'About 1 hour' },
+      { name: 'Hakone Shrine', photo: 'day-hakone', alt: 'The red gate of Hakone Shrine in Lake Ashi', text: 'A forest shrine with a red gate standing in the water.', fee: 'Free', time: 'About 45 minutes' },
+      { name: 'Owakudani', photo: 'owakudani', alt: 'Steam rising from Owakudani valley', text: 'A steaming volcanic valley. The ropeway gives the best view.', fee: 'Ropeway ¥2,000 one way', time: 'About 1 hour' },
+    ],
     bestFor: 'Nature, photos and a break from the city' },
   { slug: 'kamakura', name: 'Kamakura', photo: 'kamakura-buddha', banner: 'kamakura-buddha',
     intro: 'Kamakura is a seaside town about an hour by train from Tokyo, known for its 13-metre Great Buddha. Old temples, a lively snack street and the island of Enoshima fit into one day.',
-    sights: ['The Great Buddha at Kōtoku-in', 'Hase-dera temple and its sea views', 'Tsurugaoka Hachimangu shrine', 'Komachi street', 'Enoshima island'],
+    facts: { stay: 'Day trip from Tokyo', reach: 'About 1 hour by train from Tokyo', months: 'June and November to February', veg: 'Tofu, curry and sweet potato snacks' },
+    sights: [
+      { name: 'The Great Buddha', photo: 'kamakura-buddha', alt: 'The Great Buddha of Kamakura', text: 'A 13-metre bronze Buddha that sits in the open air.', fee: '¥300', time: 'About 45 minutes' },
+      { name: 'Hase-dera temple', photo: 'hasedera-gate', alt: 'The lantern and pine tree at the gate of Hase-dera', text: 'Gardens, a cave and a view over the sea.', fee: '¥400', time: 'About 1 hour' },
+      { name: 'Tsurugaoka Hachimangu', photo: 'hachimangu', alt: 'Stone steps up to Tsurugaoka Hachimangu shrine', text: 'The main shrine of the town, near the shops of Komachi street.', fee: 'Free', time: 'About 1 hour' },
+      { name: 'Enoshima island', photo: 'enoshima', alt: 'Enoshima island at sunset', text: 'A small island with shrines, sea air and sunset views.', fee: 'Free', time: 'About 2 hours' },
+    ],
     bestFor: 'Temples, the sea and an easy day out of Tokyo' },
   { slug: 'kyoto', name: 'Kyoto', photo: PHOTOS.kyotoCity, banner: PHOTOS.kyoto,
     intro: "Kyoto was Japan's capital for over a thousand years. Its temples, shrines and old wooden streets make it the best place to see traditional Japan.",
-    sights: ['Fushimi Inari shrine', 'Kiyomizu-dera temple', 'Gion district', 'Kinkaku-ji, the Golden Pavilion', 'Arashiyama bamboo grove'],
+    facts: { stay: '2 to 3 nights', reach: '2 hours 15 minutes by bullet train from Tokyo', months: 'Early April and November', veg: 'Good, plus temple food' },
+    sights: [
+      { name: 'Fushimi Inari shrine', photo: 'torii-path', alt: 'Red torii gates at Fushimi Inari', text: 'Thousands of red gates up a hillside. Quietest before 8 am.', fee: 'Free', time: '1 to 2 hours' },
+      { name: 'Kiyomizu-dera temple', photo: 'kiyomizu', alt: 'The red halls and pagoda of Kiyomizu-dera', text: 'A wooden temple stage above the city, with old shopping lanes below.', fee: '¥500', time: 'About 1.5 hours' },
+      { name: 'Kinkaku-ji, the Golden Pavilion', photo: 'kinkakuji', alt: 'The Golden Pavilion beside its pond', text: 'A gold-covered pavilion reflected in a pond.', fee: '¥500', time: 'About 45 minutes' },
+      { name: 'Arashiyama bamboo grove', photo: 'bamboo-grove', alt: 'The path through the Arashiyama bamboo grove', text: 'A path through tall bamboo, close to the river and a Zen garden.', fee: 'Free', time: '1 to 2 hours' },
+      { name: 'Gion district', photo: 'gion-lane', alt: 'A lane of wooden houses in Gion in the evening', text: 'Old wooden teahouse streets, at their best in the evening.', fee: 'Free', time: 'About 1 hour' },
+      { name: 'Ginkaku-ji, the Silver Pavilion', photo: 'ginkakuji', alt: 'Moss garden and pond at Ginkaku-ji', text: 'A quiet moss garden at the start of the Philosopher’s Path.', fee: '¥1,000', time: 'About 1 hour' },
+    ],
     bestFor: 'Temples, culture and history' },
   { slug: 'osaka', name: 'Osaka', photo: PHOTOS.osakaCity, banner: PHOTOS.osaka,
     intro: "Osaka is Japan's food capital and a lively, friendly city. It is also the easiest base for day trips to Kyoto and Nara.",
-    sights: ['Osaka Castle', 'Dotonbori', 'Shinsekai', 'Umeda Sky Building'],
+    facts: { stay: '1 to 2 nights', reach: 'About 30 minutes by train from Kyoto', months: 'Early April and November', veg: 'Indian restaurants, ask first at food stalls' },
+    sights: [
+      { name: 'Osaka Castle', photo: 'view5', alt: 'Osaka Castle above its stone walls', text: 'A grand castle in a large park. The park is free.', fee: 'Tower ¥1,200', time: 'About 1.5 hours' },
+      { name: 'Dotonbori', photo: 'dotonbori', alt: 'Neon signs along Dotonbori in Osaka', text: 'Bright signs, a canal and street food. Go in the evening.', fee: 'Free', time: '1 to 2 hours' },
+      { name: 'Shinsekai', photo: 'shinsekai', alt: 'Shinsekai street and Tsūtenkaku tower', text: 'A colourful old quarter around Tsūtenkaku tower.', fee: 'Free', time: 'About 1 hour' },
+      { name: 'Umeda Sky Building', photo: 'umeda-sky', alt: 'The twin towers of the Umeda Sky Building', text: 'Two towers joined at the top by an open-air viewing deck.', fee: '¥2,000', time: 'About 1 hour' },
+    ],
     bestFor: 'Food, nightlife and day trips' },
   { slug: 'nara', name: 'Nara', photo: PHOTOS.naraCity, banner: PHOTOS.nara,
     intro: "Nara was Japan's first permanent capital. Today it is loved for the deer that roam its park and for some of the country's oldest temples.",
-    sights: ['Nara Park and its deer', 'Tōdai-ji and the Great Buddha', 'Kasuga Taisha shrine', 'Naramachi old town'],
+    facts: { stay: 'Half day or full day', reach: 'Under 1 hour by train from Osaka or Kyoto', months: 'April and November', veg: 'Few choices, ask first' },
+    sights: [
+      { name: 'Nara Park and its deer', photo: 'view6', alt: 'A deer in Nara Park', text: 'Hundreds of deer walk freely here. Deer crackers cost ¥200.', fee: 'Free', time: '1 to 1.5 hours' },
+      { name: 'Tōdai-ji and the Great Buddha', photo: 'todaiji', alt: 'The Great Buddha Hall of Tōdai-ji', text: 'A giant wooden hall with one of the largest Buddhas in Japan.', fee: '¥800', time: 'About 1 hour' },
+      { name: 'Kasuga Taisha shrine', photo: 'kasuga-lanterns', alt: 'Bronze lanterns at Kasuga Taisha', text: 'A forest shrine with 3,000 lanterns.', fee: 'Inner area ¥700', time: 'About 1 hour' },
+    ],
     bestFor: 'Families, kids and history' },
 ];
 
@@ -175,4 +216,5 @@ export const GUIDES = [
   { slug: 'vegetarian-food-in-japan', tours: ['tokyo-vegetarian-food-tour', 'osaka-street-food-night-tour', 'kyoto-arashiyama-kinkakuji-tour'], title: 'Vegetarian food in Japan', photo: PHOTOS.guideFood, desc: 'How to eat veg and Jain food in Japan, which dishes to watch out for and the words that help when you order.' },
   { slug: 'tokyo-or-kyoto', tours: ['tokyo-city-tour', 'kyoto-highlights-day-tour', 'kyoto-nara-day-tour'], title: 'Tokyo or Kyoto?', photo: PHOTOS.guideTokyoKyoto, desc: 'Short on days? How Tokyo and Kyoto compare, and how to split your time between them.' },
   { slug: 'money-and-taxes-in-japan', tours: ['tokyo-city-tour', 'asakusa-ueno-half-day-tour', 'osaka-city-tour'], title: 'Money and taxes in Japan', photo: PHOTOS.tokyoCity, desc: 'Cash, cards, train cards, the new airport tax refund, the ¥3,000 departure tax and hotel taxes, explained for Indian travellers.' },
+  { slug: 'trains-and-luggage-in-japan', tours: ['tokyo-city-tour', 'asakusa-ueno-half-day-tour', 'hiroshima-miyajima-day-tour'], title: 'Trains and luggage in Japan', photo: 'shinkansen', desc: 'Train cards, bullet train tickets, big suitcase rules, luggage delivery and child fares, explained for Indian families.' },
 ];

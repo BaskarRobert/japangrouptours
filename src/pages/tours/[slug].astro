@@ -4,11 +4,13 @@ import PageHead from '../../components/PageHead.astro';
 import TourRow from '../../components/TourRow.astro';
 import { TOURS, INCLUDED, NOT_INCLUDED, EMAIL, WHATSAPP_NUMBER, img, ogImg, srcset, focus, waLink, WA_ICON } from '../../data/site.js';
 import { BOOKING_TYPES, COMPARE_ROWS, CANCELLATION, RATE_DATE, inr, yenToInr, fromPrices } from '../../data/tour-details.js';
+import { FIT, FIT_LABELS, STOP_PHOTOS } from '../../data/tour-fit.js';
 export function getStaticPaths() {
   return TOURS.map((t) => ({ params: { slug: t.slug }, props: { t } }));
 }
 const { t } = Astro.props;
 const d = t.d;
+const fit = FIT[t.slug];
 // Related tours: same city first, then others, four in all.
 const others = [...TOURS.filter((x) => x.slug !== t.slug && (x.city === t.city || x.alsoCity === t.city || x.city === t.alsoCity)), ...TOURS.filter((x) => x.slug !== t.slug && x.city !== t.city && x.alsoCity !== t.city && x.city !== t.alsoCity)].slice(0, 4);
 const price = t.priceNum;
@@ -91,7 +93,6 @@ const pricing = { shared: { adult: price, child: d.childPrice }, private: d.priv
       <article>
         <section id="overview" class="anchor">
           <h2>Tour at a glance</h2>
-          <p class="answer">{answer}</p>
           <dl class="glance">
             <div><dt>Duration</dt><dd>{d.duration}, {t.start} to {t.end} JST</dd></div>
             {t.endPoint ? <><div><dt>Starts</dt><dd>{t.meeting} (private tours: your hotel)</dd></div><div><dt>Ends</dt><dd>{t.endPoint}</dd></div></> : <div><dt>Starts and ends</dt><dd>{t.meeting} (private tours: your hotel)</dd></div>}
@@ -102,12 +103,14 @@ const pricing = { shared: { adult: price, child: d.childPrice }, private: d.priv
           </dl>
           <h3 class="sub">Highlights</h3>
           <ul class="ticks">{t.highlights.map((h) => <li>{h}</li>)}</ul>
+          <h3 class="sub">Is this tour right for your family?</h3>
+          <dl class="fit">{FIT_LABELS.map(([key, label]) => <div><dt>{label}</dt><dd><strong>{fit[key][0]}</strong><p>{fit[key][1]}</p></dd></div>)}</dl>
         </section>
 
         <section id="itinerary" class="anchor">
           <h2>{t.dayTitle}</h2>
           <p class="plan-note">Typical itinerary · All times are local and approximate.</p>
-          <ol class="timeline plan">{t.itinerary.map(([time, stop, about]) => <li><b><time>{time}</time></b><h3>{stop}</h3><span>{about}</span></li>)}</ol>
+          <ol class="timeline plan">{t.itinerary.map(([time, stop, about]) => <li class={STOP_PHOTOS[stop] ? 'has-photo' : undefined}><div><b><time>{time}</time></b><h3>{stop}</h3><span>{about}</span></div>{STOP_PHOTOS[stop] && <img src={img(STOP_PHOTOS[stop], 480)} style={focus(STOP_PHOTOS[stop])} alt="" width="190" height="112" loading="lazy" decoding="async" />}</li>)}</ol>
         </section>
 
         <section id="prices" class="anchor">
@@ -156,7 +159,8 @@ const pricing = { shared: { adult: price, child: d.childPrice }, private: d.priv
             </div>
           </div>
 
-          <h3 class="sub">Which one is right for you?</h3>
+          <details class="fold">
+            <summary>Compare shared, private and own group</summary>
           <div class="table-wrap">
             <table class="compare vs">
               <caption class="sr-only">Shared, private and group tours compared</caption>
@@ -167,6 +171,7 @@ const pricing = { shared: { adult: price, child: d.childPrice }, private: d.priv
               </tbody>
             </table>
           </div>
+          </details>
 
           <h3 class="sub">What you pay on the day</h3>
           <p>These are not in the tour price. Pay them in yen in Japan. Rupee amounts are approximate ({RATE_DATE} rate).</p>
@@ -224,7 +229,7 @@ const pricing = { shared: { adult: price, child: d.childPrice }, private: d.priv
               <h3>Walking and access</h3>
               <p>{d.access}</p>
               <h3 style="margin-top:20px">Food</h3>
-              <p>Tell us if you are vegetarian, Jain or avoid onion, garlic, egg or fish stock. We suggest places on the route and send Japanese phrases you can show at the counter.</p>
+              <p>Tell us if you are vegetarian, Jain or avoid onion, garlic, root vegetables, egg or fish stock. We suggest places on the route and send Japanese phrases you can show at the counter.</p>
             </div>
           </div>
           <h3 class="sub">Cancellation policy</h3>
@@ -289,7 +294,7 @@ const pricing = { shared: { adult: price, child: d.childPrice }, private: d.priv
       <a class="bookbar-btn" href="#quote">Check price</a>
     </div>
 
-    <section class="container page-end" style="padding-top:0">
+    <section class="container page-end more-tours">
       <h2 class="section-title">More day tours</h2>
       <ul class="tour-list">{others.map((o) => <TourRow tour={o} />)}</ul>
       <p class="more-link"><a href="/tours/">See all {TOURS.length} tours</a></p>

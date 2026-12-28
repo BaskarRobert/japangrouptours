@@ -52,7 +52,7 @@ export const EXTRA_TOURS = [
       privateExtras: ['Add Shibuya Sky deck at sunset', 'Choose shopping stops in Shibuya or Shinjuku'],
       bring: ['Comfortable shoes', 'A charged phone for photos', 'Suica or Pasmo card with ¥1,000 on it', 'A light jacket in winter'],
       access: 'Flat streets and stations with lifts. Omoide Yokocho alleys are narrow and busy, so pushchairs can be tricky there.',
-      bestTime: 'All year. December has winter lights in Shibuya and around Tokyo Tower.',
+      bestTime: 'All year. December has winter lights in Shibuya and around Tokyo Tower. From January 2027 the tower may have scaffolding during steel painting work.',
       inc: WALK_INC, exc: WALK_EXC,
     },
   },
@@ -203,7 +203,7 @@ export const EXTRA_TOURS = [
     highlights: ['Chureito Pagoda viewpoint', 'Oishi Park flower gardens on Lake Kawaguchiko', 'Oshino Hakkai spring ponds', 'Shared transport from Shinjuku and back'],
     itinerary: [['07:30', 'Shinjuku Station', 'Meet your group. The drive takes about 2 hours.'], ['09:45', 'Chureito Pagoda', 'Climb about 400 steps for the famous view of the pagoda with Mt Fuji behind.'], ['11:30', 'Oshino Hakkai', 'Clear spring-fed ponds and thatched houses. Lunch break here.'], ['14:00', 'Oishi Park', 'Lakeside gardens with lavender in summer and the best lake view of Fuji.'], ['15:30', 'Leave for Tokyo', 'Short stop at a shop for Fuji souvenirs.'], ['17:30', 'Return to Shinjuku Station', 'Allow extra time for traffic.']],
     included: 'The price covers transport from Shinjuku and back, and your guide. Lunch is paid by you. All the stops are free to visit.',
-    faq: [['Can we visit Mt Fuji on our own instead?', 'Yes. The highway bus from Shinjuku to Kawaguchiko takes about 1 hour 45 minutes and costs about ¥2,200 each way (checked December 2026). You then use local buses or taxis between the sights. A tour suits you better if you want Chureito Pagoda, Oshino Hakkai and the lake in one day, or if you travel with elders or small children.'], ['How many steps to Chureito Pagoda?', 'About 400 steps, or a gentler slope path. Elders can wait at the bottom while the group climbs, or take the slope slowly.']],
+    faq: [['Can we visit Mt Fuji on our own instead?', 'Yes. The highway bus from Shinjuku to Kawaguchiko takes about 1 hour 45 minutes and costs about ¥2,200 each way (checked December 2026). You then use local buses or taxis between the sights. A tour suits you better if you want Chureito Pagoda, Oshino Hakkai and the lake in one day, or if you travel with elders or small children.'], ['Does this tour go to the Mt Fuji 5th Station?', 'No. This tour stays around the lakes, where you can see the whole mountain. On a private tour you can ask for the 5th Station, but the road can close for snow or ice, mostly from December to early April.'], ['What if Mt Fuji is hidden by clouds?', 'The tour still runs, and we cannot refund a cloudy day. November to February has the clearest skies. Check the forecast a few days ahead and keep Mt Fuji on a flexible day of your trip before you confirm.'], ['How many steps to Chureito Pagoda?', 'About 400 steps, or a gentler slope path. Elders can wait at the bottom while the group climbs, or take the slope slowly.'], ['Is Chureito Pagoda crowded in cherry blossom season?', 'Yes. In late March and early April the wait for the viewpoint can reach three hours at weekends. Choose a weekday if you can. The guide may change the order of stops or skip the climb if the queue is too long.']],
     d: {
       h1: 'Mt Fuji & Lake Kawaguchiko Day Tour from Tokyo', seoTitle: 'Mt Fuji Day Tour: Chureito Pagoda & Kawaguchiko',
       duration: '10 hours', durationAdj: 'a 10-hour', distance: 'About 220 km round trip by road', groupSize: SHARED, languages: LANG,
@@ -294,7 +294,7 @@ export const EXTRA_TOURS = [
     highlights: ['Nijō Castle and Ninomaru Palace', 'Ginkaku-ji, the Silver Pavilion', "Philosopher's Path along the canal", 'Nanzen-ji and its brick aqueduct'],
     itinerary: [['09:00', 'Kyoto Station', 'Meet your group and drive to Nijō Castle.'], ['09:30', 'Nijō Castle', "Walk through the shōgun's palace on the 'nightingale' floors that squeak to warn of intruders, then the castle gardens."], ['11:30', 'Drive to eastern Kyoto', 'About 30 minutes to the Ginkaku-ji area.'], ['12:00', 'Lunch', 'Lunch near Ginkaku-ji with veg tofu and noodle options.'], ['13:15', 'Ginkaku-ji', 'Sand cone garden, moss and the Silver Pavilion.'], ['14:30', "Philosopher's Path", 'A 2 km flat walk beside the canal.'], ['15:45', 'Nanzen-ji', 'See the huge Sanmon gate and the old brick aqueduct.'], ['17:00', 'Return to Kyoto Station', 'Allow extra time for traffic.']],
     included: 'The price covers transport, your guide and the return to Kyoto Station. Entry tickets and lunch are paid by you.',
-    faq: [['Why is Ginkaku-ji called the Silver Pavilion if it is not silver?', 'The name came later. The building was never covered in silver. Its beauty is in the simple wood, the moss garden and the raked sand cone.']],
+    faq: [['Is Nijō Castle open every day?', 'The castle closes from 29 to 31 December. The Ninomaru Palace inside also closes from 26 to 28 December, from 1 to 3 January, and every Tuesday in January, July, August and December. If a Tuesday is a national holiday, it closes the next day instead. If your date falls on a closed day, ask us before you book, because the stop has to change.'], ['Why is Ginkaku-ji called the Silver Pavilion if it is not silver?', 'The name came later. The building was never covered in silver. Its beauty is in the simple wood, the moss garden and the raked sand cone.']],
     d: {
       h1: 'Kyoto Temples & Gardens Day Tour', seoTitle: 'Kyoto Temples Tour: Nijō Castle & Ginkaku-ji',
       duration: '8 hours', durationAdj: 'an 8-hour', distance: 'Around central and eastern Kyoto', groupSize: SHARED, languages: LANG,
@@ -303,12 +303,12 @@ export const EXTRA_TOURS = [
       privateExtras: ['Add Heian Shrine or Eikan-dō', 'A tea ceremony stop', 'Pick-up from Kyoto or Osaka hotels'],
       bring: ['Socks: you remove shoes in the palace', 'Comfortable shoes', 'Cash in yen for entry tickets', 'Umbrella in June'],
       access: 'Mostly flat. Ginkaku-ji has a hillside path with steps, which you can skip.',
-      bestTime: "Early April for cherry blossom on the Philosopher's Path, late November for autumn leaves.",
+      bestTime: "Early April for cherry blossom on the Philosopher's Path, late November for autumn leaves. Avoid Tuesdays in January, July, August and December, when the palace at Nijō Castle is closed.",
     },
   },
   {
     slug: 'gion-evening-walk', name: 'Gion Evening Walk', city: 'Kyoto', citySlug: 'kyoto', from: 'From Kyoto',
-    photo: 'gion-lane', photoAlt: 'A quiet lane of wooden houses in Gion', photo2: 'day-kyoto', photo2Alt: 'Yasaka Pagoda above a street of wooden houses in Kyoto',
+    photo: 'gion-lane', photoAlt: 'A quiet lane of wooden houses in Gion', photo2: 'yasaka-shrine', photo2Alt: 'Yasaka shrine lit by lanterns at night',
     hours: 3, price: '3,999',
     summary: "Walk Kyoto's old geisha district at dusk with a guide: Pontochō alley, the willow-lined Shirakawa canal, the teahouses of Hanamikoji and Yasaka shrine's lanterns.",
     meeting: 'Gion-Shijō Station (exit 7)', start: '17:30', end: '20:30', endPoint: 'Yasaka shrine, Gion',
@@ -331,7 +331,7 @@ export const EXTRA_TOURS = [
   },
   {
     slug: 'kyoto-nara-day-tour', name: 'Kyoto & Nara in One Day', city: 'Kyoto', alsoCity: 'Nara', citySlug: 'kyoto', from: 'From Kyoto or Osaka',
-    photo: 'day-nara', photoAlt: 'A deer in Nara Park', photo2: 'hero-torii', photo2Alt: 'Red torii gates at Fushimi Inari',
+    photo: 'todaiji', photoAlt: 'The Great Buddha Hall of Tōdai-ji in Nara', photo2: 'kiyomizu-autumn', photo2Alt: 'The pagoda of Kiyomizu-dera among red maple leaves',
     hours: 10, price: '7,499',
     summary: "Two ancient capitals in one day: the red gates of Fushimi Inari, Kiyomizu-dera's wooden stage, then the deer of Nara Park and the Great Buddha at Tōdai-ji.",
     meeting: 'Kyoto Station', start: '08:30', end: '18:30', endPoint: 'Kyoto Station, or Umeda for Osaka guests',
@@ -355,7 +355,7 @@ export const EXTRA_TOURS = [
   // ---------------- Osaka ----------------
   {
     slug: 'osaka-city-tour', name: 'Osaka City Tour', city: 'Osaka', citySlug: 'osaka', from: 'From Osaka',
-    photo: 'day-osaka', photoAlt: 'Osaka Castle with cherry blossom', photo2: 'shinsekai', photo2Alt: 'Shinsekai street and Tsūtenkaku tower',
+    photo: 'umeda-sky', photoAlt: 'The twin towers of the Umeda Sky Building', photo2: 'shinsekai', photo2Alt: 'Shinsekai street and Tsūtenkaku tower',
     hours: 8, price: '5,499',
     summary: "Osaka in a day: the castle and its moats, the Umeda Sky Building's floating garden, the retro Shinsekai district and the neon canal of Dotonbori.",
     meeting: 'Osaka Station', start: '09:30', end: '17:30', endPoint: 'Namba, by Dotonbori',
@@ -451,7 +451,7 @@ export const EXTRA_TOURS = [
   // ---------------- Nara ----------------
   {
     slug: 'nara-half-day-tour', name: 'Nara Half Day', city: 'Nara', citySlug: 'nara', from: 'From Osaka or Kyoto',
-    photo: 'kasuga-lanterns', photoAlt: 'Rows of bronze lanterns at Kasuga Taisha', photo2: 'day-nara', photo2Alt: 'A deer in Nara Park',
+    photo: 'kasuga-lanterns', photoAlt: 'Rows of bronze lanterns at Kasuga Taisha', photo2: 'nara-buddha', photo2Alt: 'The Great Buddha inside Tōdai-ji',
     hours: 5, price: '4,999',
     summary: "A relaxed half day in Nara: meet the bowing deer of Nara Park, see the Great Buddha inside Tōdai-ji and walk the lantern-lined paths of Kasuga Taisha.",
     meeting: 'Kintetsu Nara Station', start: '09:30', end: '14:30',
