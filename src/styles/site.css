@@ -1130,21 +1130,14 @@ html.menu-open .wa-float { display: none; }
 .ask-steps [aria-current] { border-color: var(--blue); color: var(--ink); }
 .ask-steps [aria-current] span { background: var(--blue); color: #fff; }
 .ask-step { min-height: 420px; }
-.ask h2, .ask legend, .ask-loose p { margin: 0; padding: 0; font: 700 18px/1.4 Poppins, sans-serif; letter-spacing: -0.015em; color: var(--ink); }
+.ask h2, .ask legend { margin: 0; padding: 0; font: 700 18px/1.4 Poppins, sans-serif; letter-spacing: -0.015em; color: var(--ink); }
 .ask h2:focus { outline: none; }
 .ask fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .ask-hint { margin: 2px 0 0; font-size: 16px; line-height: 1.5; color: #4A5573; }
-.ask-when { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 32px; }
-.ask-when[hidden] { display: none; }
 .ask-hint.set { font-weight: 600; color: var(--blue); }
 .ask-cal .bk-days button { height: 46px; }
 .ask-cal { margin-top: 14px; padding: 14px; border: 1px solid #D5DCEA; border-radius: 18px; }
-.ask-days { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.ask-days legend { margin-bottom: 12px; }
-.ask-days .wide { grid-column: 1 / -1; }
-.ask-days .chip-in span { padding: 0 6px; }
-.ask-loose { display: grid; gap: 8px; margin-top: 28px; }
-.ask-loose p { margin-bottom: 4px; }
+.ask-loose { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
 .chip-in { position: relative; cursor: pointer; }
 .chip-in input, .ask-cities input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .chip-in span, .ask-loose button { display: grid; place-items: center; width: 100%; min-height: 46px; padding: 0 16px; border: 1px solid #C9D2E4; border-radius: 13px; background: #fff; font: 600 15.5px/1.3 Inter, sans-serif; color: var(--ink); cursor: pointer; }
@@ -1229,20 +1222,13 @@ html.menu-open .wa-float { display: none; }
   .ask-steps { margin-bottom: 14px; }
   .ask-steps button { min-height: 44px; padding: 0 0 8px; }
   .ask-step { min-height: 0; flex: 1; }
-  .ask h2, .ask-days legend { font-size: 23px; line-height: 1.3; letter-spacing: -0.025em; }
-  .ask legend:focus { outline: none; }
-  .ask-when { display: block; }
+  .ask h2 { font-size: 23px; line-height: 1.3; letter-spacing: -0.025em; }
   .ask [data-screen="0"] h2 { display: none; } /* the page heading already asks this */
   .ask-cal { margin: 8px -4px 0; padding: 0; border: 0; }
   .ask-cal .bk-week { margin-top: 4px; }
   .ask-cal .bk-days { margin-top: 2px; }
   .ask-cal .bk-days button { height: 41px; font-size: 16.5px; }
-  .ask-days { gap: 12px; }
-  .ask-days legend { margin-bottom: 18px; }
-  .ask-days .chip-in span { min-height: 72px; font-size: 21px; }
-  .ask-days .wide span { min-height: 58px; font-size: 17px; }
-  .ask-loose { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
-  .ask-loose p { display: none; }
+  .ask-loose { gap: 10px; margin-top: 8px; }
   .ask-loose button { padding: 4px 6px; font-size: 15px; }
   .ask-cities { grid-template-columns: 1fr 1fr; gap: 14px; }
   .ask-cities span { height: 100px; }
@@ -1256,8 +1242,8 @@ html.menu-open .wa-float { display: none; }
   .ask-tours .chip-in input:checked + span::after { border-color: var(--blue); background: var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5.5 12.5 4.5 4.5 8.5-10'/%3E%3C/svg%3E") center / 18px no-repeat; }
   .ask-people .bk-text { flex-direction: column; gap: 0; }
   .ask-people > div { min-height: 72px; }
-  [data-screen="4"] .ask-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  [data-screen="4"] .ask-chips .chip-in span { min-height: 50px; padding: 0 8px; }
+  [data-screen="3"] .ask-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  [data-screen="3"] .ask-chips .chip-in span { min-height: 50px; padding: 0 8px; }
   .ask-two { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .ask-field input, .ask-field textarea { min-height: 54px; scroll-margin: 90px 0 110px; }
   .ask-end { order: 1; margin: 18px 0 0; text-align: left; }
