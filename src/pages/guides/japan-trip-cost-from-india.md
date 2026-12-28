@@ -6,7 +6,7 @@ seoTitle: "Japan Trip Cost from India: 7 Nights in Rupees"
 updated: 2026-12-28
 ---
 
-For 7 nights, plan for about **₹1.05 to ₹1.4 lakh per person** on a careful budget, or **₹1.45 to ₹2.2 lakh** for more comfort. This is for two people sharing a room and includes economy flights. Shopping and travel insurance are extra.
+For 7 nights, plan for about **₹1.07 to ₹1.42 lakh per person** on a careful budget, or **₹1.48 to ₹2.23 lakh** for more comfort. This is for two people sharing a room and includes economy flights. Shopping and travel insurance are extra.
 
 <p class="note">These are planning estimates from December 2026, not quotes. Rupee amounts use about ₹0.57 for ¥1. Flights and hotels change the most, so check live prices for your dates.</p>
 
@@ -22,9 +22,9 @@ Per person, for 7 nights and 8 days, arriving in Tokyo and flying home from Osak
 | Food | ₹11,400 to ₹18,300 | ₹22,800 to ₹34,300 |
 | Bullet train, Tokyo to Kyoto, one way | ₹8,000 to ₹8,300 | ₹8,000 to ₹8,300 |
 | Airport and city transport | ₹6,900 to ₹9,100 | ₹9,000 to ₹12,000 |
-| Two shared day tours | ₹13,000 to ₹14,000 | ₹13,000 to ₹14,000 |
+| Two shared day tours | ₹14,300 to ₹15,400 | ₹14,300 to ₹15,400 |
 | Entry tickets and mobile data | ₹2,900 to ₹5,700 | ₹5,700 to ₹11,400 |
-| **Total** | **₹1,05,500 to ₹1,40,700** | **₹1,46,800 to ₹2,21,300** |
+| **Total** | **₹1,06,800 to ₹1,42,100** | **₹1,48,100 to ₹2,22,700** |
 
 If you fly home from Tokyo, add about ₹8,000 for the train back.
 
@@ -43,7 +43,7 @@ A package from India covers the whole trip with a tour manager. Planning it your
 
 | | Group package from India | Your own trip with day tours |
 | --- | --- | --- |
-| Price per person | From about ₹2.17 lakh without flights, or ₹2.62 lakh with flights from Mumbai | About ₹1.05 to ₹2.2 lakh with flights |
+| Price per person | From about ₹2.17 lakh without flights, or ₹2.62 lakh with flights from Mumbai | About ₹1.07 to ₹2.23 lakh with flights |
 | Length | 7 days | 7 nights |
 | Usually includes | Hotels, coach, tour manager, entry tickets, planned meals | What you choose and book |
 | Your day | Fixed plan with the group | Free, with a guide only on the days you want |

@@ -67,7 +67,7 @@ Plan lunch before you leave the hotel on days 3 and 4, because choices are fewer
 
 ## What it costs
 
-A 7-night trip like this is about ₹1.05 to ₹2.2 lakh per person with flights, depending on your hotels and season. See the full [trip cost from India](/guides/japan-trip-cost-from-india/).
+A 7-night trip like this is about ₹1.07 to ₹2.23 lakh per person with flights, depending on your hotels and season. See the full [trip cost from India](/guides/japan-trip-cost-from-india/).
 
 ## Frequently asked questions
 

@@ -1,5 +1,5 @@
 // More day tours. Same shape as the tours in site.js, with the page detail (d) inline.
-// Prices are guide prices in rupees worked out from market rates in Dec 2026 (about ¥1 = ₹0.57).
+// Prices are guide prices in rupees.
 // Entry fees are adult prices checked in Nov to Dec 2026. Ratings are not shown until there are real reviews.
 
 
@@ -36,7 +36,7 @@ export const EXTRA_TOURS = [
   {
     slug: 'tokyo-night-tour', name: 'Tokyo by Night', city: 'Tokyo', citySlug: 'tokyo', from: 'From Tokyo',
     photo: 'shibuya-neon', photoAlt: 'Shibuya crossing lit up with neon signs at night', photo2: 'shibuya-crossing', photo2Alt: 'Crowds crossing the Shibuya scramble at night',
-    hours: 4, price: '4,499',
+    hours: 4, price: '4,949',
     summary: 'See Tokyo after dark: the neon of Shibuya Crossing, the lantern alleys of Shinjuku and Tokyo Tower lit up over the city.',
     meeting: 'Shibuya Station (Hachikō exit)', start: '18:00', end: '22:00', endPoint: 'Akabanebashi Station, by Tokyo Tower',
     dayTitle: 'Your evening in Tokyo',
@@ -47,7 +47,7 @@ export const EXTRA_TOURS = [
     d: {
       h1: 'Tokyo Night Tour', seoTitle: 'Tokyo Night Tour: Shibuya, Shinjuku, Tokyo Tower',
       duration: '4 hours', durationAdj: 'a 4-hour', distance: 'About 5 km on foot plus short train rides', groupSize: SMALL, languages: LANG,
-      childPrice: 2999, walking: true, private: walkP(19999, 24999, 29999), group: walkG(3999, 3499, 2999),
+      childPrice: 3299, walking: true, private: walkP(21999, 27499, 32999), group: walkG(4399, 3849, 3299),
       payOnDay: [['Train fares with the guide', 600, 800, 'Use a Suica or Pasmo card'], ['Dinner in Shinjuku', 1200, 2500, 'Veg ramen, curry and okonomiyaki places nearby'], ['Shibuya Crossing and Tokyo Tower from outside', 0, 0, 'Free to visit']],
       privateExtras: ['Add Shibuya Sky deck at sunset', 'Choose shopping stops in Shibuya or Shinjuku'],
       bring: ['Comfortable shoes', 'A charged phone for photos', 'Suica or Pasmo card with ¥1,000 on it', 'A light jacket in winter'],
@@ -59,7 +59,7 @@ export const EXTRA_TOURS = [
   {
     slug: 'tokyo-teamlab-odaiba-tour', name: 'teamLab & Odaiba', city: 'Tokyo', citySlug: 'tokyo', from: 'From Tokyo',
     photo: 'teamlab-lamps', photoAlt: 'Glowing lights inside a teamLab digital art room', photo2: 'rainbow-bridge', photo2Alt: 'Rainbow Bridge and Tokyo Bay at night',
-    hours: 8, price: '6,999',
+    hours: 8, price: '7,699',
     summary: 'A modern Tokyo day for families: the walk-through digital art of teamLab Planets, the Odaiba seafront and Tokyo Bay views from Rainbow Bridge.',
     meeting: 'Tokyo Station', start: '10:00', end: '18:00',
     dayTitle: 'Your day in modern Tokyo',
@@ -70,7 +70,7 @@ export const EXTRA_TOURS = [
     d: {
       h1: 'teamLab Planets & Odaiba Day Tour', seoTitle: 'teamLab Planets & Odaiba Tour, Tokyo',
       duration: '8 hours', durationAdj: 'an 8-hour', distance: 'Around Tokyo Bay by train and road', groupSize: SHARED, languages: LANG,
-      childPrice: 4999, private: car(69999, 79999, 89999), group: coach(8499, 6999, 5499),
+      childPrice: 5499, private: car(76999, 87999, 98999), group: coach(9349, 7699, 6049),
       payOnDay: [['teamLab Planets ticket', 3800, 4200, 'Adult, price changes by date. Ages 13 to 17 ¥2,800, ages 4 to 12 ¥1,500'], ['Lunch in Toyosu or Odaiba', 1200, 2000, 'Curry and noodle counters with veg choices'], ['Odaiba Seaside Park and Statue of Liberty replica', 0, 0, 'Free to visit']],
       privateExtras: ['Swap Odaiba for Tokyo Skytree', 'Pick-up from your hotel anywhere in central Tokyo', 'Add a Tokyo Bay cruise'],
       bring: ['Shorts or trousers that roll up above the knee', 'A small towel', 'Comfortable shoes that slip off easily', 'Some cash in yen'],
@@ -81,7 +81,7 @@ export const EXTRA_TOURS = [
   {
     slug: 'tokyo-vegetarian-food-tour', name: 'Tokyo Vegetarian Food Walk', city: 'Tokyo', citySlug: 'tokyo', from: 'From Tokyo',
     photo: 'tofu', photoAlt: 'A block of silky tofu topped with green onion', photo2: 'rice-tray', photo2Alt: 'Rice, soup and pickled vegetables on a wooden tray',
-    hours: 3.5, price: '5,999',
+    hours: 3.5, price: '6,599',
     summary: 'Taste Tokyo without the worry: a guided food walk in Asakusa with five vegetarian tastings, Jain options on request and the Japanese words you need to order.',
     meeting: 'Asakusa Station (Kaminarimon exit)', start: '11:00', end: '14:30',
     dayTitle: 'Your food walk in Asakusa',
@@ -92,7 +92,7 @@ export const EXTRA_TOURS = [
     d: {
       h1: 'Tokyo Vegetarian Food Tour in Asakusa', seoTitle: 'Tokyo Vegetarian Food Tour with Jain Options',
       duration: '3.5 hours', durationAdj: 'a 3.5-hour', distance: 'About 2 km on foot in Asakusa', groupSize: SMALL, languages: LANG,
-      childPrice: 3999, walking: true, private: walkP(29999, 39999, 49999), group: walkG(5499, 4999, 4499),
+      childPrice: 4399, walking: true, private: walkP(32999, 43999, 54999), group: walkG(6049, 5499, 4949),
       payOnDay: [['Five vegetarian tastings', 0, 0, 'Included in the tour price'], ['Extra drinks or snacks', 300, 1000, 'Optional'], ['Sensō-ji temple', 0, 0, 'Free to visit']],
       privateExtras: ['Pick the area: Asakusa, Shibuya or Shinjuku', 'Fully Jain menu planned with the restaurants'],
       bring: ['An empty stomach', 'A list of foods you avoid, so we can tell the restaurants', 'Comfortable shoes', 'A little cash for extra snacks'],
@@ -104,7 +104,7 @@ export const EXTRA_TOURS = [
   {
     slug: 'asakusa-ueno-half-day-tour', name: 'Asakusa & Ueno Half Day', city: 'Tokyo', citySlug: 'tokyo', from: 'From Tokyo',
     photo: 'sensoji-gate', photoAlt: 'The Hōzōmon gate at Sensō-ji temple in Asakusa', photo2: 'sensoji-pagoda', photo2Alt: 'Sensō-ji five-storey pagoda lit up at night',
-    hours: 4, price: '3,499',
+    hours: 4, price: '3,849',
     summary: "A gentle half day in old Tokyo: Sensō-ji temple and Nakamise street in Asakusa, then Ueno Park and the busy Ameyoko market.",
     meeting: 'Asakusa Station (Kaminarimon exit)', start: '09:00', end: '13:00', endPoint: 'Ueno Station',
     dayTitle: 'Your morning in Asakusa and Ueno',
@@ -115,7 +115,7 @@ export const EXTRA_TOURS = [
     d: {
       h1: 'Asakusa & Ueno Half Day Tour', seoTitle: 'Asakusa & Ueno Half Day Tour, Tokyo',
       duration: '4 hours', durationAdj: 'a 4-hour', distance: 'About 4 km on foot plus one metro ride', groupSize: SMALL, languages: LANG,
-      childPrice: 2499, walking: true, private: walkP(17999, 22999, 27999), group: walkG(2999, 2699, 2499),
+      childPrice: 2749, walking: true, private: walkP(19799, 25299, 30799), group: walkG(3299, 2949, 2749),
       payOnDay: [['Metro fare Asakusa to Ueno', 200, 200, 'Use a Suica or Pasmo card'], ['Snacks on Nakamise and Ameyoko', 300, 1000, 'Optional'], ['Sensō-ji and Ueno Park', 0, 0, 'Free to visit']],
       privateExtras: ['Add a museum in Ueno Park', 'Kimono rental in Asakusa'],
       bring: ['Comfortable shoes', 'Some coins for the temple and fortunes', 'Suica or Pasmo card', 'Shopping bag'],
@@ -127,7 +127,7 @@ export const EXTRA_TOURS = [
   {
     slug: 'kamakura-enoshima-day-tour', name: 'Kamakura & Enoshima', city: 'Kamakura', alsoCity: 'Tokyo', citySlug: 'kamakura', from: 'From Tokyo',
     photo: 'kamakura-buddha', photoAlt: 'The Great Buddha of Kamakura', photo2: 'enoshima', photo2Alt: 'Enoshima island at sunset',
-    hours: 9, price: '5,999',
+    hours: 9, price: '6,599',
     summary: "A seaside day trip from Tokyo: the 13-metre Great Buddha of Kamakura, Hase-dera temple, Tsurugaoka Hachimangu shrine and the island of Enoshima.",
     meeting: 'Tokyo Station', start: '08:00', end: '17:00',
     dayTitle: 'Your day in Kamakura and Enoshima',
@@ -138,7 +138,7 @@ export const EXTRA_TOURS = [
     d: {
       h1: 'Kamakura & Enoshima Day Tour from Tokyo', seoTitle: 'Kamakura & Enoshima Day Tour from Tokyo',
       duration: '9 hours', durationAdj: 'a 9-hour', distance: 'About 120 km round trip', groupSize: SHARED, languages: LANG,
-      childPrice: 4299, private: car(74999, 84999, 96999), group: coach(8499, 6499, 5299),
+      childPrice: 4749, private: car(82999, 93999, 106999), group: coach(9349, 7149, 5849),
       payOnDay: [['Great Buddha (Kōtoku-in)', 300, 300, 'Adult. Children 6 to 12 ¥150'], ['Hase-dera temple', 400, 400, 'Adult. Children 6 to 11 ¥200'], ['Lunch on Komachi street', 1200, 2000, 'Tofu dishes, curry and sweet potato snacks'], ['Tsurugaoka Hachimangu and Enoshima', 0, 0, 'Free to visit']],
       privateExtras: ['Add Yokohama Chinatown on the way back', 'Pick-up from your hotel in central Tokyo', 'Ride the Enoden train for one stretch'],
       bring: ['Comfortable shoes for steps at Hase-dera and Enoshima', 'Sun cap and water in summer', 'Some cash in yen for entry tickets', 'A light jacket by the sea'],
@@ -149,7 +149,7 @@ export const EXTRA_TOURS = [
   {
     slug: 'nikko-day-tour', name: 'Nikko World Heritage', city: 'Tokyo', citySlug: 'tokyo', from: 'From Tokyo',
     photo: 'kegon-falls', photoAlt: 'Kegon Falls in Nikko', photo2: 'shinkyo-bridge', photo2Alt: 'The red Shinkyō bridge in Nikko',
-    hours: 11, price: '8,499',
+    hours: 11, price: '9,349',
     summary: 'Travel north of Tokyo to Nikko: the carved and gilded Tōshōgū shrine, the red Shinkyō bridge, the hairpin bends of Irohazaka and the 97-metre Kegon Falls.',
     meeting: 'Shinjuku Station', start: '07:30', end: '18:30',
     dayTitle: 'Your day in Nikko',
@@ -160,7 +160,7 @@ export const EXTRA_TOURS = [
     d: {
       h1: 'Nikko Day Tour from Tokyo', seoTitle: 'Nikko Day Tour from Tokyo: Tōshōgū & Kegon Falls',
       duration: '11 hours', durationAdj: 'an 11-hour', distance: 'About 300 km round trip by road', groupSize: SHARED, languages: LANG,
-      childPrice: 6299, private: car(94999, 109999, 124999), group: coach(11999, 9499, 7499),
+      childPrice: 6949, private: car(104999, 120999, 137999), group: coach(13199, 10449, 8249),
       payOnDay: [['Nikko Tōshōgū shrine', 1600, 1600, 'Adult. Children ¥550'], ['Kegon Falls lower deck lift (optional)', 600, 600, 'Adult, return. Children ¥400'], ['Lunch by Lake Chūzenji', 1200, 2200, 'Yuba (tofu skin) dishes. Ask for them without fish stock']],
       privateExtras: ['Add Lake Chūzenji boat ride or Ryūzu Falls', 'Pick-up from your hotel in central Tokyo', 'Slower pace with more stops for elders'],
       bring: ['Warm layer: Lake Chūzenji is about 10°C colder than Tokyo', 'Comfortable shoes for the shrine steps', 'Cash in yen for entry tickets', 'Motion sickness tablets for the Irohazaka bends'],
@@ -171,7 +171,7 @@ export const EXTRA_TOURS = [
   {
     slug: 'kawagoe-day-tour', name: 'Kawagoe Little Edo', city: 'Tokyo', citySlug: 'tokyo', from: 'From Tokyo',
     photo: 'kawagoe-street', photoAlt: 'A rickshaw on a street of old warehouses in Kawagoe', photo2: 'kawagoe-dusk', photo2Alt: 'Kawagoe storehouse street at dusk',
-    hours: 6, price: '4,999',
+    hours: 6, price: '5,499',
     summary: 'Step back 200 years in Kawagoe, an old merchant town about 30 minutes by train from Ikebukuro with clay warehouses, a bell tower, candy alley and Hikawa shrine.',
     meeting: 'Ikebukuro Station', start: '09:30', end: '15:30',
     dayTitle: 'Your day in Kawagoe',
@@ -182,7 +182,7 @@ export const EXTRA_TOURS = [
     d: {
       h1: 'Kawagoe Little Edo Day Trip from Tokyo', seoTitle: 'Kawagoe Little Edo Day Trip from Tokyo',
       duration: '6 hours', durationAdj: 'a 6-hour', distance: 'About 30 km by train each way', groupSize: SMALL, languages: LANG,
-      childPrice: 3499, walking: true, private: walkP(29999, 36999, 44999), group: walkG(4499, 3999, 3499),
+      childPrice: 3849, walking: true, private: walkP(32999, 40699, 49499), group: walkG(4949, 4399, 3849),
       payOnDay: [['Return train Ikebukuro to Kawagoe', 1000, 1100, 'Use a Suica or Pasmo card'], ['Lunch in Kawagoe', 1200, 1800, 'Soba and sweet potato dishes'], ['Old town streets and Hikawa shrine', 0, 0, 'Free to visit']],
       privateExtras: ['Add a rickshaw ride', 'Kimono rental in Kawagoe', 'Private car from your hotel instead of the train'],
       bring: ['Comfortable shoes', 'Suica or Pasmo card', 'Some cash for snacks', 'Umbrella in June'],
@@ -196,7 +196,7 @@ export const EXTRA_TOURS = [
   {
     slug: 'mt-fuji-kawaguchiko-day-tour', name: 'Mt Fuji & Lake Kawaguchiko', city: 'Mt Fuji', citySlug: 'mt-fuji', from: 'From Tokyo',
     photo: 'chureito-pagoda', photoAlt: 'Chureito Pagoda with Mt Fuji behind', photo2: 'oishi-park', photo2Alt: 'Mt Fuji from Oishi Park on Lake Kawaguchiko',
-    hours: 10, price: '6,999',
+    hours: 10, price: '7,699',
     summary: 'The classic Mt Fuji photo day: Chureito Pagoda above Fujiyoshida, the flower gardens of Oishi Park on Lake Kawaguchiko and the spring ponds of Oshino Hakkai.',
     meeting: 'Shinjuku Station', start: '07:30', end: '17:30',
     dayTitle: 'Your day around Lake Kawaguchiko',
@@ -207,7 +207,7 @@ export const EXTRA_TOURS = [
     d: {
       h1: 'Mt Fuji & Lake Kawaguchiko Day Tour from Tokyo', seoTitle: 'Mt Fuji Day Tour: Chureito Pagoda & Kawaguchiko',
       duration: '10 hours', durationAdj: 'a 10-hour', distance: 'About 220 km round trip by road', groupSize: SHARED, languages: LANG,
-      childPrice: 4999, private: car(82999, 96999, 109999), group: coach(9999, 7999, 6499),
+      childPrice: 5499, private: car(90999, 106999, 120999), group: coach(10999, 8799, 7149),
       payOnDay: [['Lunch at Oshino Hakkai', 1200, 2000, 'Grilled rice cakes and tofu snacks. Noodle soups usually contain fish stock'], ['Chureito Pagoda, Oshino Hakkai, Oishi Park', 0, 0, 'Free to visit']],
       privateExtras: ['Add the Kachi Kachi Ropeway or a lake cruise', 'Pick-up from your hotel in central Tokyo', 'Sunrise start for clear views'],
       bring: ['Warm layer', 'Good shoes for the pagoda steps', 'Some cash in yen', 'Sunscreen: the lake is bright on clear days'],
@@ -218,7 +218,7 @@ export const EXTRA_TOURS = [
   {
     slug: 'hakone-day-tour', name: 'Hakone Ropeway & Lake Ashi', city: 'Mt Fuji', citySlug: 'mt-fuji', from: 'From Tokyo',
     photo: 'lake-ashi-ship', photoAlt: 'A pirate ship cruise boat on Lake Ashi', photo2: 'owakudani', photo2Alt: 'Steam vents at Owakudani valley',
-    hours: 10, price: '7,999',
+    hours: 10, price: '8,799',
     summary: 'Ride the Hakone Ropeway over the steaming Owakudani valley, try a black egg, cruise Lake Ashi on a pirate ship and walk to the red gate of Hakone Shrine.',
     meeting: 'Shinjuku Station', start: '08:00', end: '18:00',
     dayTitle: 'Your day in Hakone',
@@ -229,7 +229,7 @@ export const EXTRA_TOURS = [
     d: {
       h1: 'Hakone Day Tour from Tokyo', seoTitle: 'Hakone Day Tour: Ropeway & Lake Ashi Cruise',
       duration: '10 hours', durationAdj: 'a 10-hour', distance: 'About 200 km round trip by road', groupSize: SHARED, languages: LANG,
-      childPrice: 5799, private: car(79999, 92999, 104999), group: coach(10499, 8499, 6999),
+      childPrice: 6399, private: car(87999, 101999, 115999), group: coach(11549, 9349, 7699),
       payOnDay: [['Hakone Ropeway (one way)', 2000, 2000, 'Adult. Children ¥700'], ['Lake Ashi cruise (one way)', 1700, 1700, 'Adult, regular class'], ['Black eggs at Owakudani', 500, 500, 'Sold by the pack, optional'], ['Lunch at Tōgendai', 1200, 2000, 'Limited veg choice, so tell us in advance or carry a snack']],
       privateExtras: ['Add an onsen (hot spring) bath', 'Hakone Open-Air Museum', 'Pick-up from your hotel in central Tokyo'],
       bring: ['Warm layer: it is windy at Owakudani', 'Comfortable shoes', 'Cash in yen for the ropeway and cruise', 'Mask if you are sensitive to sulphur smell'],
@@ -242,7 +242,7 @@ export const EXTRA_TOURS = [
   {
     slug: 'kyoto-arashiyama-kinkakuji-tour', name: 'Arashiyama & Golden Pavilion', city: 'Kyoto', citySlug: 'kyoto', from: 'From Kyoto',
     photo: 'bamboo-grove', photoAlt: 'Path through the Arashiyama bamboo grove', photo2: 'kinkakuji', photo2Alt: 'Kinkaku-ji, the Golden Pavilion, beside its pond',
-    hours: 8, price: '6,999',
+    hours: 8, price: '7,699',
     summary: 'Western Kyoto in a day: the Arashiyama bamboo grove, the Zen garden of Tenryū-ji, the Togetsukyō bridge and Kinkaku-ji, the Golden Pavilion.',
     meeting: 'Kyoto Station', start: '08:30', end: '16:30',
     dayTitle: 'Your day in western Kyoto',
@@ -253,7 +253,7 @@ export const EXTRA_TOURS = [
     d: {
       h1: 'Arashiyama & Kinkaku-ji Day Tour in Kyoto', seoTitle: 'Arashiyama & Golden Pavilion Tour, Kyoto',
       duration: '8 hours', durationAdj: 'an 8-hour', distance: 'Around western Kyoto by road', groupSize: SHARED, languages: LANG,
-      childPrice: 4999, private: car(64999, 74999, 86999), group: coach(7999, 6299, 4999),
+      childPrice: 5499, private: car(71999, 82999, 95999), group: coach(8799, 6949, 5499),
       payOnDay: [['Tenryū-ji garden', 500, 500, 'Adult. Children ¥300'], ['Kinkaku-ji', 500, 500, 'Adult. Children ¥300'], ['Lunch in Arashiyama', 1500, 3000, 'Yudofu (simmered tofu) sets. Ask for a dipping sauce without fish stock'], ['Bamboo grove and Togetsukyō bridge', 0, 0, 'Free to visit']],
       privateExtras: ['Add the Sagano romantic train or a river boat', 'Monkey Park Iwatayama', 'Pick-up from Kyoto or Osaka hotels'],
       bring: ['Comfortable shoes', 'Cash in yen for entry tickets', 'Umbrella in June', 'Light layer for early mornings'],
@@ -264,7 +264,7 @@ export const EXTRA_TOURS = [
   {
     slug: 'fushimi-inari-morning-walk', name: 'Fushimi Inari Early Morning Walk', city: 'Kyoto', citySlug: 'kyoto', from: 'From Kyoto',
     photo: 'hero-torii', photoAlt: 'Tunnel of red torii gates at Fushimi Inari', photo2: 'torii-path', photo2Alt: 'Stone path under the red torii gates',
-    hours: 3.5, price: '3,999',
+    hours: 3.5, price: '4,399',
     summary: 'Beat the crowds at Fushimi Inari: start at 7 am, walk up through thousands of red torii gates to the Yotsutsuji viewpoint over Kyoto, and learn what the gates mean.',
     meeting: 'Inari Station (JR Nara line)', start: '07:00', end: '10:30',
     dayTitle: 'Your morning at Fushimi Inari',
@@ -275,7 +275,7 @@ export const EXTRA_TOURS = [
     d: {
       h1: 'Fushimi Inari Early Morning Walking Tour', seoTitle: 'Fushimi Inari Early Morning Walk, Kyoto',
       duration: '3.5 hours', durationAdj: 'a 3.5-hour', distance: 'About 4 km on foot with steady climbs', groupSize: SMALL, languages: LANG,
-      childPrice: 2799, walking: true, private: walkP(17999, 22999, 27999), group: walkG(3499, 2999, 2799),
+      childPrice: 3099, walking: true, private: walkP(19799, 25299, 30799), group: walkG(3849, 3299, 3099),
       payOnDay: [['Train Kyoto Station to Inari', 150, 150, 'JR Nara line, 5 minutes'], ['Tea or snack break', 300, 800, 'Optional'], ['Fushimi Inari shrine', 0, 0, 'Free to visit, open all hours']],
       privateExtras: ['Go all the way to the summit', 'Add Tōfuku-ji temple nearby'],
       bring: ['Good walking shoes', 'Water', 'Light layer for the early start', 'Small towel in summer'],
@@ -287,7 +287,7 @@ export const EXTRA_TOURS = [
   {
     slug: 'kyoto-temples-gardens-tour', name: 'Kyoto Temples & Gardens', city: 'Kyoto', citySlug: 'kyoto', from: 'From Kyoto',
     photo: 'ginkakuji', photoAlt: 'Moss garden and pond at Ginkaku-ji', photo2: 'nijo-gate', photo2Alt: 'The ornate Karamon gate at Nijō Castle',
-    hours: 8, price: '6,999',
+    hours: 8, price: '7,699',
     summary: "A calmer Kyoto day: Nijō Castle with its singing floors, the moss and sand gardens of Ginkaku-ji, the canal-side Philosopher's Path and Nanzen-ji temple.",
     meeting: 'Kyoto Station', start: '09:00', end: '17:00',
     dayTitle: 'Your day of Kyoto temples and gardens',
@@ -298,7 +298,7 @@ export const EXTRA_TOURS = [
     d: {
       h1: 'Kyoto Temples & Gardens Day Tour', seoTitle: 'Kyoto Temples Tour: Nijō Castle & Ginkaku-ji',
       duration: '8 hours', durationAdj: 'an 8-hour', distance: 'Around central and eastern Kyoto', groupSize: SHARED, languages: LANG,
-      childPrice: 4999, private: car(64999, 74999, 86999), group: coach(7999, 6299, 4999),
+      childPrice: 5499, private: car(71999, 82999, 95999), group: coach(8799, 6949, 5499),
       payOnDay: [['Nijō Castle with Ninomaru Palace', 1300, 1300, 'Adult. Children ¥300 to ¥400'], ['Ginkaku-ji', 1000, 1000, 'Adult. Children ¥500 (from April 2026)'], ['Lunch near Ginkaku-ji', 1200, 2000, 'Tofu and noodle sets'], ["Philosopher's Path and Nanzen-ji grounds", 0, 0, 'Free to visit']],
       privateExtras: ['Add Heian Shrine or Eikan-dō', 'A tea ceremony stop', 'Pick-up from Kyoto or Osaka hotels'],
       bring: ['Socks: you remove shoes in the palace', 'Comfortable shoes', 'Cash in yen for entry tickets', 'Umbrella in June'],
@@ -309,7 +309,7 @@ export const EXTRA_TOURS = [
   {
     slug: 'gion-evening-walk', name: 'Gion Evening Walk', city: 'Kyoto', citySlug: 'kyoto', from: 'From Kyoto',
     photo: 'gion-lane', photoAlt: 'A quiet lane of wooden houses in Gion', photo2: 'yasaka-shrine', photo2Alt: 'Yasaka shrine lit by lanterns at night',
-    hours: 3, price: '3,999',
+    hours: 3, price: '4,399',
     summary: "Walk Kyoto's old geisha district at dusk with a guide: Pontochō alley, the willow-lined Shirakawa canal, the teahouses of Hanamikoji and Yasaka shrine's lanterns.",
     meeting: 'Gion-Shijō Station (exit 7)', start: '17:30', end: '20:30', endPoint: 'Yasaka shrine, Gion',
     dayTitle: 'Your evening in Gion',
@@ -320,7 +320,7 @@ export const EXTRA_TOURS = [
     d: {
       h1: 'Gion Evening Walking Tour in Kyoto', seoTitle: 'Gion Evening Walking Tour in Kyoto, Prices in ₹',
       duration: '3 hours', durationAdj: 'a 3-hour', distance: 'About 3 km on foot', groupSize: SMALL, languages: LANG,
-      childPrice: 2499, walking: true, private: walkP(16999, 21999, 26999), group: walkG(3299, 2999, 2699),
+      childPrice: 2749, walking: true, private: walkP(18699, 24199, 29699), group: walkG(3649, 3299, 2949),
       payOnDay: [['Dinner after the walk', 1500, 3500, 'Veg kaiseki and tofu places in Gion'], ['Gion streets and Yasaka shrine', 0, 0, 'Free to visit']],
       privateExtras: ['Add a maiko dinner show (booked separately)', 'Kimono rental for the evening'],
       bring: ['Comfortable shoes', 'A light layer in spring and autumn', 'Some cash for snacks', 'Respect for the photo rules'],
@@ -332,7 +332,7 @@ export const EXTRA_TOURS = [
   {
     slug: 'kyoto-nara-day-tour', name: 'Kyoto & Nara in One Day', city: 'Kyoto', alsoCity: 'Nara', citySlug: 'kyoto', from: 'From Kyoto or Osaka',
     photo: 'todaiji', photoAlt: 'The Great Buddha Hall of Tōdai-ji in Nara', photo2: 'kiyomizu-autumn', photo2Alt: 'The pagoda of Kiyomizu-dera among red maple leaves',
-    hours: 10, price: '7,499',
+    hours: 10, price: '8,249',
     summary: "Two ancient capitals in one day: the red gates of Fushimi Inari, Kiyomizu-dera's wooden stage, then the deer of Nara Park and the Great Buddha at Tōdai-ji.",
     meeting: 'Kyoto Station', start: '08:30', end: '18:30', endPoint: 'Kyoto Station, or Umeda for Osaka guests',
     dayTitle: 'Your day in Kyoto and Nara',
@@ -343,7 +343,7 @@ export const EXTRA_TOURS = [
     d: {
       h1: 'Kyoto & Nara Day Tour', seoTitle: 'Kyoto & Nara Day Tour: Fushimi Inari & Tōdai-ji',
       duration: '10 hours', durationAdj: 'a 10-hour', distance: 'About 100 km by road', groupSize: SHARED, languages: LANG,
-      childPrice: 5499, private: car(79999, 89999, 101999), group: coach(9499, 7499, 5999),
+      childPrice: 6049, private: car(87999, 98999, 111999), group: coach(10449, 8249, 6599),
       payOnDay: [['Kiyomizu-dera', 500, 500, 'Adult. Children ¥200'], ['Tōdai-ji Great Buddha Hall', 800, 800, 'Adult. Children 6 to 12 ¥400'], ['Deer crackers', 200, 200, 'Optional'], ['Lunch in Higashiyama', 1200, 2000, 'Tofu and noodle sets']],
       privateExtras: ['Add Kasuga Taisha shrine in Nara', 'Pick-up from Kyoto or Osaka hotels', 'Swap Kiyomizu-dera for Kinkaku-ji'],
       bring: ['Comfortable shoes for slopes', 'Cash in yen for entry tickets', 'A bag that closes (deer!)', 'Water in summer'],
@@ -356,7 +356,7 @@ export const EXTRA_TOURS = [
   {
     slug: 'osaka-city-tour', name: 'Osaka City Tour', city: 'Osaka', citySlug: 'osaka', from: 'From Osaka',
     photo: 'umeda-sky', photoAlt: 'The twin towers of the Umeda Sky Building', photo2: 'shinsekai', photo2Alt: 'Shinsekai street and Tsūtenkaku tower',
-    hours: 8, price: '5,499',
+    hours: 8, price: '6,049',
     summary: "Osaka in a day: the castle and its moats, the Umeda Sky Building's floating garden, the retro Shinsekai district and the neon canal of Dotonbori.",
     meeting: 'Osaka Station', start: '09:30', end: '17:30', endPoint: 'Namba, by Dotonbori',
     dayTitle: 'Your day in Osaka',
@@ -367,7 +367,7 @@ export const EXTRA_TOURS = [
     d: {
       h1: 'Osaka City Tour', seoTitle: 'Osaka City Tour: Castle, Umeda Sky & Dotonbori',
       duration: '8 hours', durationAdj: 'an 8-hour', distance: 'Across central Osaka by road', groupSize: SHARED, languages: LANG,
-      childPrice: 3999, private: car(62999, 72999, 84999), group: coach(7499, 5999, 4699),
+      childPrice: 4399, private: car(68999, 79999, 93999), group: coach(8249, 6599, 5149),
       payOnDay: [['Umeda Sky Building rooftop (optional)', 2000, 2000, 'Adult. Children 4 to 12 ¥500'], ['Osaka Castle main tower (optional)', 1200, 1200, 'Adult. Under 15 free with passport'], ['Lunch in Shinsekai', 1000, 1800, 'Okonomiyaki can be made without meat or fish flakes'], ['Dotonbori and castle park', 0, 0, 'Free to visit']],
       privateExtras: ['Add Kaiyūkan aquarium', 'Shopping stop in Shinsaibashi', 'Pick-up from your hotel'],
       bring: ['Comfortable shoes', 'Cash in yen', 'Shopping bag', 'Umbrella in June'],
@@ -378,7 +378,7 @@ export const EXTRA_TOURS = [
   {
     slug: 'osaka-street-food-night-tour', name: 'Osaka Street Food Night', city: 'Osaka', citySlug: 'osaka', from: 'From Osaka',
     photo: 'dotonbori', photoAlt: 'Dotonbori canal and neon signs at night', photo2: 'takoyaki', photo2Alt: 'Takoyaki served on a plate',
-    hours: 3.5, price: '5,499',
+    hours: 3.5, price: '6,049',
     summary: "Eat your way through Japan's food capital at night: Dotonbori and Hōzenji Yokochō, with four tastings that have veg and Jain friendly versions planned in advance.",
     meeting: 'Namba Station (exit 14)', start: '18:00', end: '21:30',
     dayTitle: 'Your food night in Osaka',
@@ -389,7 +389,7 @@ export const EXTRA_TOURS = [
     d: {
       h1: 'Osaka Street Food Night Tour', seoTitle: 'Osaka Street Food Night Tour (Veg Options)',
       duration: '3.5 hours', durationAdj: 'a 3.5-hour', distance: 'About 2 km on foot in Namba', groupSize: SMALL, languages: LANG,
-      childPrice: 3799, walking: true, private: walkP(27999, 36999, 45999), group: walkG(4999, 4599, 4199),
+      childPrice: 4199, walking: true, private: walkP(30799, 40699, 50599), group: walkG(5499, 5049, 4599),
       payOnDay: [['Four tastings', 0, 0, 'Included in the tour price'], ['Extra food and drinks', 500, 1500, 'Optional'], ['Dotonbori streets', 0, 0, 'Free to visit']],
       privateExtras: ['Fully Jain route planned with the shops', 'Add a Dotonbori river cruise'],
       bring: ['An appetite', 'A list of foods you avoid', 'Comfortable shoes', 'Wet wipes'],
@@ -401,7 +401,7 @@ export const EXTRA_TOURS = [
   {
     slug: 'hiroshima-miyajima-day-tour', name: 'Hiroshima & Miyajima', city: 'Osaka', citySlug: 'osaka', from: 'From Osaka by bullet train',
     photo: 'miyajima-torii', photoAlt: 'The floating torii gate of Itsukushima Shrine on Miyajima', photo2: 'hiroshima-dome', photo2Alt: 'The Atomic Bomb Dome in Hiroshima',
-    hours: 12, price: '22,999',
+    hours: 12, price: '25,299',
     summary: 'Ride the Shinkansen from Osaka to Hiroshima: the Peace Memorial Park and Museum, then the ferry to Miyajima and the famous floating torii of Itsukushima Shrine.',
     meeting: 'Shin-Osaka Station (Shinkansen central gate)', start: '07:45', end: '19:45',
     dayTitle: 'Your day in Hiroshima and Miyajima',
@@ -412,12 +412,12 @@ export const EXTRA_TOURS = [
     d: {
       h1: 'Hiroshima & Miyajima Day Tour from Osaka', seoTitle: 'Hiroshima & Miyajima Day Tour from Osaka',
       duration: '12 hours', durationAdj: 'a 12-hour', distance: 'About 330 km each way by Shinkansen', groupSize: SHARED, languages: LANG,
-      childPrice: 12999, unit: 'group',
+      childPrice: 14299, unit: 'group',
       inc: ['Return Shinkansen, Shin-Osaka to Hiroshima (reserved seats)', 'Local transport in Hiroshima and to the ferry', 'Return Miyajima ferry', 'English guide for the whole day'],
       exc: ['Entry tickets and the Miyajima visitor tax', 'Meals and snacks (we suggest veg places)', 'Travel to Shin-Osaka Station', 'Personal shopping'],
       privateBase: ['Your guide meets you at your Osaka hotel', 'Reserved Shinkansen seats together, with a private car or van in Hiroshima'],
-      private: [{ guests: [1, 3], vehicle: 'Your guide + bullet train + local car', total: 149999 }, { guests: [4, 6], vehicle: 'Your guide + bullet train + van', total: 229999 }, { guests: [7, 9], vehicle: 'Your guide + bullet train + van', total: 309999 }],
-      group: [{ guests: [10, 19], vehicle: 'Bullet train + microbus', pp: 21999 }, { guests: [20, 29], vehicle: 'Bullet train + coach', pp: 20499 }, { guests: [30, 45], vehicle: 'Bullet train + coach', pp: 19499 }],
+      private: [{ guests: [1, 3], vehicle: 'Your guide + bullet train + local car', total: 164999 }, { guests: [4, 6], vehicle: 'Your guide + bullet train + van', total: 252999 }, { guests: [7, 9], vehicle: 'Your guide + bullet train + van', total: 340999 }],
+      group: [{ guests: [10, 19], vehicle: 'Bullet train + microbus', pp: 24199 }, { guests: [20, 29], vehicle: 'Bullet train + coach', pp: 22549 }, { guests: [30, 45], vehicle: 'Bullet train + coach', pp: 21449 }],
       payOnDay: [['Peace Memorial Museum', 200, 200, 'Adult. High school ¥100, under 15 free'], ['Itsukushima Shrine', 300, 300, 'Adult. Children ¥100'], ['Miyajima visitor tax', 100, 100, 'Per person, paid with the ferry'], ['Lunch: Hiroshima okonomiyaki', 1200, 1800, 'Ask for no meat, no fish flakes']],
       privateExtras: ['Add the Miyajima ropeway up Mt Misen', 'Start from Kyoto instead of Osaka', 'First-class Green Car seats on request'],
       bring: ['Passport', 'Comfortable shoes', 'Cash in yen for entry tickets', 'Snacks for the train'],
@@ -428,7 +428,7 @@ export const EXTRA_TOURS = [
   {
     slug: 'himeji-kobe-day-tour', name: 'Himeji Castle & Kobe', city: 'Osaka', citySlug: 'osaka', from: 'From Osaka',
     photo: 'himeji-castle', photoAlt: 'Himeji Castle, the White Heron Castle', photo2: 'kobe-port', photo2Alt: 'Kobe waterfront and port tower',
-    hours: 9, price: '7,999',
+    hours: 9, price: '8,799',
     summary: "See Japan's finest original castle, the white Himeji-jō, walk the Kōko-en gardens next door, then visit Kobe's harbour and its Chinatown on the way back to Osaka.",
     meeting: 'Osaka Station', start: '08:30', end: '17:30',
     dayTitle: 'Your day in Himeji and Kobe',
@@ -439,7 +439,7 @@ export const EXTRA_TOURS = [
     d: {
       h1: 'Himeji Castle & Kobe Day Tour from Osaka', seoTitle: 'Himeji Castle & Kobe Day Tour from Osaka',
       duration: '9 hours', durationAdj: 'a 9-hour', distance: 'About 200 km round trip by road', groupSize: SHARED, languages: LANG,
-      childPrice: 5799, private: car(77999, 89999, 101999), group: coach(9999, 7999, 6299),
+      childPrice: 6399, private: car(85999, 98999, 111999), group: coach(10999, 8799, 6949),
       payOnDay: [['Himeji Castle', 2500, 2500, 'Adult rate for visitors from 1 March 2026. Under 18 free'], ['Kōko-en gardens', 400, 400, 'Adult, from 1 March 2026. Under 18 free'], ['Lunch in Himeji', 1000, 1800, 'Noodle and curry sets'], ['Kobe harbour and Chinatown', 0, 0, 'Free to visit']],
       privateExtras: ['Add Kobe’s Ikuta shrine or Nunobiki herb gardens', 'Kobe beef lunch for non-vegetarians in your group', 'Pick-up from your hotel'],
       bring: ['Socks: shoes come off inside the castle', 'Comfortable shoes', 'Cash in yen for entry tickets', 'Water in summer'],
@@ -452,7 +452,7 @@ export const EXTRA_TOURS = [
   {
     slug: 'nara-half-day-tour', name: 'Nara Half Day', city: 'Nara', citySlug: 'nara', from: 'From Osaka or Kyoto',
     photo: 'kasuga-lanterns', photoAlt: 'Rows of bronze lanterns at Kasuga Taisha', photo2: 'nara-buddha', photo2Alt: 'The Great Buddha inside Tōdai-ji',
-    hours: 5, price: '4,999',
+    hours: 5, price: '5,499',
     summary: "A relaxed half day in Nara: meet the bowing deer of Nara Park, see the Great Buddha inside Tōdai-ji and walk the lantern-lined paths of Kasuga Taisha.",
     meeting: 'Kintetsu Nara Station', start: '09:30', end: '14:30',
     dayTitle: 'Your half day in Nara',
@@ -463,7 +463,7 @@ export const EXTRA_TOURS = [
     d: {
       h1: 'Nara Half Day Tour', seoTitle: 'Nara Half Day Tour: Deer Park & Tōdai-ji',
       duration: '5 hours', durationAdj: 'a 5-hour', distance: 'About 4 km on foot', groupSize: SMALL, languages: LANG,
-      childPrice: 3499, walking: true, private: walkP(22999, 27999, 33999), group: walkG(3999, 3599, 3299),
+      childPrice: 3849, walking: true, private: walkP(25299, 30799, 37399), group: walkG(4399, 3949, 3649),
       payOnDay: [['Tōdai-ji Great Buddha Hall', 800, 800, 'Adult. Children 6 to 12 ¥400'], ['Kasuga Taisha inner shrine (optional)', 700, 700, 'Adult'], ['Deer crackers', 200, 200, 'Optional'], ['Lunch in Naramachi', 1000, 1800, 'Veg cafés in the old town']],
       privateExtras: ['Private car from your Osaka or Kyoto hotel', 'Add Isuien garden', 'Slower pace for elders'],
       bring: ['A bag that closes', 'Comfortable shoes', 'Cash in yen for entry tickets', 'Hand wipes after feeding the deer'],
