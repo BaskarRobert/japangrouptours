@@ -457,7 +457,7 @@ export const EXTRA_TOURS = [
     meeting: 'Kintetsu Nara Station', start: '09:30', end: '14:30',
     dayTitle: 'Your half day in Nara',
     highlights: ['Nara Park and over 1,000 free-roaming deer', 'Tōdai-ji and the Great Buddha', 'Kasuga Taisha and its 3,000 lanterns', 'Easy trains from Osaka or Kyoto'],
-    itinerary: [['09:30', 'Kintetsu Nara Station', 'Meet your guide at the station. 40 minutes by train from Osaka Namba or Kyoto.'], ['09:45', 'Nara Park', 'Buy deer crackers and learn how to feed the deer safely.'], ['10:30', 'Tōdai-ji', 'The huge wooden hall and the 15-metre bronze Buddha.'], ['12:00', 'Kasuga Taisha', 'Walk the forest path lined with stone lanterns to the red shrine.'], ['13:15', 'Lunch in Naramachi', 'Old merchant quarter with veg cafés.'], ['14:30', 'Tour ends', 'Back near Kintetsu Nara Station.']],
+    itinerary: [['09:30', 'Kintetsu Nara Station', 'Meet your guide at the station. It is 40 to 45 minutes by train from Osaka Namba or Kyoto.'], ['09:45', 'Nara Park', 'Buy deer crackers and learn how to feed the deer safely.'], ['10:30', 'Tōdai-ji', 'The huge wooden hall and the 15-metre bronze Buddha.'], ['12:00', 'Kasuga Taisha', 'Walk the forest path lined with stone lanterns to the red shrine.'], ['13:15', 'Lunch in Naramachi', 'Old merchant quarter with veg cafés.'], ['14:30', 'Tour ends', 'Back near Kintetsu Nara Station.']],
     included: 'The price covers your guide. Train fares, entry tickets, deer crackers and lunch are paid by you.',
     faq: [['How do we get to Nara?', 'From Osaka Namba take the Kintetsu line to Kintetsu Nara (about 40 minutes). From Kyoto take the Kintetsu Kyoto line (about 45 minutes). We send the exact train on WhatsApp.']],
     d: {

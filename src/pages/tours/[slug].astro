@@ -14,6 +14,8 @@ const fit = FIT[t.slug];
 // Related tours: same city first, then others, four in all.
 const others = [...TOURS.filter((x) => x.slug !== t.slug && (x.city === t.city || x.alsoCity === t.city || x.city === t.alsoCity)), ...TOURS.filter((x) => x.slug !== t.slug && x.city !== t.city && x.alsoCity !== t.city && x.city !== t.alsoCity)].slice(0, 4);
 const price = t.priceNum;
+// Shared groups are smaller on walks, so this row uses the tour's own size.
+const compareRows = COMPARE_ROWS.slice(1).map(([label, a, b, c]) => [label, label === 'Who you travel with' ? `Other travellers, ${d.groupSize.match(/up to \d+/i)[0].toLowerCase()} per group` : a, b, c]);
 const unit = d.unit ?? (d.walking ? 'group' : 'vehicle'); // private tours on foot (or by train) are priced per group
 const carWord = unit === 'group' ? 'group' : 'car';
 const famBasis = d.walking ? 'Your own guide' : unit === 'group' ? 'Your own guide and transport' : 'One vehicle with hotel pick-up';
@@ -34,7 +36,7 @@ const famPrivate = d.private.find((p) => 4 >= p.guests[0] && 4 <= p.guests[1]).t
 
 // Plain-language summary used at the top of the page, in the meta description and for AI answers.
 const fromLc = 'f' + t.from.slice(1);
-const tourName = /tour/i.test(t.name) ? t.name : `${t.name} tour`;
+const tourName = /tour|walk/i.test(t.name) ? t.name : `${t.name} tour`;
 const answer = `The ${tourName} is ${d.durationAdj} guided day trip ${fromLc}, planned for Indian travellers. The guide price for a shared tour is ${inr(price)} per adult and ${inr(d.childPrice)} per child. A private tour is about ${inr(d.private[0].total)} per ${unit} for up to ${d.private[0].guests[1]} guests, and your own group of 10 to 45 pays from about ${inr(from.group)} per person. We confirm the final price on WhatsApp before you pay.`;
 
 const faq = [...d.faq, ...t.faq];
@@ -73,7 +75,7 @@ const guestRows = {
 const sections = [['overview', 'Overview'], ['itinerary', 'Itinerary'], ['prices', 'Prices'], ['included', "What's included"], ['meeting', 'Meeting point'], ['know', 'Good to know'], ['faq', 'FAQ']];
 const pricing = { shared: { adult: price, child: d.childPrice }, private: d.private, group: d.group };
 ---
-<Base title={d.seoTitle.length > 45 ? d.seoTitle : `${d.seoTitle} | Japan Group Tours`} description={`${d.durationAdj[0].toUpperCase() + d.durationAdj.slice(1)} ${tourName} ${fromLc}. Guide prices: shared ${inr(price)} per person, private from ${inr(d.private[0].total)} per ${carWord}, groups from ${inr(from.group)}. Veg food help on request.`} image={ogImg(t.photo)} preload={{ href: img(t.photo, 1600), srcset: srcset(t.photo), sizes: '(max-width: 640px) 100vw, 760px' }} jsonld={jsonld} waText={wa} bodyClass="has-bookbar">
+<Base title={d.seoTitle.length > 45 ? d.seoTitle : `${d.seoTitle} | Japan Group Tours`} description={`${d.durationAdj[0].toUpperCase() + d.durationAdj.slice(1)} ${tourName} ${fromLc}. Shared ${inr(price)} per person, private from ${inr(d.private[0].total)} per ${carWord}, groups from ${inr(from.group)}. Guide prices.`} image={ogImg(t.photo)} preload={{ href: img(t.photo, 1600), srcset: srcset(t.photo), sizes: '(max-width: 640px) 100vw, 760px' }} jsonld={jsonld} waText={wa} bodyClass="has-bookbar">
   <main>
     <PageHead crumbs={[['Tours', '/tours/'], [t.city, `/destinations/${t.citySlug}/`]]} title={d.h1} lead={t.summary}>
       <ul class="facts">
@@ -169,7 +171,7 @@ const pricing = { shared: { adult: price, child: d.childPrice }, private: d.priv
               <thead><tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col">Shared</th><th scope="col">Private</th><th scope="col">Own group</th></tr></thead>
               <tbody>
                 <tr><th scope="row">Price</th><td data-label="Shared">{inr(price)} per adult</td><td data-label="Private">{inr(d.private[0].total)} per {unit}</td><td data-label="Own group">From {inr(from.group)} per person</td></tr>
-                {COMPARE_ROWS.slice(1).map(([label, a, b, c]) => <tr><th scope="row">{label}</th><td data-label="Shared">{a}</td><td data-label="Private">{b}</td><td data-label="Own group">{c}</td></tr>)}
+                {compareRows.map(([label, a, b, c]) => <tr><th scope="row">{label}</th><td data-label="Shared">{a}</td><td data-label="Private">{b}</td><td data-label="Own group">{c}</td></tr>)}
               </tbody>
             </table>
           </div>
@@ -297,7 +299,7 @@ const pricing = { shared: { adult: price, child: d.childPrice }, private: d.priv
           <small data-q-note>2 adults × {inr(price)}</small>
         </div>
         <a class="wa-btn" data-q-wa href={waLink(wa)} target="_blank" rel="noopener"><span class="ico" set:html={WA_ICON} />Get price on WhatsApp</a>
-        <a class="alt" href={`mailto:${EMAIL}?subject=${encodeURIComponent(t.name + ' enquiry')}`}>Or email {EMAIL}</a>
+        <a class="alt" data-q-mail href={`mailto:${EMAIL}?subject=${encodeURIComponent(t.name + ' enquiry')}`}>Or email {EMAIL}</a>
         <ul>
           <li>No payment needed to ask</li>
           <li>Final price confirmed before you pay</li>
@@ -342,6 +344,8 @@ const pricing = { shared: { adult: price, child: d.childPrice }, private: d.priv
     const amount = $<HTMLElement>('[data-q-amount]');
     const basis = $<HTMLElement>('[data-q-basis]');
     const wa = $<HTMLAnchorElement>('[data-q-wa]');
+    const mail = $<HTMLAnchorElement>('[data-q-mail]');
+    const mailTo = mail.href; // address and subject
     const radios = [...box.querySelectorAll<HTMLInputElement>('input[name="bk-type"]')];
     const panels = [...box.querySelectorAll<HTMLElement>('[data-panel]')];
     const inr = (n: number) => '₹' + n.toLocaleString('en-IN');
@@ -476,6 +480,7 @@ const pricing = { shared: { adult: price, child: d.childPrice }, private: d.priv
       dateBox.classList.toggle('filled', !!date || flexible);
       const msg = `Hi, I want to book the ${name} as a ${label} for ${who} on ${date ? fmt(date) : 'a flexible date'}. Estimated total ${inr(sum)}. Please confirm availability, the meeting point, inclusions and meal options.`;
       wa.href = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+      mail.href = `${mailTo}&body=${encodeURIComponent(msg)}`;
     };
     radios.forEach((x) => x.addEventListener('change', update));
     // Price card buttons pick the tour type and jump to the calculator.
