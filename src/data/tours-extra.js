@@ -208,7 +208,7 @@ export const EXTRA_TOURS = [
       h1: 'Mt Fuji & Lake Kawaguchiko Day Tour from Tokyo', seoTitle: 'Mt Fuji Day Tour: Chureito Pagoda & Kawaguchiko',
       duration: '10 hours', durationAdj: 'a 10-hour', distance: 'About 220 km round trip by road', groupSize: SHARED, languages: LANG,
       childPrice: 5499, private: car(90999, 106999, 120999), group: coach(10999, 8799, 7149),
-      payOnDay: [['Lunch at Oshino Hakkai', 1200, 2000, 'Grilled rice cakes and tofu snacks. Noodle soups usually contain fish stock'], ['Chureito Pagoda, Oshino Hakkai, Oishi Park', 0, 0, 'Free to visit']],
+      payOnDay: [['Lunch at Oshino Hakkai', 1200, 2000, 'Grilled rice crackers and tofu snacks. Noodle soups usually contain fish stock'], ['Chureito Pagoda, Oshino Hakkai, Oishi Park', 0, 0, 'Free to visit']],
       privateExtras: ['Add the Kachi Kachi Ropeway or a lake cruise', 'Pick-up from your hotel in central Tokyo', 'Sunrise start for clear views'],
       bring: ['Warm layer', 'Good shoes for the pagoda steps', 'Some cash in yen', 'Sunscreen: the lake is bright on clear days'],
       access: 'Chureito Pagoda has many steps. Oishi Park and Oshino Hakkai are flat.',
