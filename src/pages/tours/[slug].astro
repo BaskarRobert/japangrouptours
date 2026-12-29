@@ -5,7 +5,8 @@ import Icon from '../../components/Icon.astro';
 import TourRow from '../../components/TourRow.astro';
 import { TOURS, INCLUDED, NOT_INCLUDED, EMAIL, WHATSAPP_NUMBER, img, ogImg, srcset, focus, waLink, WA_ICON } from '../../data/site.js';
 import { BOOKING_TYPES, COMPARE_ROWS, CANCELLATION, RATE_DATE, inr, yenToInr, fromPrices } from '../../data/tour-details.js';
-import { FIT, FIT_LABELS, stopPhoto } from '../../data/tour-fit.js';
+import { FIT, FIT_LABELS } from '../../data/tour-fit.js';
+import { stopDetail } from '../../data/day-plan.js';
 export function getStaticPaths() {
   return TOURS.map((t) => ({ params: { slug: t.slug }, props: { t } }));
 }
@@ -75,8 +76,6 @@ const guestRows = {
   private: [['priv', 'Guests', 'Up to 9 people', 4, 1, 9]],
   group: [['group', 'Group size', '10 to 45 guests', 20, 10, 45]],
 };
-// The second photo is left out when the day plan already shows it.
-const side = !t.itinerary.some(([, stop]) => stopPhoto(t.slug, stop) === t.photo2);
 // Key facts under the photos: [icon, big text, small text]
 const [place, exit] = t.meeting.split(/ \(|\)/);
 const endPlace = t.endPoint?.split(',')[0];
@@ -94,12 +93,12 @@ const early = [Math.floor((sh * 60 + sm - 15) / 60), (sh * 60 + sm - 15) % 60].m
 const sections = [['itinerary', 'Your day'], ['suits', 'Who it suits'], ['prices', 'Prices'], ['included', "What's included"], ['meeting', 'Meeting point'], ['know', 'Good to know'], ['faq', 'FAQ']];
 const pricing = { shared: { adult: price, child: d.childPrice }, private: d.private, group: d.group };
 ---
-<Base title={d.seoTitle.length > 45 ? d.seoTitle : `${d.seoTitle} | Japan Group Tours`} description={`${d.durationAdj[0].toUpperCase() + d.durationAdj.slice(1)} ${tourName} ${fromLc}. Shared ${inr(price)} per person, private from ${inr(d.private[0].total)} per ${carWord}, groups from ${inr(from.group)}. Guide prices.`} image={ogImg(t.photo)} preload={{ href: img(t.photo, 1600), srcset: srcset(t.photo), sizes: side ? '(max-width: 640px) 100vw, 760px' : '(max-width: 1160px) 100vw, 1112px' }} jsonld={jsonld} waText={wa} bodyClass="has-bookbar">
+<Base title={d.seoTitle.length > 45 ? d.seoTitle : `${d.seoTitle} | Japan Group Tours`} description={`${d.durationAdj[0].toUpperCase() + d.durationAdj.slice(1)} ${tourName} ${fromLc}. Shared ${inr(price)} per person, private from ${inr(d.private[0].total)} per ${carWord}, groups from ${inr(from.group)}. Guide prices.`} image={ogImg(t.photo)} preload={{ href: img(t.photo, 1600), srcset: srcset(t.photo), sizes: '(max-width: 640px) 100vw, 760px' }} jsonld={jsonld} waText={wa} bodyClass="has-bookbar">
   <main>
     <PageHead crumbs={[['Tours', '/tours/'], [t.city, `/destinations/${t.citySlug}/`]]} title={d.h1} lead={t.summary}>
-      <div class:list={['tour-photos', { solo: !side }]}>
-        <img src={img(t.photo, 1600)} srcset={srcset(t.photo)} sizes={side ? '(max-width: 640px) 100vw, 760px' : '(max-width: 1160px) 100vw, 1112px'} alt={t.photoAlt} style={focus(t.photo)} width="760" height="430" fetchpriority="high" decoding="async" />
-        {side && <img src={img(t.photo2, 1100)} srcset={srcset(t.photo2)} sizes="380px" alt={t.photo2Alt} style={focus(t.photo2)} width="380" height="430" loading="lazy" decoding="async" />}
+      <div class="tour-photos">
+        <img src={img(t.photo, 1600)} srcset={srcset(t.photo)} sizes="(max-width: 640px) 100vw, 760px" alt={t.photoAlt} style={focus(t.photo)} width="760" height="430" fetchpriority="high" decoding="async" />
+        <img src={img(t.photo2, 1100)} srcset={srcset(t.photo2)} sizes="380px" alt={t.photo2Alt} style={focus(t.photo2)} width="380" height="430" loading="lazy" decoding="async" />
       </div>
       <ul class="key-facts">{facts.map(([icon, big, small]) => <li><Icon name={icon} /><p><strong>{big}</strong><span>{small}</span></p></li>)}</ul>
     </PageHead>
@@ -113,10 +112,19 @@ const pricing = { shared: { adult: price, child: d.childPrice }, private: d.priv
         <section id="itinerary" class="anchor">
           <h2>{t.dayTitle}</h2>
           <ol class="day">{t.itinerary.map(([time, stop, about]) => {
-            const photo = stopPhoto(t.slug, stop);
-            return photo
-              ? <li class="day-photo"><img src={img(photo, 800)} srcset={srcset(photo)} sizes="(max-width: 960px) 100vw, 760px" style={focus(photo)} alt="" width="760" height="340" loading="lazy" decoding="async" /><time>{time}</time><div><h3>{stop}</h3><p>{about}</p></div></li>
-              : <li class="day-line"><time>{time}</time><div><h3>{stop}</h3><p>{about}</p></div></li>;
+            const more = stopDetail(t.slug, stop);
+            return (
+              <li class={more?.see ? 'sight' : undefined}>
+                <time>{time}</time>
+                <div>
+                  <h3>{stop}</h3>
+                  <p class="day-do">{about}</p>
+                  {more && <p>{more.text}</p>}
+                  {more?.see && <><h4>What to look for</h4><ul>{more.see.map((x) => <li>{x}</li>)}</ul></>}
+                  {more?.tip && <p class="day-tip"><strong>Tip:</strong> {more.tip}</p>}
+                </div>
+              </li>
+            );
           })}</ol>
           <p class="day-note">{d.distance}. Times are local and can change with traffic and weather.</p>
         </section>
