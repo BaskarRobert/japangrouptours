@@ -10,13 +10,13 @@ const sorts = [
 ];
 const count = (c) => TOURS.filter((t) => t.city === c || t.alsoCity === c).length;
 ---
-<div class="tour-tools" data-tour-tools data-wa={WHATSAPP_NUMBER} data-limit={limit || undefined}>
+<div class:list={['tour-tools', !showHead && 'bare']} data-tour-tools data-wa={WHATSAPP_NUMBER} data-limit={limit || undefined}>
   <div class="section-head">
     {showHead ? <h2>{title}</h2> : <span />}
     <div class="sort">
       <button type="button" class="filter-btn" aria-haspopup="listbox" aria-expanded="false" data-sort-btn>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" /><circle cx="16" cy="7" r="2" /><circle cx="10" cy="17" r="2" /></svg>
-        <span data-sort-label>Sort: Recommended</span>
+        <span><span class="sort-pre">Sort: </span><span data-sort-label>Recommended</span></span>
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
       </button>
       <div class="sort-pop" hidden data-sort-menu>
@@ -110,7 +110,12 @@ const count = (c) => TOURS.filter((t) => t.city === c || t.alsoCity === c).lengt
       result.innerHTML = '';
       const text = document.createElement('span');
       const sortName = state.sort === 'rec' ? '' : ` · sorted by ${((menu.querySelector<HTMLElement>(`[data-sort="${state.sort}"]`)?.dataset.label ?? '')).toLowerCase()}`;
-      text.textContent = `${shown} ${shown === 1 ? 'tour' : 'tours'}${where}${extra ? ` · ${extra}` : ''}${sortName}`;
+      text.textContent = `${shown} ${shown === 1 ? 'tour' : 'tours'}${where}${extra ? ` · ${extra}` : ''}`;
+      // The sort button already shows the order, so only screen readers hear it here.
+      const order = document.createElement('span');
+      order.className = 'sr-only';
+      order.textContent = sortName;
+      text.append(order);
       result.appendChild(text);
       if (state.city !== 'all' || state.date || state.guests) {
         const clear = document.createElement('button');
@@ -148,7 +153,7 @@ const count = (c) => TOURS.filter((t) => t.city === c || t.alsoCity === c).lengt
       const pick = () => {
         state.sort = o.dataset.sort ?? 'rec';
         menu.querySelectorAll('[data-sort]').forEach((x) => x.setAttribute('aria-selected', String(x === o)));
-        label.textContent = 'Sort: ' + (o.dataset.label ?? '');
+        label.textContent = o.dataset.label ?? '';
         open(false);
         btn.focus();
         render(true);
