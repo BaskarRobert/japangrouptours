@@ -137,7 +137,7 @@ const STOPS = {
 
   // Around Tokyo
   'Great Buddha': {
-    text: "The Great Buddha of Kamakura is a bronze statue over 11 metres tall. Work on it began in 1252. It once sat inside a large wooden hall, but storms and a great wave destroyed the building, and the Buddha has sat under the open sky ever since. The calm face is best seen from the front, a little to one side.",
+    text: "The Great Buddha of Kamakura is a bronze statue, 13 metres tall with its base. Work on it began in 1252. It once sat inside a large wooden hall, but storms and a great wave destroyed the building, and the Buddha has sat under the open sky ever since. The calm face is best seen from the front, a little to one side.",
     see: ['The hands resting in the position of meditation', 'The seams in the bronze, which show that it was cast in layers', 'A pair of giant straw sandals hanging on the wall'],
     tip: 'When the inside of the statue is open, you can go in for a small extra fee paid at the entrance.',
   },

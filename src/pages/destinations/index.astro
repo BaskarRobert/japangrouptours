@@ -11,7 +11,7 @@ import { CITIES, img, focus } from '../../data/site.js';
         {CITIES.map((c) => (
           <a class="city-card" href={`/destinations/${c.slug}/`}>
             <img src={img(c.banner, 700)} alt="" style={focus(c.banner)} width="380" height="300" loading="lazy" />
-            <div><h2>{c.name}</h2><p>{c.bestFor}</p><p class="stay">{c.facts.stay}</p></div>
+            <div><h2>{c.name}</h2><p>{c.bestFor}</p><p class="stay">{c.facts.stay[0]}</p></div>
           </a>
         ))}
       </div>
