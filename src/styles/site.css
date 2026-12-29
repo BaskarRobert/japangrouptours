@@ -936,19 +936,17 @@ html.menu-open .wa-float { display: none; }
   .tour-tools.bare .chips { margin-top: 0; padding-right: 215px; gap: 8px; }
   .tour-tools.bare .chip { padding: 8px 14px; }
 }
-/* No heading above the filters: the sort button shares a row with the tour count. */
+/* No heading above the filters: the sort button sits beside the city buttons. Small screens show only its icon. */
 @media (max-width: 960px) {
   .tour-tools.bare { position: relative; }
-  .tour-tools.bare .section-head { position: absolute; right: 0; bottom: 0; }
-  .tour-tools.bare .chips { margin-top: 0; }
-  .tour-tools.bare .result-line { flex-wrap: wrap; gap: 0 12px; min-height: 44px; margin-top: 14px; padding-right: 205px; }
+  .tour-tools.bare .section-head { position: absolute; right: 0; top: -2px; }
+  .tour-tools.bare .chips { margin: 0 54px 0 0; padding-right: 0; }
+  .tour-tools.bare .filter-btn { width: 44px; height: 44px; padding: 0; justify-content: center; background: #fff; }
+  .tour-tools.bare .filter-btn > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tour-tools.bare .filter-btn .chev { display: none; }
+  .tour-tools.bare .filter-btn.on { background: var(--blue); border-color: var(--blue); color: #fff; }
 }
-@media (max-width: 640px) {
-  .tour-tools.bare .sort-pre { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .tour-tools.bare .filter-btn { padding-left: 14px; padding-right: 14px; gap: 8px; }
-  .tour-tools.bare .result-line { padding-right: 186px; }
-}
-@media (max-width: 385px) { .tour-tools.bare .filter-btn > svg:first-child { display: none; } }
+.result-line.quiet { min-height: 0; margin-top: 4px; }
 .price-note { margin: 20px 0 0; font-size: 15.5px; line-height: 1.5; color: var(--muted); }
 
 /* ---- Destination pages ---- */
