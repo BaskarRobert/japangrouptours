@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
+import Icon from '../../components/Icon.astro';
 import TourRow from '../../components/TourRow.astro';
 import { CITIES, TOURS, img, ogImg, srcset, focus } from '../../data/site.js';
 export function getStaticPaths() {
@@ -19,7 +20,7 @@ const hero = c.hero || c.banner;
 
     <section class="container" aria-label="Quick facts">
       <dl class="dfacts">
-        {[['How long', c.facts.stay], ['Getting there', c.facts.reach], ['Best months', c.facts.months], ['Veg food', c.facts.veg]].map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+        {[['clock', 'How long', c.facts.stay], [c.facts.reach[2], 'Getting there', c.facts.reach], ['calendar', 'Best months', c.facts.months], ['veg', 'Veg food', c.facts.veg]].map(([icon, label, [big, small]]) => <div><Icon name={icon} /><dt>{label}</dt><dd><strong>{big}</strong><span>{small}</span></dd></div>)}
       </dl>
     </section>
 

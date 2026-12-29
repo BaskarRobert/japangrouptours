@@ -143,7 +143,7 @@ export const NOT_INCLUDED = ['Meals and snacks (we suggest veg and Jain places)'
 export const CITIES = [
   { slug: 'tokyo', name: 'Tokyo', photo: PHOTOS.tokyoCity, banner: PHOTOS.tokyo, hero: 'shibuya-neon',
     intro: 'Tokyo is where most Indian travellers start their Japan trip. It mixes quiet temples and shrines with neon streets, great shopping and some of the easiest vegetarian food in Japan.',
-    facts: { stay: '3 to 4 nights', reach: 'Fly in to Haneda or Narita', months: 'Late March to April, November', veg: 'Easy, many Indian restaurants' },
+    facts: { stay: ['3 to 4 nights', 'With one day trip'], reach: ['Fly in', 'To Haneda or Narita airport', 'plane'], months: ['Late March to April', 'Also good in November'], veg: ['Easy to find', 'Many Indian restaurants'] },
     sights: [
       { name: 'Asakusa and Sensō-ji', photo: 'sensoji-gate', alt: 'Gate at Sensō-ji temple in Asakusa', text: 'The oldest temple in Tokyo, with a street of snack and gift shops.', fee: 'Free', time: '1 to 1.5 hours' },
       { name: 'Shibuya Crossing', photo: 'shibuya-crossing', alt: 'People on the Shibuya scramble crossing at night', text: 'The famous crossing, best after dark when the signs light up.', fee: 'Free', time: 'About 1 hour' },
@@ -155,7 +155,7 @@ export const CITIES = [
     bestFor: 'First-time visitors, shopping, food and city life' },
   { slug: 'mt-fuji', name: 'Mt Fuji', photo: PHOTOS.fujiCity, banner: PHOTOS.fuji,
     intro: "Mt Fuji is Japan's highest and most famous mountain. A day trip from Tokyo takes you to the lakes and viewpoints at its base, with Hakone's hot springs nearby.",
-    facts: { stay: 'Day trip or 1 night', reach: 'About 2 hours by road from Tokyo', months: 'November to February for clear views', veg: 'Few choices, plan ahead' },
+    facts: { stay: ['Day trip', 'Or stay 1 night'], reach: ['About 2 hours', 'By road from Tokyo', 'car'], months: ['Nov to Feb', 'For clear views of Mt Fuji'], veg: ['Few choices', 'Plan ahead'] },
     sights: [
       { name: 'Chureito Pagoda', photo: 'chureito-pagoda', alt: 'Chureito Pagoda with Mt Fuji behind', text: 'The classic pagoda and mountain view, up about 400 steps.', fee: 'Free', time: '1 to 1.5 hours' },
       { name: 'Lake Kawaguchiko', photo: 'oishi-park', alt: 'Mt Fuji from Oishi Park on Lake Kawaguchiko', text: 'Lakeside gardens at Oishi Park, with lavender in summer.', fee: 'Free', time: '1 to 2 hours' },
@@ -167,7 +167,7 @@ export const CITIES = [
     bestFor: 'Nature, photos and a break from the city' },
   { slug: 'kamakura', name: 'Kamakura', photo: 'kamakura-buddha', banner: 'kamakura-buddha',
     intro: 'Kamakura is a seaside town about an hour by train from Tokyo, known for its 13-metre Great Buddha. Old temples, a lively snack street and the island of Enoshima fit into one day.',
-    facts: { stay: 'Day trip from Tokyo', reach: 'About 1 hour by train from Tokyo', months: 'June and November to February', veg: 'Tofu, curry and sweet potato snacks' },
+    facts: { stay: ['Day trip', 'From Tokyo'], reach: ['About 1 hour', 'By train from Tokyo', 'train'], months: ['June', 'Also November to February'], veg: ['Tofu and curry', 'And sweet potato snacks'] },
     sights: [
       { name: 'The Great Buddha', photo: 'kamakura-buddha', alt: 'The Great Buddha of Kamakura', text: 'A 13-metre bronze Buddha that sits in the open air.', fee: '¥300', time: 'About 45 minutes' },
       { name: 'Hase-dera temple', photo: 'hasedera-gate', alt: 'The lantern and pine tree at the gate of Hase-dera', text: 'Gardens, a cave and a view over the sea.', fee: '¥400', time: 'About 1 hour' },
@@ -177,7 +177,7 @@ export const CITIES = [
     bestFor: 'Temples, the sea and an easy day out of Tokyo' },
   { slug: 'kyoto', name: 'Kyoto', photo: PHOTOS.kyotoCity, banner: PHOTOS.kyoto,
     intro: "Kyoto was Japan's capital for over a thousand years. Its temples, shrines and old wooden streets make it the best place to see traditional Japan.",
-    facts: { stay: '2 to 3 nights', reach: '2 hours 15 minutes by bullet train from Tokyo', months: 'Early April and November', veg: 'Good, plus temple food' },
+    facts: { stay: ['2 to 3 nights', 'With a day in Nara'], reach: ['2 h 15 min', 'By bullet train from Tokyo', 'train'], months: ['Early April', 'Also good in November'], veg: ['Good', 'Plus temple food'] },
     sights: [
       { name: 'Fushimi Inari shrine', photo: 'torii-path', alt: 'Red torii gates at Fushimi Inari', text: 'Thousands of red gates up a hillside. Quietest before 8 am.', fee: 'Free', time: '1 to 2 hours' },
       { name: 'Kiyomizu-dera temple', photo: 'kiyomizu', alt: 'The red halls and pagoda of Kiyomizu-dera', text: 'A wooden temple stage above the city, with old shopping lanes below.', fee: '¥500', time: 'About 1.5 hours' },
@@ -189,7 +189,7 @@ export const CITIES = [
     bestFor: 'Temples, culture and history' },
   { slug: 'osaka', name: 'Osaka', photo: PHOTOS.osakaCity, banner: PHOTOS.osaka,
     intro: "Osaka is Japan's food capital and a lively, friendly city. It is also the easiest base for day trips to Kyoto and Nara.",
-    facts: { stay: '1 to 2 nights', reach: 'About 30 minutes by train from Kyoto', months: 'Early April and November', veg: 'Indian restaurants, ask first at food stalls' },
+    facts: { stay: ['1 to 2 nights', 'Easy base for Nara and Kyoto'], reach: ['30 minutes', 'By train from Kyoto', 'train'], months: ['Early April', 'Also good in November'], veg: ['Indian restaurants', 'Ask first at food stalls'] },
     sights: [
       { name: 'Osaka Castle', photo: 'view5', alt: 'Osaka Castle above its stone walls', text: 'A grand castle in a large park. The park is free.', fee: 'Tower ¥1,200', time: 'About 1.5 hours' },
       { name: 'Dotonbori', photo: 'dotonbori', alt: 'Neon signs along Dotonbori in Osaka', text: 'Bright signs, a canal and street food. Go in the evening.', fee: 'Free', time: '1 to 2 hours' },
@@ -199,7 +199,7 @@ export const CITIES = [
     bestFor: 'Food, nightlife and day trips' },
   { slug: 'nara', name: 'Nara', photo: PHOTOS.naraCity, banner: PHOTOS.nara,
     intro: "Nara was Japan's first permanent capital. Today it is loved for the deer that roam its park and for some of the country's oldest temples.",
-    facts: { stay: 'Half day or full day', reach: 'Under 1 hour by train from Osaka or Kyoto', months: 'April and November', veg: 'Few choices, ask first' },
+    facts: { stay: ['Half or full day', 'Sights are close together'], reach: ['Under 1 hour', 'By train from Osaka or Kyoto', 'train'], months: ['April', 'Also good in November'], veg: ['Few choices', 'Ask first'] },
     sights: [
       { name: 'Nara Park and its deer', photo: 'view6', alt: 'A deer in Nara Park', text: 'Hundreds of deer walk freely here. Deer crackers cost ¥200.', fee: 'Free', time: '1 to 1.5 hours' },
       { name: 'Tōdai-ji and the Great Buddha', photo: 'todaiji', alt: 'The Great Buddha Hall of Tōdai-ji', text: 'A giant wooden hall with one of the largest Buddhas in Japan.', fee: '¥800', time: 'About 1 hour' },
