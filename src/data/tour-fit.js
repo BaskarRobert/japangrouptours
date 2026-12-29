@@ -150,7 +150,7 @@ export const STOP_PHOTOS = {
   'Chureito Pagoda': 'chureito-pagoda', 'Oshino Hakkai': 'oshino-hakkai', 'Oishi Park': 'oishi-park',
   'Lake Kawaguchiko': 'hero-fuji', 'Lake Ashi, Hakone': 'day-hakone', 'Hakone Shrine': 'day-hakone',
   'Owakudani': 'owakudani', 'Lake Ashi cruise': 'lake-ashi-ship',
-  'Asakusa and Sensō-ji': 'sensoji-gate', 'Sensō-ji temple': 'sensoji-pagoda', 'Tokyo Tower': 'day-tokyo', 'Shibuya Crossing': 'shibuya-crossing',
+  'Asakusa and Sensō-ji': 'sensoji-gate', 'Sensō-ji temple': 'sensoji-pagoda', 'Tofu and vegetable tempura': 'tofu', 'Tokyo Tower': 'day-tokyo', 'Shibuya Crossing': 'shibuya-crossing',
   'teamLab Planets': 'teamlab-lamps', 'Rainbow Bridge views': 'rainbow-bridge',
   'Great Buddha': 'kamakura-buddha', 'Hase-dera temple': 'hasedera-gate', 'Komachi street and lunch': 'hachimangu', 'Enoshima': 'enoshima',
   'Shinkyō bridge': 'shinkyo-bridge', 'Kegon Falls': 'kegon-falls', 'Kurazukuri street': 'kawagoe-street',
