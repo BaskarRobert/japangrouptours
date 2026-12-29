@@ -6,12 +6,12 @@ const STOPS = {
   'Chureito Pagoda': {
     text: "This is the view you have seen on postcards: a red five-storey pagoda in front, the town of Fujiyoshida below, and Mt Fuji filling the sky behind. The pagoda stands in a hillside park above Arakura Fuji Sengen Shrine and was built in the early 1960s as a peace memorial. The photo spot is a deck just above and behind the pagoda.",
     see: ['The red shrine gate at the bottom, which frames Mt Fuji', 'The viewing deck behind the pagoda', 'Cherry trees around the pagoda in mid April and red leaves in November'],
-    tip: 'There are 398 steps. A sloping path also goes up, so guests who do not like steps can walk that way slowly.',
+    tip: 'There are 398 steps up to the viewing deck. A zigzag road also goes up as far as the pagoda, and from there one more flight of steps leads to the deck.',
   },
   'Oshino Hakkai': {
-    text: "Oshino Hakkai means the eight ponds of Oshino. Snow and rain that fall on Mt Fuji sink into the old lava, travel underground for many years and come up here as very clear, cold water. Pilgrims once washed in these ponds before climbing the mountain. The ponds are part of the Mt Fuji World Heritage site.",
+    text: "Oshino Hakkai means the eight ponds of Oshino. Snow and rain that fall on Mt Fuji sink into the old lava, travel underground for about 80 years and come up here as very clear, cold water. Pilgrims once washed in these ponds before climbing the mountain. The ponds are part of the Mt Fuji World Heritage site.",
     see: ['Deep blue ponds so clear that you can see the fish and the bottom', 'Thatched farmhouses and a wooden water wheel', 'Mt Fuji above the roofs on a clear day'],
-    tip: 'Small shops sell grilled rice cakes, tofu and local pickles. Noodle soups usually contain fish stock, so ask your guide before you order.',
+    tip: 'Small shops sell grilled rice crackers and other snacks. Noodle soups usually contain fish stock, so ask your guide before you order.',
   },
   'Oishi Park': {
     text: "Oishi Park is a flower garden on the north shore of Lake Kawaguchiko. From here you look straight across the water to Mt Fuji, with nothing in between. The path is flat and runs along the lake, so it is easy for elders and pushchairs.",
@@ -40,12 +40,12 @@ const STOPS = {
     tip: 'The open deck has the best view, but it is windy. Bring a jacket even in spring.',
   },
   'Hakone Shrine': {
-    text: "A priest founded this shrine in the year 757. Samurai lords later came here to pray for victory before a battle. Tall cedar trees line the stone steps up to the red main hall. Below, at the edge of the lake, stands the famous red gate, called the Gate of Peace.",
-    see: ['The red gate standing in Lake Ashi', 'The stone steps between giant cedars', 'The smaller shrine next door, for the nine-headed dragon of the lake'],
+    text: "A priest founded this shrine in the year 757. Minamoto no Yoritomo, who later became shōgun, found shelter here after losing a battle, and he and his men came back to pray for many years. At the edge of the lake stands the famous red gate, called the Gate of Peace. It was built in 1952 to mark the peace treaty after the war.",
+    see: ['The red gate standing in Lake Ashi', 'The stone steps up to the red main hall', 'The smaller shrine in the same grounds, for the nine-headed dragon of the lake'],
     tip: 'There is often a queue for photos at the lake gate. Your guide tells you whether to go there first or visit the shrine first.',
   },
   'Lake Ashi, Hakone': {
-    text: "Lake Ashi lies inside the old volcano of Hakone and was made by an eruption about 3,000 years ago. Forested hills rise on all sides. At the south end, the red gate of Hakone Shrine stands in the water, and old cedar trees line the road beside the lake.",
+    text: "Lake Ashi lies inside the old volcano of Hakone and was made by an eruption about 3,000 years ago. Forested hills rise on all sides. At the south end, the red gate of Hakone Shrine stands in the water.",
     see: ['The red gate in the lake', 'Sightseeing boats built like old sailing ships', 'Mt Fuji behind the hills when the sky is clear'],
     tip: 'If you want to take the boat, tell us when you ask for the price, so we can plan it and add the ticket.',
   },
@@ -85,13 +85,13 @@ const STOPS = {
   'teamLab Planets': {
     text: "teamLab Planets is a digital art museum that you walk through with your body, not just your eyes. You take off your shoes at the entrance. In one room you walk through water up to your knees while fish made of light swim around you. In others you stand among thousands of hanging lights or real flowers.",
     see: ['The water room with moving fish and flowers of light', 'The mirror room full of hanging lights', 'The garden of real hanging orchids'],
-    tip: 'Wear trousers or shorts that roll up above the knee. Some floors are mirrors, so skirts are not a good idea.',
+    tip: 'Wear trousers that roll up above the knee. Some floors are mirrors, so if you come in a skirt, you can borrow shorts or a wrap there for free.',
   },
   'Lunch in Toyosu or Odaiba': { text: "Both areas are close to the museum and have large malls with many restaurants under one roof, so a family can eat different things together. Tell us your food needs before the day." },
   'Odaiba': {
     text: "Odaiba is a man-made island in Tokyo Bay. Its name comes from the small forts with cannons that were built here in the 1850s to guard the city. Today it is a wide, open area with a beach, a seaside park and shopping malls. It is a good place for children to run around.",
-    see: ['A smaller copy of the Statue of Liberty, about 12 metres tall', 'Rainbow Bridge with the city behind it', 'The sandy beach and wooden walkway'],
-    tip: 'The beach is for walking and photos. Swimming is normally not allowed.',
+    see: ['A smaller copy of the Statue of Liberty, about 11 metres tall', 'Rainbow Bridge with the city behind it', 'The sandy beach and wooden walkway'],
+    tip: 'The beach is for walking and photos. Swimming is not allowed.',
   },
   'Rainbow Bridge views': {
     text: "The Yurikamome is a train without a driver that runs high above the streets. On the way back it crosses Tokyo Bay on Rainbow Bridge, which opened in 1993, and then makes a big loop down to the city. You see the harbour, the beach and the towers of central Tokyo from your seat.",
@@ -105,7 +105,7 @@ const STOPS = {
   },
   'tokyo-vegetarian-food-tour/Sensō-ji temple': {
     text: "After the food, you walk through the grounds of Tokyo's oldest temple. The story says that in the year 628 two fishermen brothers found a small golden statue of Kannon, the goddess of mercy, in the river nearby, and the temple was built for her.",
-    see: ['The great main hall and its painted ceiling', 'The five-storey pagoda', 'The incense burner, where people wave the smoke over themselves for good health'],
+    see: ['The great main hall', 'The five-storey pagoda', 'The incense burner, where people wave the smoke over themselves for good health'],
     tip: 'Try an omikuji paper fortune. If it is bad, tie it on the rack and leave the bad luck there.',
   },
   'Train to Ueno': { text: "You take the Ginza line, and this exact part, from Asakusa to Ueno, is the oldest subway in Asia. It opened in 1927. It is also a good first lesson in using a train card, the ticket gates and the signs." },
@@ -115,7 +115,7 @@ const STOPS = {
     tip: 'The Tokyo National Museum is in the same park. It is a good place to come back to in the afternoon.',
   },
   'Ameyoko market': {
-    text: "Ameyoko is a loud, friendly market street that runs beside the train tracks from Ueno to Okachimachi. It grew from a street market after the war, when sweets and American goods were sold here. Today around 400 small shops sell snacks, spices, shoes, bags and cosmetics.",
+    text: "Ameyoko is a loud, friendly market street that runs beside the train tracks from Ueno to Okachimachi. It grew from a street market after the war, when sweets and American goods were sold here. Today hundreds of small shops sell snacks, spices, shoes, bags and cosmetics.",
     see: ['Fruit stalls selling cut melon and strawberries on a stick', 'Shops with nuts, dried fruit and tea', 'Sellers calling out their prices'],
     tip: 'Keep some coins and small notes ready, because some stalls take only cash.',
   },
@@ -138,7 +138,7 @@ const STOPS = {
   // Around Tokyo
   'Great Buddha': {
     text: "The Great Buddha of Kamakura is a bronze statue, 13 metres tall with its base. Work on it began in 1252. It once sat inside a large wooden hall, but storms and a great wave destroyed the building, and the Buddha has sat under the open sky ever since. The calm face is best seen from the front, a little to one side.",
-    see: ['The hands resting in the position of meditation', 'The seams in the bronze, which show that it was cast in layers', 'A pair of giant straw sandals hanging on the wall'],
+    see: ['The hands resting in the position of meditation', 'A pair of giant straw sandals, 1.8 metres long, hanging on the corridor wall to the right of the statue'],
     tip: 'When the inside of the statue is open, you can go in for a small extra fee paid at the entrance.',
   },
   'Hase-dera temple': {
@@ -148,16 +148,16 @@ const STOPS = {
   },
   'Komachi street and lunch': {
     text: "Komachi street is a narrow lane of cafés, snack shops and small craft shops near Kamakura Station. At the end of it is Tsurugaoka Hachimangū, the most important shrine in the city. Minamoto no Yoritomo, the first shōgun of Kamakura, moved it here in 1180, when this small town ruled Japan.",
-    see: ['The wide stone steps up to the red main hall', 'The lotus ponds near the entrance', 'Purple sweet potato snacks and matcha ice cream on Komachi street'],
-    tip: 'Eating while walking is not good manners here. Finish your snack in front of the shop.',
+    see: ['The wide stone steps up to the red main hall', 'The two ponds near the entrance', 'Purple sweet potato snacks and matcha ice cream on Komachi street'],
+    tip: 'The lane is narrow and busy, so please finish your snack in front of the shop.',
   },
   'Enoshima': {
     text: "Enoshima is a small island joined to the coast by a bridge. It is dedicated to Benzaiten, the goddess of music, learning and good fortune, who came to Japan from India, where she is Saraswati. Enoshima Shrine has three separate halls, and the path between them climbs past shops, gardens and sea views.",
-    see: ['The three halls of Enoshima Shrine', 'The bronze gate and the busy shopping lane behind it', 'Mt Fuji across the sea on clear days, best in winter'],
+    see: ['The three halls of Enoshima Shrine', 'The busy shopping lane that climbs up from the bridge', 'Mt Fuji across the sea on clear days, best in winter'],
     tip: 'There are many steps, but paid outdoor escalators cover most of the way up.',
   },
   'Shinkyō bridge': {
-    text: "Shinkyō means sacred bridge. The red bridge crosses the Daiya river at the entrance to the shrines of Nikko. An old story says that the monk who founded Nikko could not cross the river, and two snakes formed a bridge for him. For a long time only the shōgun and his messengers were allowed to use it.",
+    text: "Shinkyō means sacred bridge. The red bridge crosses the Daiya river at the entrance to the shrines of Nikko. An old story says that the monk who founded Nikko could not cross the river, and two snakes formed a bridge for him. The bridge you see today was rebuilt in 1904.",
     see: ['The red curve of the bridge against the green river', 'The forest behind it, bright red and yellow in late October and early November'],
     tip: 'The best photo is from the road bridge next to it, so you do not need a ticket.',
   },
@@ -179,10 +179,10 @@ const STOPS = {
   },
   'Candy alley': {
     text: "Kashiya Yokochō is a short stone-paved lane of small sweet shops. After the great earthquake of 1923 stopped the sweet makers in Tokyo, this lane supplied sweets to the capital. The shops still sell the simple candies that Japanese grandparents bought as children.",
-    see: ['Hard candy in bright colours and shapes', 'Sweet potato chips, cakes and ice cream', 'Very long sticks of fu-gashi, a light brown sugar snack'],
-    tip: 'Many sweets cost very little, so it is a fun place to give children some coins of their own.',
+    see: ['Hard candy in bright colours and shapes', 'Sweet potato chips, cakes and ice cream'],
+    tip: 'Many sweets cost very little, so it is a fun place to give children some coins of their own. The shops usually close by 17:00, and some close on Monday or Wednesday.',
   },
-  'kawagoe-day-tour/Lunch': { text: "Kawagoe's sandy soil is good for sweet potatoes, and restaurants here use them in rice, tempura, noodles and desserts. Tell us if you avoid root vegetables or fish stock, and we choose a place that can help." },
+  'kawagoe-day-tour/Lunch': { text: "Kawagoe is known for its sweet potatoes, and restaurants here use them in rice, tempura, noodles and desserts. Tell us if you avoid root vegetables or fish stock, and we choose a place that can help." },
   'Hikawa shrine': {
     text: "Hikawa Shrine is said to be about 1,500 years old. It is dedicated to a family of gods, with two married couples among them, so people come here to pray for a good marriage and a happy home. The wooden gate at the entrance is about 15 metres tall, one of the largest of its kind in Japan.",
     see: ['The giant wooden gate', 'A tunnel of small wooden wish plaques', 'Hundreds of glass wind chimes in summer', 'Paper fortunes inside little red fish, which you catch with a rod'],
@@ -223,13 +223,13 @@ const STOPS = {
   },
   'Lunch and craft shops': {
     text: "Ninenzaka and Sannenzaka are two old stone lanes with steps that lead down from Kiyomizu-dera. The wooden houses on both sides are now tea rooms, pottery shops and sweet shops. The area is protected, so it keeps its old look.",
-    see: ['Yasaka Pagoda, 46 metres tall, rising above the roofs', 'Kiyomizu pottery, made in this area for hundreds of years', 'Yatsuhashi, a soft Kyoto sweet with cinnamon and red bean paste'],
-    tip: 'Old people say that if you fall on Sannenzaka you have three years of bad luck. Wear shoes with a good grip.',
+    see: ['Yasaka Pagoda, 46 metres tall, rising above the roofs', 'Kiyomizu pottery, the local style of ceramics', 'Yatsuhashi, a soft Kyoto sweet with cinnamon and red bean paste'],
+    tip: 'An old belief says that falling on Sannenzaka brings very bad luck within three years. Wear shoes with a good grip.',
   },
   'Gion': {
-    text: "Gion is Kyoto's best known geisha district. In Kyoto they are called geiko, and the young ones in training are maiko. They perform music and dance for guests in private tea houses. The long wooden houses with bamboo screens on the main street, Hanamikōji, look much as they did a hundred years ago.",
-    see: ['Wooden tea houses with paper lanterns and bamboo screens', 'Name plates by the doors, which show the geiko and maiko who live there', 'Kennin-ji, the oldest Zen temple in Kyoto, at the end of the street'],
-    tip: 'Do not stop, touch or follow a geiko or maiko for a photo. The small side lanes are private and closed to visitors.',
+    text: "Gion is Kyoto's best known geisha district. In Kyoto they are called geiko, and the young ones in training are maiko. They perform music and dance for guests in private tea houses. The long wooden houses with bamboo screens on the main street, Hanamikōji, keep the old look of the area.",
+    see: ['Wooden tea houses with paper lanterns and bamboo screens', 'Kennin-ji, said to be the oldest Zen temple in Kyoto, at the end of the street'],
+    tip: 'Do not stop, touch or follow a geiko or maiko for a photo. Some side lanes are private, and visitors who enter can be fined up to ¥10,000.',
   },
   'kyoto-nara-day-tour/Lunch': { text: "The streets below Kiyomizu-dera have many tofu, noodle and curry restaurants. After lunch you rest in the vehicle on the way to Nara, which was the capital of Japan before Kyoto." },
   'Bamboo grove': {
@@ -240,11 +240,11 @@ const STOPS = {
   'Tenryū-ji': {
     text: "Tenryū-ji means the temple of the heavenly dragon. The shōgun Ashikaga Takauji built it in 1339 in memory of an emperor. Fires destroyed the buildings many times, but the garden still has its design from the 1300s. The hills of Arashiyama behind the pond are part of the picture, a trick called borrowed scenery.",
     see: ['The pond with its rocks placed like a waterfall', 'The hills behind the garden, pink in April and red in November', 'The big painting of Daruma, the founder of Zen, in the entrance hall'],
-    tip: 'Sit on the wooden edge of the main hall for a few minutes. The garden was made to be looked at from there.',
+    tip: 'The wide veranda of the main hall faces the pond. Stay there for a few minutes and take in the whole garden.',
   },
   'Togetsukyō bridge and lunch': {
     text: "Togetsukyō means the bridge that crosses the moon. An emperor gave it this name when he saw the moon move over the bridge at night. It is about 155 metres long and crosses the wide river in front of the green hills. The streets around it are full of cafés and tofu restaurants.",
-    see: ['The hills behind the bridge, pink in early April and red in late November', 'Small wooden boats on the river', 'Yudōfu, soft tofu warmed in a pot, the local dish'],
+    see: ['The hills behind the bridge, pink in early April and red in late November', 'Small wooden boats on the river', 'Yudōfu, soft tofu warmed in a pot, a Kyoto speciality'],
     tip: 'Yudōfu is often cooked with a seaweed or fish stock. Tell us if you are strict vegetarian and we ask for you.',
   },
   'Drive to Kinkaku-ji': { text: "Kinkaku-ji is in the north-west of the city, away from the train lines, so it is much easier to reach by road." },
@@ -256,64 +256,64 @@ const STOPS = {
   'Nijō Castle': {
     text: "Tokugawa Ieyasu, the first shōgun of the Edo period, built Nijō Castle in 1603 as his home in Kyoto. In 1867 the last shōgun announced here that he would give power back to the emperor, so the age of the samurai rulers began and ended in this place. It is a World Heritage site.",
     see: ['The Karamon gate with gold and coloured carvings', 'Rooms with painted tigers and pine trees on gold walls', 'The floors that sing like a bird when you walk on them', 'The pond garden beside the palace'],
-    tip: 'You take off your shoes inside, so wear warm socks in winter. Photos are not allowed in the palace rooms.',
+    tip: 'You take off your shoes inside, so wear warm socks in winter. Photos are not allowed in the palace rooms. The palace is closed on Tuesdays in January, July, August and December, and the castle from 29 to 31 December.',
   },
   'Drive to eastern Kyoto': { text: "You cross the city and the Kamo river to the foot of the eastern hills, where many of Kyoto's quiet temples stand." },
   'kyoto-temples-gardens-tour/Lunch': { text: "The lane up to the temple has small family restaurants. Kyoto is known for its tofu and vegetables, and thick udon noodles are the local choice near the temple. Ask your guide to check the stock if you do not eat fish." },
   'Ginkaku-ji': {
     text: "Ginkaku-ji is called the Silver Pavilion, but it was never covered in silver. The shōgun Ashikaga Yoshimasa built it in 1482 as a quiet home, and his grandfather was the man who built the Golden Pavilion. He loved simple beauty, and the tea ceremony and garden style we know today grew from his circle here.",
-    see: ['A cone of white sand, shaped like Mt Fuji', 'A wide bed of sand raked into lines, called the Sea of Silver Sand', 'The moss garden and the path up the hill, with a view over the city'],
+    see: ['A tall cone of white sand, called the Moon Viewing Platform', 'A wide bed of sand raked into lines, called the Sea of Silver Sand', 'The moss garden and the path up the hill, with a view over the city'],
     tip: 'The path up the hill has steps, but it is short and the view at the top is worth it.',
   },
   "Philosopher's Path": {
-    text: "This stone path follows a small canal at the foot of the hills. It is named after Nishida Kitarō, a professor at Kyoto University, who walked here every day to think. Small cafés, craft shops and quiet temples lie along the way.",
-    see: ['Hundreds of cherry trees over the water in early April', 'Fireflies near the canal in early June, after dark', 'Small bridges and old houses on both sides'],
-    tip: 'The stones are a little uneven, so flat shoes are best.',
+    text: "This path follows a small canal at the foot of the hills. It is named after Nishida Kitarō, a professor at Kyoto University, who walked here every day to think. Small cafés, craft shops and quiet temples lie along the way.",
+    see: ['Hundreds of cherry trees over the water in early April', 'Fireflies near the canal in June, after dark', 'Small bridges and old houses on both sides'],
+    tip: 'The whole path is about 2 kilometres long, so wear comfortable shoes.',
   },
   'Nanzen-ji': {
-    text: "Nanzen-ji is one of the most important Zen temples in Japan. An emperor gave his palace here to become a temple in 1291. The wooden Sanmon gate from 1628 is 22 metres tall and has no walls around it, so you can walk right under its giant pillars. Behind it, a red-brick aqueduct crosses the temple grounds.",
-    see: ['The huge Sanmon gate', 'The brick aqueduct from 1888, which still carries water from Lake Biwa', 'Maple trees around the gate in late November'],
-    tip: 'The arches of the aqueduct make a good photo. Stand in line with them and look through.',
+    text: "Nanzen-ji is one of the most important Zen temples in Japan. An emperor gave his palace here to become a temple in 1291. The huge wooden Sanmon gate was built in 1628 for soldiers who died in the siege of Osaka Castle. Behind it, a red-brick aqueduct crosses the temple grounds.",
+    see: ['The huge Sanmon gate', 'The brick aqueduct, more than 100 years old, which still carries water from Lake Biwa', 'Maple trees around the gate in late November'],
+    tip: 'The arches of the aqueduct make a good photo. You can go up the Sanmon gate for a small fee, except from 28 to 31 December.',
   },
   'Pontochō': {
-    text: "Pontochō is one long lane between two rows of wooden houses, so narrow that two people with umbrellas can hardly pass. It has been a place for dinner, music and dance for hundreds of years, and geiko and maiko still work here. In the warm months, the restaurants on the river side build wooden terraces over the water.",
-    see: ['Paper lanterns with a bird, the sign of Pontochō', 'Menus and small doors that lead to hidden restaurants', 'The river terraces in summer'],
+    text: "Pontochō is one long, narrow lane between two rows of wooden houses. It has been a place for evenings out since the Edo period, and geiko and maiko still work here. In summer, restaurants on the river side open wooden terraces beside the water.",
+    see: ['Red and white lanterns with a plover, the small bird that is the sign of Pontochō', 'Menus and small doors that lead to hidden restaurants', 'The river terraces in summer'],
     tip: 'Keep to one side of the lane and speak softly. People live and work behind these doors.',
   },
   'Shirakawa canal': {
-    text: "Many people call this the most beautiful street in Kyoto. A shallow stream runs past old tea houses, with willow trees and stone paving on the other side. The small red shrine by the bridge is Tatsumi Daimyōjin, where geiko and maiko pray to become better at their art.",
-    see: ['Tatsumi bridge, seen in many Japanese films', 'Light from the tea house windows on the water', 'Cherry blossom over the stream in early April'],
-    tip: 'A heron often stands in the water here. Move slowly if you want a photo of it.',
+    text: "This is one of the prettiest old streets in Kyoto. A shallow stream runs past old tea houses, with willow trees and stone paving on the other side. The small red shrine by the bridge is Tatsumi Daimyōjin, where geiko and maiko pray to become better at their art.",
+    see: ['Tatsumi bridge, a favourite place for photos', 'Light from the tea house windows on the water', 'Cherry blossom over the stream in early April'],
+    tip: 'The bridge is small and busy, so take your photo and then make room for the next person.',
   },
   'Hanamikoji street': {
-    text: "This is the main street of Gion, lined with wooden tea houses where only invited guests can enter. In Kyoto a geisha is called a geiko, and a girl in training is a maiko. A maiko trains for about five years in dance, music and manners. In the evening you may see one walk quickly to an appointment.",
-    see: ['Red walls and bamboo screens of the old tea houses', 'Name plates by the doors, which show who lives there', 'The difference between a maiko and a geiko: a maiko wears a long hanging sash and flowers in her own hair'],
-    tip: 'Do not stop, touch or follow a geiko or maiko for a photo. The small side lanes are private and closed to visitors.',
+    text: "This is the main street of Gion, lined with wooden tea houses where only invited guests can enter. In Kyoto a geisha is called a geiko, and a girl in training is a maiko. A maiko trains for five to six years in dance, music and manners. In the evening you may see one walk quickly to an appointment.",
+    see: ['Red walls and bamboo screens of the old tea houses', 'The difference between a maiko and a geiko: a maiko wears a long hanging sash and flowers in her own hair'],
+    tip: 'Do not stop, touch or follow a geiko or maiko for a photo. Some side lanes are private, and visitors who enter can be fined up to ¥10,000.',
   },
   'Yasaka shrine': {
-    text: "Yasaka Shrine stands at the end of the main street of Gion and has watched over this area for more than 1,300 years. The gates never close, so you can visit at night. In the middle is a dance stage hung with rows of white lanterns. The shrine is home to Gion Matsuri, Japan's most famous festival, held every July.",
+    text: "Yasaka Shrine stands at the end of the main street of Gion and has watched over this area for more than 1,300 years. The gates never close, so you can visit at night. In the middle is a dance stage hung with rows of white lanterns. The shrine is home to Gion Matsuri, one of Japan's most famous festivals, held every July.",
     see: ['The bright red gate at the top of the steps', 'The lantern stage, where each lantern carries the name of a shop or restaurant that supports the shrine', 'The small shrine of beauty, where geiko and maiko come to pray'],
     tip: 'Maruyama Park is just behind the shrine. Its big weeping cherry tree is lit up at night in spring.',
   },
 
   // Osaka
   'Osaka Castle grounds': {
-    text: "Toyotomi Hideyoshi, who united Japan, began this castle in 1583 and wanted it to be the greatest in the country. The walls and moats you see today are from the 1620s. The stones came by boat from far away, and the largest one weighs more than 100 tonnes. The white and green tower was rebuilt in 1931.",
+    text: "Toyotomi Hideyoshi, who united Japan, began this castle in 1583 and wanted it to be the greatest in the country. The walls and moats you see today are from the 1620s. The largest stone weighs 108 tonnes and was brought here from more than 100 kilometres away. The white and green tower was rebuilt in 1931.",
     see: ['The wide moats and high stone walls', 'The Octopus Stone, the largest stone in the castle', 'The tower with its golden tigers', 'Cherry blossom in late March and early April'],
     tip: 'The best photo of the tower is from the open square in front of it, or from the bridge on the north side.',
   },
   'Osaka Castle': {
     text: "Toyotomi Hideyoshi, who united Japan, began this castle in 1583 and wanted it to be the greatest in the country. The walls and moats you see today are from the 1620s. The tower was rebuilt in 1931 and is now a museum about Hideyoshi's life, with a viewing deck on the top floor.",
-    see: ['The Octopus Stone, which weighs more than 100 tonnes', 'The tower with its golden tigers', 'The plum trees in February and cherry trees in late March and early April'],
-    tip: 'The museum has a lift, but there can be a queue for it. The walk through the gates and moats is the best part, and it is free.',
+    see: ['The Octopus Stone, the largest in the castle at 108 tonnes', 'The tower with its golden tigers', 'The plum trees in February and cherry trees in late March and early April'],
+    tip: 'The museum has a lift. It is closed from 28 December to 1 January, but the walk past the gates and moats is free and always worth it.',
   },
   'Umeda Sky Building': {
-    text: "Two 40-storey towers are joined at the top by a round platform with a hole in the middle. The building opened in 1993, and the architect wanted it to feel like a garden floating in the sky. You take glass escalators through the open air between the towers, and then walk around the roof, 173 metres above the city.",
+    text: "Two 40-storey towers are joined at the top by a round platform with a hole in the middle. The building opened in 1993, and its viewing floors are called the Floating Garden. You take glass escalators through the open air between the towers, and then walk around the roof of the 173 metre building.",
     see: ['The view in every direction, with the Yodo river and its bridges', 'The escalators that cross between the two towers', 'A street of old-style restaurants in the basement'],
     tip: 'The roof is open to the wind, so hold on to hats. Guests who do not like heights can stay in the garden at the bottom.',
   },
   'Lunch in Shinsekai': {
-    text: "Shinsekai means new world. It was built in 1912 as a modern amusement area, with one half copied from Paris and the other from New York. It never became modern again, and that is its charm. Tsūtenkaku tower, 108 metres tall, stands over streets of bright signs and cheap restaurants.",
+    text: "Shinsekai means new world. It was built in 1912 as a modern amusement area, with one half copied from Paris and the other from New York. Today people come for its old-fashioned feel. Tsūtenkaku tower, 108 metres tall, stands over streets of bright signs and cheap restaurants.",
     see: ['Tsūtenkaku tower between the shop signs', 'Billiken, a smiling lucky figure: rub his feet and make a wish', 'Old game arcades and giant 3D signs'],
     tip: 'Kushikatsu, the local fried skewers, comes with vegetables too, but it is usually fried in the same oil as meat. Okonomiyaki made without meat and fish is the better choice. Your guide orders it for you.',
   },
@@ -338,7 +338,7 @@ const STOPS = {
   },
   'Tōdai-ji': {
     text: "An emperor built Tōdai-ji in the 700s to protect the country, and its bronze Buddha was completed in 752. The statue is about 15 metres tall. The wooden hall around it is one of the largest wooden buildings in the world, although the present one, from 1709, is a third smaller than the first.",
-    see: ['The Great Buddha, whose open hand is bigger than a person', 'Two fierce wooden guardians, over 8 metres tall, in the great south gate', 'A pillar with a hole as big as the Buddha\'s nostril. Children squeeze through it for good luck'],
+    see: ['The Great Buddha, whose open hand is bigger than a person', 'Two fierce wooden guardians, over 8 metres tall, in the great south gate', 'A pillar with a hole as big as the Buddha\'s nostril. People who squeeze through are said to reach enlightenment in their next life'],
     tip: 'Deer wait along the path to the temple. Keep tickets, maps and snacks inside your bag.',
   },
   'Nara Park and Tōdai-ji': {
@@ -360,12 +360,12 @@ const STOPS = {
     see: ['The Atomic Bomb Dome', "The Children's Peace Monument, with paper cranes sent from all over the world for Sadako, a girl who died of radiation illness", 'The stone arch that lines up with the flame and the dome', 'The flame, which will burn until there are no nuclear weapons left'],
     tip: 'You can fold a paper crane before you come and leave it at the children\'s monument.',
   },
-  'Peace Memorial Museum': { text: "The museum tells the story of the people of Hiroshima through their own things: a child's tricycle, a watch that stopped at 8:15, clothes, letters and photos. The signs are in English and audio guides are available.", tip: 'Parents may prefer to wait in the park with young children.' },
+  'Peace Memorial Museum': { text: "The museum tells the story of the people of Hiroshima through their own things: a child's tricycle, a watch that stopped at 8:15, clothes and photos. There is English text, and you can rent an audio guide.", tip: 'Some rooms are very sad, so parents may prefer to wait in the park with young children. The museum is closed on 30 and 31 December and for three days in the middle of February.' },
   'hiroshima-miyajima-day-tour/Lunch': { text: "In Hiroshima, okonomiyaki is built in layers instead of mixed: a thin pancake, a pile of cabbage, noodles and egg, with sauce on top. The cook makes it on the iron plate in front of you. We ask for it without pork, seafood and fish flakes, and without egg if you tell us." },
-  'Travel to Miyajima': { text: "The ferry is part of the fun. As it comes close to the island, the great red gate appears on the right. Stand on the right side of the boat for the first photo." },
+  'Travel to Miyajima': { text: "The ferry is part of the fun. As it comes close to the island, the great red gate comes into view across the water, so keep your camera ready." },
   'Miyajima': {
-    text: "Miyajima means shrine island. The whole island was once so holy that Itsukushima Shrine was built over the sea, so that people did not have to stand on sacred ground. Its red halls and the great gate got their present form in the 1100s. At high tide they seem to float, and at low tide you can walk out to the gate.",
-    see: ['The great gate, about 16 metres tall, which stands by its own weight', 'The red wooden corridors over the water', 'Wild deer on the shore', 'Momiji manjū, small cakes shaped like a maple leaf, on the shopping street'],
+    text: "Miyajima means shrine island. The whole island was once so holy that Itsukushima Shrine was built over the sea, so that people did not have to stand on sacred ground. The lord Taira no Kiyomori built it in this grand form in 1168, and the great gate you see today is from 1875. At high tide they seem to float, and at low tide you can walk out to the gate.",
+    see: ['The great gate, almost 17 metres tall, which stands by its own weight', 'The red wooden corridors over the water', 'Wild deer on the shore', 'Momiji manjū, small cakes shaped like a maple leaf, on the shopping street'],
     tip: 'The tide is different every day. Ask your guide for the best time to go to the gate.',
   },
   'Return to Hiroshima Station': { text: "You take the ferry and return to Hiroshima Station. The Shinkansen to Osaka takes about an hour and a half, and you can buy a snack box at the station for the ride." },
@@ -373,13 +373,13 @@ const STOPS = {
   // Himeji and Kobe
   'Himeji Castle': {
     text: "Himeji is Japan's finest castle that still stands in its original form. It was never destroyed by war, fire or earthquake. The white plaster walls gave it the name White Heron Castle. The path to the top twists through many gates and turns, made to confuse an attacker. It has been a World Heritage site since 1993.",
-    see: ['The white main tower, seen from the front square', 'Small holes in the walls for arrows, guns and stones', 'The view over the city from the top floor', 'About 1,000 cherry trees in early April'],
-    tip: 'You take off your shoes inside and the wooden stairs are very steep. Guests who prefer not to climb can enjoy the grounds, which have the best photo spots.',
+    see: ['The white main tower, seen from the front square', 'About 1,000 small holes in the walls, made for shooting at attackers', 'The view over the city from the top floor', 'Cherry blossom around the front lawn in early April'],
+    tip: 'The wooden stairs inside are steep and narrow. Guests who prefer not to climb can enjoy the grounds. The castle is closed on 29 and 30 December.',
   },
   'Kōko-en gardens': {
-    text: "Kōko-en was opened in 1992 on the land where the lord's samurai once lived. Nine separate gardens lie behind earth walls and gates, each with its own style. It was made with the old methods, so it feels much older than it is.",
-    see: ['The garden of the lord, with a pond, a waterfall and large colourful carp', 'The bamboo garden and the tea garden', 'Red maples in the second half of November'],
-    tip: 'There is a tea house where you can try matcha with a sweet and look at the garden.',
+    text: "Kōko-en was opened in 1992 on the land where the lord's samurai once lived. Nine separate gardens lie behind earth walls and gates, each with its own style. They are made in the garden styles of the Edo period, so the place feels much older than it is.",
+    see: ['The garden of the lord, with a pond, a waterfall and large colourful carp', 'The bamboo garden and the tea garden', 'Red leaves in autumn'],
+    tip: 'There is a tea house where you can try matcha with a sweet. The garden is closed on 29 and 30 December.',
   },
   'himeji-kobe-day-tour/Lunch': { text: "You eat near the castle and then rest on the drive along the coast to Kobe. Tell us in advance if you eat vegetarian or Jain food, and we plan a place that can cook it." },
   'Kobe Harborland': {
@@ -388,9 +388,9 @@ const STOPS = {
     tip: 'There is often a queue at the BE KOBE letters. Photos from the side are quicker and show the harbour too.',
   },
   'Nankinmachi': {
-    text: "Nankinmachi is one of Japan's three famous Chinatowns, along with Yokohama and Nagasaki. Chinese traders settled here when the port opened. It is small, just two streets that cross at a square, with red gates, lanterns and food stalls on every side.",
-    see: ['The red pavilion in the middle square', 'The decorated gates at the ends of the streets', 'Steamed buns, sesame balls and other hot snacks'],
-    tip: 'Sweet buns with red bean or sesame are usually safe, but some are made with lard. Your guide asks for you.',
+    text: "Nankinmachi is one of Japan's three famous Chinatowns, along with Yokohama and Nagasaki. Chinese traders settled here when the port opened. It is small, with streets that meet at a square, and more than a hundred restaurants and shops.",
+    see: ['The pavilion in the middle square, with the twelve animals of the Chinese zodiac', 'The three decorated gates, and a pair of stone lions at the north entrance', 'Steamed buns, sesame balls and other hot snacks'],
+    tip: 'Even sweet buns can be made with lard. If you do not eat meat, your guide asks for you.',
   },
 };
 
