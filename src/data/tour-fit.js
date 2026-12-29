@@ -144,27 +144,3 @@ export const FIT = {
   },
 };
 export const FIT_LABELS = [['walk', 'Walking'], ['elders', 'Elders'], ['kids', 'Children'], ['veg', 'Veg and Jain food']];
-
-// Photo for a stop in the day plan. Stops not listed here have no photo.
-export const STOP_PHOTOS = {
-  'Chureito Pagoda': 'chureito-pagoda', 'Oshino Hakkai': 'oshino-hakkai', 'Oishi Park': 'oishi-park',
-  'Lake Kawaguchiko': 'kawaguchiko-dawn', 'Lake Ashi, Hakone': 'hakone-torii', 'Hakone Shrine': 'hakone-torii',
-  'Hakone Ropeway': 'hakone-ropeway', 'Owakudani': 'owakudani', 'Lake Ashi cruise': 'lake-ashi-ship',
-  'Asakusa and Sensō-ji': 'sensoji-gate', 'Sensō-ji temple': 'sensoji-pagoda', 'Nakamise street': 'nakamise', 'Tofu and vegetable tempura': 'tofu', 'Matcha and Japanese sweets': 'matcha',
-  'Tokyo Tower': 'tokyo-tower-day', 'tokyo-night-tour/Tokyo Tower': 'tokyo-tower-night', 'Shibuya Crossing': 'shibuya-crossing', 'Shinjuku': 'omoide-yokocho',
-  'Ueno Park': 'ueno-pond', 'Ameyoko market': 'ameyoko',
-  'teamLab Planets': 'teamlab-lamps', 'Odaiba': 'odaiba-liberty', 'Rainbow Bridge views': 'rainbow-bridge',
-  'Great Buddha': 'kamakura-buddha', 'Hase-dera temple': 'hasedera-gate', 'Komachi street and lunch': 'hachimangu', 'Enoshima': 'enoshima',
-  'Shinkyō bridge': 'shinkyo-bridge', 'Tōshōgū shrine': 'toshogu-gate', 'Kegon Falls': 'kegon-falls', 'Kurazukuri street': 'kawagoe-street', 'Hikawa shrine': 'hikawa-chimes',
-  'Fushimi Inari Taisha': 'senbon-torii', 'Fushimi Inari': 'senbon-torii', 'Main shrine': 'inari-gate', 'Senbon Torii': 'senbon-kimono',
-  'Kiyomizu-dera': 'kiyomizu', 'Lunch and craft shops': 'sannenzaka', 'Gion': 'gion-lane', 'Pontochō': 'pontocho', 'Hanamikoji street': 'gion-lane', 'Yasaka shrine': 'yasaka-shrine',
-  'Bamboo grove': 'bamboo-grove', 'Tenryū-ji': 'tenryuji-garden', 'Togetsukyō bridge and lunch': 'togetsukyo-pines', 'Kinkaku-ji': 'kinkakuji',
-  'Nijō Castle': 'nijo-gate', 'Ginkaku-ji': 'ginkakuji', "Philosopher's Path": 'philosophers-path', 'Nanzen-ji': 'nanzenji-aqueduct',
-  'Osaka Castle grounds': 'osaka-moat', 'Osaka Castle': 'osaka-castle', 'Umeda Sky Building': 'umeda-sky', 'Lunch in Shinsekai': 'shinsekai', 'Dotonbori': 'dotonbori',
-  'Tasting 2: Hōzenji Yokochō': 'hozenji-lanterns', 'Tastings 3 and 4: sweets': 'taiyaki',
-  'Nara Park': 'nara-deer', 'Tōdai-ji': 'todaiji', 'Nara Park and Tōdai-ji': 'todaiji', 'Kasuga Taisha': 'kasuga-lanterns',
-  'Peace Memorial Park': 'hiroshima-cenotaph', 'Travel to Miyajima': 'miyajima-ferry', 'Miyajima': 'miyajima-torii',
-  'Himeji Castle': 'himeji-castle', 'Kobe Harborland': 'kobe-port', 'Nankinmachi': 'kobe-chinatown',
-};
-// One tour can use its own photo for a stop: add a line with 'tour-slug/Stop name'.
-export const stopPhoto = (slug, stop) => STOP_PHOTOS[`${slug}/${stop}`] ?? STOP_PHOTOS[stop];
