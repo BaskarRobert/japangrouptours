@@ -103,7 +103,7 @@ export const EXTRA_TOURS = [
   },
   {
     slug: 'asakusa-ueno-half-day-tour', name: 'Asakusa & Ueno Half Day', city: 'Tokyo', citySlug: 'tokyo', from: 'From Tokyo',
-    photo: 'sensoji-gate', photoAlt: 'The Hōzōmon gate at Sensō-ji temple in Asakusa', photo2: 'sensoji-pagoda', photo2Alt: 'Sensō-ji five-storey pagoda lit up at night',
+    photo: 'sensoji-gate', photoAlt: 'The Hōzōmon gate at Sensō-ji temple in Asakusa', photo2: 'nakamise', photo2Alt: 'Nakamise shopping street in Asakusa in the evening',
     hours: 4, price: '3,849',
     summary: "A gentle half day in old Tokyo: Sensō-ji temple and Nakamise street in Asakusa, then Ueno Park and the busy Ameyoko market.",
     meeting: 'Asakusa Station (Kaminarimon exit)', start: '09:00', end: '13:00', endPoint: 'Ueno Station',
@@ -148,7 +148,7 @@ export const EXTRA_TOURS = [
   },
   {
     slug: 'nikko-day-tour', name: 'Nikko World Heritage', city: 'Tokyo', citySlug: 'tokyo', from: 'From Tokyo',
-    photo: 'kegon-falls', photoAlt: 'Kegon Falls in Nikko', photo2: 'shinkyo-bridge', photo2Alt: 'The red Shinkyō bridge in Nikko',
+    photo: 'kegon-falls', photoAlt: 'Kegon Falls in Nikko', photo2: 'toshogu-hall', photo2Alt: 'A carved hall at Tōshōgū shrine in Nikko',
     hours: 11, price: '9,349',
     summary: 'Travel north of Tokyo to Nikko: the carved and gilded Tōshōgū shrine, the red Shinkyō bridge, the hairpin bends of Irohazaka and the 97-metre Kegon Falls.',
     meeting: 'Shinjuku Station', start: '07:30', end: '18:30',
@@ -195,7 +195,7 @@ export const EXTRA_TOURS = [
   // ---------------- Mt Fuji ----------------
   {
     slug: 'mt-fuji-kawaguchiko-day-tour', name: 'Mt Fuji & Lake Kawaguchiko', city: 'Mt Fuji', citySlug: 'mt-fuji', from: 'From Tokyo',
-    photo: 'chureito-pagoda', photoAlt: 'Chureito Pagoda with Mt Fuji behind', photo2: 'oishi-park', photo2Alt: 'Mt Fuji from Oishi Park on Lake Kawaguchiko',
+    photo: 'chureito-pagoda', photoAlt: 'Chureito Pagoda with Mt Fuji behind', photo2: 'kawaguchiko-dawn', photo2Alt: 'Mt Fuji and Lake Kawaguchiko at dawn',
     hours: 10, price: '7,699',
     summary: 'The classic Mt Fuji photo day: Chureito Pagoda above Fujiyoshida, the flower gardens of Oishi Park on Lake Kawaguchiko and the spring ponds of Oshino Hakkai.',
     meeting: 'Shinjuku Station', start: '07:30', end: '17:30',
@@ -241,7 +241,7 @@ export const EXTRA_TOURS = [
   // ---------------- Kyoto ----------------
   {
     slug: 'kyoto-arashiyama-kinkakuji-tour', name: 'Arashiyama & Golden Pavilion', city: 'Kyoto', citySlug: 'kyoto', from: 'From Kyoto',
-    photo: 'bamboo-grove', photoAlt: 'Path through the Arashiyama bamboo grove', photo2: 'kinkakuji', photo2Alt: 'Kinkaku-ji, the Golden Pavilion, beside its pond',
+    photo: 'bamboo-grove', photoAlt: 'Path through the Arashiyama bamboo grove', photo2: 'togetsukyo', photo2Alt: 'Togetsukyō bridge and the hills of Arashiyama',
     hours: 8, price: '7,699',
     summary: 'Western Kyoto in a day: the Arashiyama bamboo grove, the Zen garden of Tenryū-ji, the Togetsukyō bridge and Kinkaku-ji, the Golden Pavilion.',
     meeting: 'Kyoto Station', start: '08:30', end: '16:30',
@@ -263,7 +263,7 @@ export const EXTRA_TOURS = [
   },
   {
     slug: 'fushimi-inari-morning-walk', name: 'Fushimi Inari Early Morning Walk', city: 'Kyoto', citySlug: 'kyoto', from: 'From Kyoto',
-    photo: 'hero-torii', photoAlt: 'Tunnel of red torii gates at Fushimi Inari', photo2: 'torii-path', photo2Alt: 'Stone path under the red torii gates',
+    photo: 'hero-torii', photoAlt: 'Tunnel of red torii gates at Fushimi Inari', photo2: 'senbon-torii', photo2Alt: 'Red torii gates with carved Japanese writing at Fushimi Inari',
     hours: 3.5, price: '4,399',
     summary: 'Beat the crowds at Fushimi Inari: start at 7 am, walk up through thousands of red torii gates to the Yotsutsuji viewpoint over Kyoto, and learn what the gates mean.',
     meeting: 'Inari Station (JR Nara line)', start: '07:00', end: '10:30',
@@ -286,7 +286,7 @@ export const EXTRA_TOURS = [
   },
   {
     slug: 'kyoto-temples-gardens-tour', name: 'Kyoto Temples & Gardens', city: 'Kyoto', citySlug: 'kyoto', from: 'From Kyoto',
-    photo: 'ginkakuji', photoAlt: 'Moss garden and pond at Ginkaku-ji', photo2: 'nijo-gate', photo2Alt: 'The ornate Karamon gate at Nijō Castle',
+    photo: 'ginkakuji', photoAlt: 'Moss garden and pond at Ginkaku-ji', photo2: 'philosophers-walk', photo2Alt: "The Philosopher's Path beside its canal in spring",
     hours: 8, price: '7,699',
     summary: "A calmer Kyoto day: Nijō Castle with its singing floors, the moss and sand gardens of Ginkaku-ji, the canal-side Philosopher's Path and Nanzen-ji temple.",
     meeting: 'Kyoto Station', start: '09:00', end: '17:00',
@@ -377,7 +377,7 @@ export const EXTRA_TOURS = [
   },
   {
     slug: 'osaka-street-food-night-tour', name: 'Osaka Street Food Night', city: 'Osaka', citySlug: 'osaka', from: 'From Osaka',
-    photo: 'dotonbori', photoAlt: 'Dotonbori canal and neon signs at night', photo2: 'takoyaki', photo2Alt: 'Takoyaki served on a plate',
+    photo: 'dotonbori', photoAlt: 'Dotonbori canal and neon signs at night', photo2: 'hozenji-lanterns', photo2Alt: 'Paper lanterns at Hōzen-ji temple in Osaka',
     hours: 3.5, price: '6,049',
     summary: "Eat your way through Japan's food capital at night: Dotonbori and Hōzenji Yokochō, with four tastings that have veg and Jain friendly versions planned in advance.",
     meeting: 'Namba Station (exit 14)', start: '18:00', end: '21:30',
