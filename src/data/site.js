@@ -14,7 +14,8 @@ export const waLink = (text) =>
 // Photos. Local files live in public/images/. A name with a "-small" copy
 // (see SMALL below) is served small when the requested width fits.
 // STOCK photos come from Unsplash (free licence). Each has an 840px "-small" copy and a 1600px file.
-const STOCK = ['bamboo-grove', 'chureito-pagoda', 'dotonbori', 'enoshima', 'ginkakuji', 'gion-lane', 'himeji-castle', 'hiroshima-dome', 'kamakura-buddha', 'kasuga-lanterns', 'kawagoe-dusk', 'kawagoe-street', 'kegon-falls', 'kinkakuji', 'kobe-port', 'lake-ashi-ship', 'miyajima-torii', 'nijo-gate', 'oishi-park', 'owakudani', 'rainbow-bridge', 'rice-tray', 'sensoji-gate', 'sensoji-pagoda', 'shibuya-crossing', 'shibuya-neon', 'shinkyo-bridge', 'shinsekai', 'takoyaki', 'teamlab-lamps', 'tofu', 'hachimangu', 'hasedera-gate', 'kiyomizu', 'kiyomizu-autumn', 'meiji-gate', 'nara-buddha', 'oshino-hakkai', 'shinkansen', 'todaiji', 'umeda-sky', 'yasaka-shrine'];
+const STOCK = ['bamboo-grove', 'chureito-pagoda', 'dotonbori', 'enoshima', 'ginkakuji', 'gion-lane', 'himeji-castle', 'hiroshima-dome', 'kamakura-buddha', 'kasuga-lanterns', 'kawagoe-dusk', 'kawagoe-street', 'kegon-falls', 'kinkakuji', 'kobe-port', 'lake-ashi-ship', 'miyajima-torii', 'nijo-gate', 'oishi-park', 'owakudani', 'rainbow-bridge', 'rice-tray', 'sensoji-gate', 'sensoji-pagoda', 'shibuya-crossing', 'shibuya-neon', 'shinkyo-bridge', 'shinsekai', 'takoyaki', 'teamlab-lamps', 'tofu', 'hachimangu', 'hasedera-gate', 'kiyomizu', 'kiyomizu-autumn', 'meiji-gate', 'nara-buddha', 'oshino-hakkai', 'shinkansen', 'todaiji', 'umeda-sky', 'yasaka-shrine',
+  'nakamise', 'omoide-yokocho', 'togetsukyo', 'togetsukyo-pines', 'philosophers-path', 'philosophers-walk', 'pontocho', 'sannenzaka', 'inari-gate', 'odaiba-liberty', 'ueno-pond', 'ameyoko', 'hikawa-chimes', 'hakone-ropeway', 'matcha', 'kobe-chinatown', 'tokyo-tower-day', 'tokyo-tower-night', 'osaka-castle', 'osaka-moat', 'hakone-torii', 'kawaguchiko-dawn', 'senbon-torii', 'senbon-kimono', 'nara-deer', 'hiroshima-cenotaph', 'miyajima-ferry', 'nanzenji-aqueduct', 'toshogu-gate', 'toshogu-hall', 'hozenji-lanterns', 'taiyaki', 'tenryuji-garden'];
 const SMALL = { 'torii-path': 840, 'hero-torii': 480, 'hero-tokyo': 480, 'hero-kyoto': 480, 'hero-fuji': 840, 'day-tokyo': 840, 'day-kyoto': 840, 'day-osaka': 840, 'day-nara': 840, 'day-hakone': 840, ...Object.fromEntries(STOCK.map((id) => [id, 840])) };
 export const img = (id, w = 800) => {
   return `/images/${id}${SMALL[id] && w <= SMALL[id] ? '-small' : ''}.webp`;
@@ -25,7 +26,7 @@ const FULL = { 'torii-path': 1086, 'hero-torii': 1086, 'hero-tokyo': 1086, 'hero
 export const srcset = (id) => SMALL[id] ? `/images/${id}-small.webp ${SMALL[id]}w, /images/${id}.webp ${FULL[id]}w` : undefined;
 
 // Which part of a photo to keep when it is cropped wide (faces and landmarks sit high in the portrait ones).
-const FOCUS = { 'shibuya-neon': '50% 100%', 'kamakura-buddha': '50% 12%', 'hero-kyoto': '50% 28%', 'day-nara': '50% 18%', 'day-hakone': '50% 24%', view6: '50% 30%' };
+const FOCUS = { 'philosophers-path': '50% 100%', 'hakone-torii': '50% 30%', 'odaiba-liberty': '50% 12%', 'shibuya-neon': '50% 100%', 'kamakura-buddha': '50% 12%', 'hero-kyoto': '50% 28%', 'day-nara': '50% 18%', 'day-hakone': '50% 24%', view6: '50% 30%' };
 export const focus = (id) => (FOCUS[id] ? `object-position:${FOCUS[id]}` : undefined);
 
 // 1200 x 630 JPG used when a page is shared on WhatsApp, Facebook or X (files in public/og/).
@@ -61,7 +62,7 @@ export const WA_ICON = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden
 export const TOURS = [
   {
     slug: 'mt-fuji-hakone-day-tour', name: "Mt Fuji & Hakone", city: 'Mt Fuji', citySlug: 'mt-fuji', from: 'From Tokyo',
-    photo: PHOTOS.fuji, photoAlt: "Mount Fuji across Lake Kawaguchiko", photo2: PHOTOS.hakone, photo2Alt: "Hakone Shrine gate on Lake Ashi",
+    photo: PHOTOS.fuji, photoAlt: "Mount Fuji across Lake Kawaguchiko", photo2: 'lake-ashi-ship', photo2Alt: "A sightseeing ship on Lake Ashi in Hakone",
     hours: 11, price: '8,249',
     summary: "Travel from Tokyo to the Fuji Five Lakes region, visit the spring-fed ponds of Oshino Hakkai and finish beside Lake Ashi in Hakone.",
     meeting: "Shinjuku Station", start: '07:15', end: '18:15',
@@ -85,7 +86,7 @@ export const TOURS = [
   },
   {
     slug: 'kyoto-highlights-day-tour', name: "Kyoto Highlights", city: 'Kyoto', citySlug: 'kyoto', from: 'From Kyoto',
-    photo: PHOTOS.kyoto, photoAlt: "Kyoto pagoda in spring", photo2: 'kiyomizu', photo2Alt: "The red halls and pagoda of Kiyomizu-dera",
+    photo: PHOTOS.kyoto, photoAlt: "Kyoto pagoda in spring", photo2: 'kiyomizu-autumn', photo2Alt: "The pagoda of Kiyomizu-dera among red maple leaves",
     hours: 9, price: '7,149',
     summary: "Walk through the vermilion gates of Fushimi Inari, climb the historic streets of Higashiyama and explore Gion on a shared day tour from Kyoto.",
     meeting: "Kyoto Station", start: '08:00', end: '17:00',
@@ -97,7 +98,7 @@ export const TOURS = [
   },
   {
     slug: 'osaka-nara-day-tour', name: "Osaka & Nara", city: 'Osaka', alsoCity: 'Nara', citySlug: 'osaka', from: 'From Osaka',
-    photo: PHOTOS.osaka, photoAlt: "Osaka Castle", photo2: PHOTOS.nara, photo2Alt: "A deer in Nara Park",
+    photo: PHOTOS.osaka, photoAlt: "Osaka Castle", photo2: 'nara-buddha', photo2Alt: "The Great Buddha inside Tōdai-ji in Nara",
     hours: 10, price: '7,699',
     summary: "Start at Osaka Castle, meet the deer of Nara Park and visit Tōdai-ji before returning to the neon signs of Dotonbori.",
     meeting: "Osaka Station", start: '08:30', end: '18:30',
