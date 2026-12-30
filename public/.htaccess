@@ -39,16 +39,17 @@ Header always set X-Content-Type-Options "nosniff"
 Header always set X-Frame-Options "SAMEORIGIN"
 Header always set Referrer-Policy "strict-origin-when-cross-origin"
 Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
-# Pages are checked for updates on every visit. Photos and fonts are kept for a month.
-<FilesMatch "\.(html|md|json)$">
+# Pages, robots.txt and the sitemap are checked for updates on every visit. Photos and fonts are kept for a month.
+<FilesMatch "\.(html|md|json|txt|xml)$">
 Header set Cache-Control "no-cache"
 </FilesMatch>
 SetEnvIf Request_URI "^/(index\.(html|md))?$" HOME_PAGE
+# No quote marks inside Link: Hostinger would send them with a backslash.
 # The same address can answer with a web page or with Markdown. Link points AI agents to the other formats.
 <FilesMatch "\.(html|md)$">
 Header merge Vary Accept
-Header set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </.well-known/mcp/server-card.json>; rel=\"service-desc\"; type=\"application/json\""
-Header add Link "</index.md>; rel=\"alternate\"; type=\"text/markdown\"" env=HOME_PAGE
+Header set Link "</llms.txt>; rel=describedby, </.well-known/mcp/server-card.json>; rel=service-desc"
+Header set Link "</llms.txt>; rel=describedby, </.well-known/mcp/server-card.json>; rel=service-desc, </index.md>; rel=alternate" env=HOME_PAGE
 </FilesMatch>
 <FilesMatch "^(server-card|catalog)\.json$">
 Header set Access-Control-Allow-Origin "*"
