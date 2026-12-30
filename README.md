@@ -24,6 +24,22 @@ npm run build    # outputs to dist/ (needs Node 20.3 or newer)
 
 Every page has its own title, description, canonical URL and structured data. `sitemap-index.xml` is generated on build and `robots.txt` points to it.
 
+## For AI agents
+
+| What | Where |
+| --- | --- |
+| Summary of the site | `/llms.txt`, from `src/pages/llms.txt.js` |
+| Markdown copy of every page | `index.md` beside each `index.html`, written after the build by `integrations/agent-files.mjs`. A page address also answers with it when the request says `Accept: text/markdown` |
+| Tools in the visitor's browser (WebMCP) | `src/scripts/webmcp.js` |
+| Tools over the web (MCP server) | `/mcp`, answered by `public/mcp.php`. Its card is `/.well-known/mcp/server-card.json` |
+| Tool list and tour data behind both | `src/data/agent-tools.js` and `/agent/catalog.json` |
+| How the content may be used | `Content-Signal` in `public/robots.txt` |
+
+- The tools only read tour data or write an enquiry for the traveller to send. When you change a tool, change `webmcp.js` and `mcp.php` together.
+- `src/data/lastmod.json` holds the date each page's words last changed, for the sitemap. The build updates it: commit it with your change.
+- `BUSINESS_ADDRESS` and `PROFILES` in `src/data/site.js` add the address and social links to the structured data. Fill them in only with real details.
+- `/mcp`, the Markdown answers and the `Link` headers need PHP and `.htaccess`, so they work with the upload method below, not with a Node.js web app.
+
 ## Before going live
 
 1. `WHATSAPP_NUMBER` and `EMAIL` are set in `src/data/site.js`. Create the mailbox in Hostinger under Emails and send it a test message.
@@ -33,7 +49,7 @@ Every page has its own title, description, canonical URL and structured data. `s
 
 ## Deploy on Hostinger
 
-**From GitHub (recommended).** In hPanel choose Websites, Add website, Node.js web app, then import this repository.
+**From GitHub.** In hPanel choose Websites, Add website, Node.js web app, then import this repository.
 
 | Setting | Value |
 | --- | --- |
@@ -43,9 +59,9 @@ Every page has its own title, description, canonical URL and structured data. `s
 | Output directory | `dist` |
 | Entry file | leave empty |
 
-**By upload (any plan).** Run `npm run build`, then upload the contents of `dist/` (not the folder itself, and including the hidden `.htaccess` file) into `public_html`.
+**By upload (recommended, needed for the AI agent features).** Run `npm run build`, then upload the contents of `dist/` (not the folder itself, and including the hidden `.htaccess` file) into `public_html`.
 
-`public/.htaccess` handles https, www, the 404 page and caching. After launch, turn on SSL in hPanel, open the site with and without `www`, tap a WhatsApp button, and submit `https://japangrouptours.in/sitemap-index.xml` in Google Search Console.
+`public/.htaccess` handles https, www, the 404 page, caching and the answers for AI agents. After launch, turn on SSL in hPanel, open the site with and without `www`, tap a WhatsApp button, and submit `https://japangrouptours.in/sitemap-index.xml` in Google Search Console.
 
 ## Photos
 

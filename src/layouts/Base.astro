@@ -2,7 +2,7 @@
 import '../styles/site.css';
 import Logo from '../components/Logo.astro';
 import '../styles/fonts.css';
-import { WHATSAPP_NUMBER, waLink, WA_ICON, EMAIL, PHOTOS, img, srcset } from '../data/site.js';
+import { WHATSAPP_NUMBER, waLink, WA_ICON, EMAIL, BUSINESS_ADDRESS, PROFILES, PHOTOS, img, srcset } from '../data/site.js';
 const {
   title = 'Japan Group Tours for Indian Travellers | Japangrouptours.in',
   description = 'Planning your own Japan trip from India? Add guided day tours in Tokyo, Mt Fuji, Kamakura, Kyoto and Osaka. Prices in rupees, veg food help, WhatsApp booking.',
@@ -21,7 +21,7 @@ const year = new Date().getFullYear();
 const nav = [['Tours', '/tours/'], ['Destinations', '/destinations/'], ['Travel guide', '/guides/'], ['About', '/about/'], ['Contact', '/contact/']];
 const phone = `+${WHATSAPP_NUMBER}`.replace(/^\+81(\d\d)(\d{4})(\d{4})$/, '+81 $1 $2 $3');
 const legal = [['Booking terms', '/terms/'], ['Privacy', '/privacy/']];
-const org = { '@context': 'https://schema.org', '@type': 'Organization', name: 'Japan Group Tours', url: 'https://japangrouptours.in/', logo: 'https://japangrouptours.in/logo/emblem-512.png', areaServed: 'IN', email: EMAIL, contactPoint: { '@type': 'ContactPoint', contactType: 'reservations', telephone: `+${WHATSAPP_NUMBER}`, email: EMAIL, areaServed: 'IN' }, description: 'Shared, private and group day tours in Japan for Indian travellers, booked over WhatsApp.' };
+const org = { '@context': 'https://schema.org', '@type': 'Organization', '@id': 'https://japangrouptours.in/#organization', name: 'Japan Group Tours', url: 'https://japangrouptours.in/', logo: 'https://japangrouptours.in/logo/emblem-512.png', areaServed: 'IN', telephone: `+${WHATSAPP_NUMBER}`, email: EMAIL, ...(BUSINESS_ADDRESS && { address: { '@type': 'PostalAddress', ...BUSINESS_ADDRESS } }), ...(PROFILES.length && { sameAs: PROFILES }), contactPoint: { '@type': 'ContactPoint', contactType: 'reservations', telephone: `+${WHATSAPP_NUMBER}`, email: EMAIL, areaServed: 'IN' }, description: 'Shared, private and group day tours in Japan for Indian travellers, booked over WhatsApp.' };
 ---
 <!doctype html>
 <html lang="en-IN">
@@ -31,6 +31,7 @@ const org = { '@context': 'https://schema.org', '@type': 'Organization', name: '
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {!noindex && <link rel="alternate" type="text/markdown" href={new URL('index.md', canonical)} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -121,6 +122,8 @@ const org = { '@context': 'https://schema.org', '@type': 'Organization', name: '
     const foot = document.querySelector('.footer-cta .wa-btn');
     if (foot) new IntersectionObserver(([e]) => document.documentElement.classList.toggle('at-footer', e.isIntersecting || e.boundingClientRect.top < 0)).observe(foot);
   </script>
+
+  <script>import '../scripts/webmcp.js';</script>
 
   <a class="wa-float" href={waLink(waText)} target="_blank" rel="noopener" aria-label="Chat on WhatsApp" set:html={WA_ICON} />
   </body>

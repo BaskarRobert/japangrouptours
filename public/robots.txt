@@ -1,4 +1,6 @@
+# Content-Signal: search engines and AI assistants may use these pages to answer people. They may not train AI models on them.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 
 Sitemap: https://japangrouptours.in/sitemap-index.xml

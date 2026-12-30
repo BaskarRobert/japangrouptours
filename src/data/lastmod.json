@@ -1,0 +1,182 @@
+{
+  "/about/": {
+    "date": "2026-12-28",
+    "hash": "1d3a3b766e03fe1c"
+  },
+  "/contact/": {
+    "date": "2026-12-28",
+    "hash": "952a47df91e58d73"
+  },
+  "/destinations/": {
+    "date": "2026-12-29",
+    "hash": "d4a6d6e560a5d097"
+  },
+  "/destinations/kamakura/": {
+    "date": "2026-12-29",
+    "hash": "3f47c01b311b5430"
+  },
+  "/destinations/kyoto/": {
+    "date": "2026-12-29",
+    "hash": "f95b847a8d69281c"
+  },
+  "/destinations/mt-fuji/": {
+    "date": "2026-12-29",
+    "hash": "c37eb81fab5ad491"
+  },
+  "/destinations/nara/": {
+    "date": "2026-12-29",
+    "hash": "01a34d9ac66a2303"
+  },
+  "/destinations/osaka/": {
+    "date": "2026-12-29",
+    "hash": "344370fa88c8829c"
+  },
+  "/destinations/tokyo/": {
+    "date": "2026-12-29",
+    "hash": "b68ff98699fc0be1"
+  },
+  "/guides/best-time-to-visit-japan/": {
+    "date": "2026-12-28",
+    "hash": "7c5c5a7594a13c55"
+  },
+  "/guides/": {
+    "date": "2026-12-28",
+    "hash": "69b58b481141ffc1"
+  },
+  "/guides/japan-7-day-plan/": {
+    "date": "2026-12-28",
+    "hash": "bfc7795b3053c885"
+  },
+  "/guides/japan-trip-cost-from-india/": {
+    "date": "2026-12-28",
+    "hash": "8509f47f10b9e957"
+  },
+  "/guides/japan-visa-for-indians/": {
+    "date": "2026-12-28",
+    "hash": "fe94d7ecb620aab1"
+  },
+  "/guides/money-and-taxes-in-japan/": {
+    "date": "2026-12-28",
+    "hash": "63f4aa82216e0923"
+  },
+  "/guides/tokyo-or-kyoto/": {
+    "date": "2026-12-28",
+    "hash": "31988284a395b333"
+  },
+  "/guides/trains-and-luggage-in-japan/": {
+    "date": "2026-12-28",
+    "hash": "dad2c5b69050b7c0"
+  },
+  "/guides/vegetarian-food-in-japan/": {
+    "date": "2026-12-28",
+    "hash": "f464fbd34360b861"
+  },
+  "/": {
+    "date": "2026-12-28",
+    "hash": "24542efe01d06f92"
+  },
+  "/privacy/": {
+    "date": "2026-12-30",
+    "hash": "6a97c1d5522803b2"
+  },
+  "/terms/": {
+    "date": "2026-12-28",
+    "hash": "ee57232b9f882f01"
+  },
+  "/tours/asakusa-ueno-half-day-tour/": {
+    "date": "2026-12-29",
+    "hash": "496088d26168bf92"
+  },
+  "/tours/fushimi-inari-morning-walk/": {
+    "date": "2026-12-29",
+    "hash": "97de5f5594019e92"
+  },
+  "/tours/gion-evening-walk/": {
+    "date": "2026-12-29",
+    "hash": "015aa76a946f99d1"
+  },
+  "/tours/hakone-day-tour/": {
+    "date": "2026-12-29",
+    "hash": "c527f3c9a5e39520"
+  },
+  "/tours/himeji-kobe-day-tour/": {
+    "date": "2026-12-29",
+    "hash": "1a8f5ceb0c57393a"
+  },
+  "/tours/hiroshima-miyajima-day-tour/": {
+    "date": "2026-12-29",
+    "hash": "b10a692129f171b7"
+  },
+  "/tours/": {
+    "date": "2026-12-29",
+    "hash": "03aff60441c4c8a4"
+  },
+  "/tours/kamakura-enoshima-day-tour/": {
+    "date": "2026-12-29",
+    "hash": "d116b3f5258e5879"
+  },
+  "/tours/kawagoe-day-tour/": {
+    "date": "2026-12-29",
+    "hash": "0ccbf358ea5cfdae"
+  },
+  "/tours/kyoto-arashiyama-kinkakuji-tour/": {
+    "date": "2026-12-29",
+    "hash": "fad8a16973138df4"
+  },
+  "/tours/kyoto-highlights-day-tour/": {
+    "date": "2026-12-29",
+    "hash": "9d6c6135fa33316f"
+  },
+  "/tours/kyoto-nara-day-tour/": {
+    "date": "2026-12-29",
+    "hash": "554be834aebf434a"
+  },
+  "/tours/kyoto-temples-gardens-tour/": {
+    "date": "2026-12-29",
+    "hash": "ab54893f4d8f8ccf"
+  },
+  "/tours/mt-fuji-hakone-day-tour/": {
+    "date": "2026-12-29",
+    "hash": "3c4c4b2c3cc7d50a"
+  },
+  "/tours/mt-fuji-kawaguchiko-day-tour/": {
+    "date": "2026-12-29",
+    "hash": "2782c2189f985747"
+  },
+  "/tours/nara-half-day-tour/": {
+    "date": "2026-12-29",
+    "hash": "3b2282265a7309a8"
+  },
+  "/tours/nikko-day-tour/": {
+    "date": "2026-12-29",
+    "hash": "4542671e9dde2e44"
+  },
+  "/tours/osaka-city-tour/": {
+    "date": "2026-12-29",
+    "hash": "88c310d3f4d6ba13"
+  },
+  "/tours/osaka-nara-day-tour/": {
+    "date": "2026-12-29",
+    "hash": "7c78ee3b759adbb3"
+  },
+  "/tours/osaka-street-food-night-tour/": {
+    "date": "2026-12-29",
+    "hash": "566c3ee017f560a9"
+  },
+  "/tours/tokyo-city-tour/": {
+    "date": "2026-12-29",
+    "hash": "209d9e22d09edd39"
+  },
+  "/tours/tokyo-night-tour/": {
+    "date": "2026-12-29",
+    "hash": "063c5b1b2a98ac1c"
+  },
+  "/tours/tokyo-teamlab-odaiba-tour/": {
+    "date": "2026-12-29",
+    "hash": "409df9d073d90584"
+  },
+  "/tours/tokyo-vegetarian-food-tour/": {
+    "date": "2026-12-29",
+    "hash": "fa1f56d6a1b0d660"
+  }
+}

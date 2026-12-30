@@ -5,6 +5,12 @@ import { EXTRA_TOURS } from './tours-extra.js';
 export const WHATSAPP_NUMBER = '817090726590'; // country code + number, digits only
 export const EMAIL = 'booking@japangrouptours.in';
 
+// Shown to search engines and AI agents on every page. Left out while empty: never fill these with a guess.
+// Example: { streetAddress: '1-2-3 Example', addressLocality: 'Shinjuku-ku', addressRegion: 'Tokyo', postalCode: '160-0000', addressCountry: 'JP' }
+export const BUSINESS_ADDRESS = null;
+// Full links to the business's own pages, such as Instagram, Facebook or Google Business Profile.
+export const PROFILES = [];
+
 // Still the dummy number? Then the build prints a warning (see astro.config.mjs).
 export const CONTACT_READY = !/^910+$/.test(WHATSAPP_NUMBER);
 
