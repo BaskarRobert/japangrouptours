@@ -12,16 +12,26 @@ RewriteCond %{HTTP_HOST} ^japangrouptours\.in$ [NC]
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
 RewriteRule ^ https://japangrouptours.in%{REQUEST_URI} [L,R=301]
+# The MCP server for AI agents, and the newer address for its card
+RewriteRule ^mcp/?$ mcp.php [L]
+RewriteRule ^\.well-known/mcp-server-card$ .well-known/mcp/server-card.json [L]
+# AI agents that ask for Markdown get the Markdown copy of the page
+RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+RewriteCond %{HTTP_ACCEPT} !text/markdown\s*;\s*q=0(\.0*)?\s*(,|$) [NC]
+RewriteCond %{DOCUMENT_ROOT}/$1index.md -f
+RewriteRule ^(.*/|)$ $1index.md [L]
 </IfModule>
 
 <IfModule mod_mime.c>
 AddType image/webp .webp
 AddType font/woff2 .woff2
-AddCharset utf-8 .txt .xml
+AddType text/markdown .md
+AddType application/json .json
+AddCharset utf-8 .txt .xml .md .json
 </IfModule>
 
 <IfModule mod_deflate.c>
-AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/javascript text/javascript application/json image/svg+xml
+AddOutputFilterByType DEFLATE text/html text/css text/plain text/markdown text/xml application/xml application/javascript text/javascript application/json image/svg+xml
 </IfModule>
 
 <IfModule mod_headers.c>
@@ -30,8 +40,20 @@ Header always set X-Frame-Options "SAMEORIGIN"
 Header always set Referrer-Policy "strict-origin-when-cross-origin"
 Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 # Pages are checked for updates on every visit. Photos and fonts are kept for a month.
-<FilesMatch "\.html$">
+<FilesMatch "\.(html|md|json)$">
 Header set Cache-Control "no-cache"
+</FilesMatch>
+SetEnvIf Request_URI "^/(index\.(html|md))?$" HOME_PAGE
+# The same address can answer with a web page or with Markdown. Link points AI agents to the other formats.
+<FilesMatch "\.(html|md)$">
+Header merge Vary Accept
+Header set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </.well-known/mcp/server-card.json>; rel=\"service-desc\"; type=\"application/json\""
+Header add Link "</index.md>; rel=\"alternate\"; type=\"text/markdown\"" env=HOME_PAGE
+</FilesMatch>
+<FilesMatch "^(server-card|catalog)\.json$">
+Header set Access-Control-Allow-Origin "*"
+Header set Access-Control-Allow-Methods "GET"
+Header set Access-Control-Allow-Headers "Content-Type"
 </FilesMatch>
 <FilesMatch "\.(webp|jpg|png|ico|woff2)$">
 Header set Cache-Control "public, max-age=2592000"
